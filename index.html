@@ -1569,10 +1569,16 @@ nav>a.on{border-radius:var(--r-sm)}
 /* 13/12: o recorte (Semana, Mês, Season) fica na linha das abas, à direita, alinhado à borda da folha */
 .abas-linha{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-width:0}
 .abas-linha>#cla-abas{flex:1 1 auto;min-width:0}
-.per.per-abas{flex:none;align-self:center;margin:0 29px 6px 0}
-.per.per-abas button{white-space:nowrap}
-@media(max-width:900px){.abas-linha{flex-direction:column-reverse;align-items:stretch}.per.per-abas{align-self:flex-end;margin:0 29px 10px 0}}
-@media(max-width:640px){.per.per-abas{margin-right:19px}}
+/* seletor de período: ficha única grudada no painel (versão B) */
+.cla-topo .clabar{margin-bottom:36px}
+.per.per-abas{flex:none;display:flex;gap:2px;align-self:flex-end;position:relative;z-index:2;margin:0 29px -1px 0;padding:6px 6px 7px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--panel)}
+.per.per-abas::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-2px;height:3px;background:var(--panel)}
+.per.per-abas button{white-space:nowrap;height:32px}
+/* celular: o seletor vai para dentro do painel, no topo, largura toda */
+.cla-folha>.per.per-abas{align-self:stretch;margin:0 0 -32px;padding:3px;border:1px solid var(--line2);border-radius:var(--r-btn);background:transparent;z-index:auto}
+.cla-folha>.per.per-abas::after{content:none}
+.cla-folha>.per.per-abas button{flex:1;height:38px}
+@media(max-width:640px){.cla-topo .clabar{margin-bottom:32px}}
 /* 13/12: aba de fichário ativa sem contorno arredondado embaixo: ela se funde com a folha */
 .fichas a.on,.fichas a.on:focus,.fichas a.on:active{border-radius:12px 12px 0 0;outline:none;box-shadow:none}
 .fichas a.on::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-2px;height:3px;background:var(--panel)}
@@ -2425,6 +2431,10 @@ function cicloMes(ms){var t=new Date((ms||Date.now())-OFF_BR);var M=t.getUTCMont
 function diaBR(ms,ano){var t=new Date(ms-OFF_BR);function p2(n){return (n<10?'0':'')+n}return p2(t.getUTCDate())+'/'+p2(t.getUTCMonth()+1)+(ano?'/'+t.getUTCFullYear():'')}
 function faixaCiclo(c){return diaBR(c.inicio)+' a '+diaBR(c.fim-1)}
 function semBR(ms){return ['dom','seg','ter','qua','qui','sex','sáb'][new Date(ms-OFF_BR).getUTCDay()]}
+var MQ_PER=window.matchMedia?matchMedia('(max-width:900px)'):null;
+function posPer(){var p=el('per');if(!p)return;var dentro=MQ_PER&&MQ_PER.matches;var f=document.querySelector('.cla-folha'),l=document.querySelector('.abas-linha');
+ if(dentro&&f&&p.parentNode!==f)f.insertBefore(p,f.firstChild);else if(!dentro&&l&&p.parentNode!==l)l.appendChild(p)}
+if(MQ_PER){if(MQ_PER.addEventListener)MQ_PER.addEventListener('change',posPer);else if(MQ_PER.addListener)MQ_PER.addListener(posPer)}
 function textoCiclo(t){var c=t==='mes'?cicloMes():cicloSemana();return (t==='mes'?'Mês':'Semana')+' de '+faixaCiclo(c)+' - fecha '+semBR(c.fim)+' '+diaBR(c.fim)+' à 0h'}
 function periodoDe(ms){
  var w=cicloSemana(Date.now()),m=cicloMes(Date.now());
@@ -2728,7 +2738,7 @@ function telaCla(slug,meu){
   var eu1=SES&&(r.j.membros||[]).filter(function(m){return m.steam64===SES.sid})[0];
   var dEu=eu1?membroDados(eu1):null,avisoLigar=(eu1&&!(((dEu.partidas_pessoais!=null)?dEu.partidas_pessoais:dEu.partidas_analisadas)>0))?'<div class="aviso-ligar"><div><b>Os seus números ainda não aparecem aqui.</b><p>Ligue a leitura das suas partidas: leva 2 minutos, uma vez só, e já puxamos as últimas partidas que a Steam ainda guarda (até 8).</p></div><button class="btn y sm" type="button" data-acao="abrir-conta">Ligar minhas partidas</button></div>':'';
   if(slug===CLA_PADRAO)avisoLigar='<div class="aviso-ligar aviso-ex"><div><b>Time de exemplo.</b><p>Pessoas e números inventados, só para você ver como o Ranko funciona. Os times de verdade só aparecem para quem é do time. Clique em alguém do ranking para ver um perfil de exemplo.</p></div>'+(SES?'':loginBtn('Entrar e criar o meu'))+'</div>';
-  view(avisoLigar+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');
+  view(avisoLigar+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
   var psec=el('partidas');if(psec)psec.insertAdjacentHTML('beforebegin','<section id="mapas"></section>');
   var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML);pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section>')}
   aplicarModoTime();
