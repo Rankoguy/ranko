@@ -799,8 +799,8 @@ body.modo-pro .spot{grid-template-columns:minmax(0,1fr)}
 .lr-ct,.lr-b.lr-ct{background:#4aa3ff}.lr-tr,.lr-b.lr-tr{background:#f0a43a}
 .lr-c small{text-align:center;font-size:10.5px;color:var(--dim)}
 .lr-ab{color:var(--red-text,var(--red))!important;font-weight:700}
-.lr-vz{cursor:default}.lr-vz>span{background:transparent;outline:1px dashed var(--line);outline-offset:-1px}
-.lr-fim::after{content:'⚑';position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--text)}
+.lr-vz{cursor:default}.lr-vz>span{background:rgba(var(--w),.025);outline:0}
+.lr-fim::after{content:'';position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:10px;height:11px;background:var(--text);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11'%3E%3Cpath d='M1 0h1.4v11H1zM2.4 1h6.6L7.4 3.5 9 6H2.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11'%3E%3Cpath d='M1 0h1.4v11H1zM2.4 1h6.6L7.4 3.5 9 6H2.4z'/%3E%3C/svg%3E") center/contain no-repeat}
 button.lr-c:hover>span,button.lr-c:focus-visible>span{filter:brightness(1.15)}
 button.lr-c:focus-visible{outline:2px solid var(--t);outline-offset:2px}
 button.lr-c[aria-pressed] small{color:var(--text);font-weight:800}button.lr-c[aria-pressed]>span{box-shadow:inset 0 0 0 2px rgba(var(--w),.55)}
@@ -1615,8 +1615,8 @@ nav>a.on{border-radius:var(--r-sm)}
 .apx-pq>h4{margin:0 0 14px;font:800 20px var(--disp)}
 .pq-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .pq-c{padding:20px 20px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel2);display:flex;flex-direction:column;gap:6px;min-width:0}
-.pq-k{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.pq-n{font:900 44px/1.05 var(--disp);letter-spacing:-.02em;color:var(--t-text)}
+.pq-k{font:700 15px var(--body);color:var(--text)}
+.pq-n{order:-1;font:900 44px/1.05 var(--disp);letter-spacing:-.02em;color:var(--text)}
 .pq-n.pq-tr{color:#f0a43a}.pq-n.pq-ct{color:var(--ct-text)}
 [data-modo="claro"] .pq-n.pq-tr{color:#a86400}
 .pq-c p{margin:0;font:500 14.5px/1.45 var(--body);color:var(--text)}
@@ -1652,20 +1652,22 @@ nav>a.on{border-radius:var(--r-sm)}
 .at-imp{align-self:flex-start;margin-top:12px;font:600 11.5px var(--body);padding:3px 8px;border-radius:999px;background:rgba(var(--red-rgb),.12);color:var(--red-text);white-space:nowrap}
 .rs-p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}.rs-p.rs-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .rs-p>div{padding:12px 14px;border-radius:12px;background:rgba(var(--w),.04);display:grid;gap:4px;min-width:0}
-.rs-p span{font:600 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rs-p span{font:500 13px var(--body);color:var(--muted)}
 .rs-p b{font:800 20px var(--disp);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:640px){.rs-p,.rs-p.rs-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin:4px 0 14px;padding:16px 18px;border-radius:12px;background:rgba(var(--w),.04)}
 .pc-t{display:grid;gap:3px;padding-left:12px;border-left:3px solid}
 .pc-t b{font:800 17px var(--disp)}
-.pc-t span{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pc-t span{font:500 13px var(--body);color:var(--muted)}
 .pc-dir{text-align:right;padding-left:0;padding-right:12px;border-left:0;border-right:3px solid}
 .pc-ct{border-color:var(--ct)}.pc-tr{border-color:#f0a43a}
 .pc-pl{position:relative;display:flex;align-items:center;gap:14px;font:900 52px/1 var(--disp)}
 .pc-pl i{font:italic 800 18px var(--body);color:var(--dim)}
-.pc-ct-n{color:var(--ct)}.pc-tr-n{color:#f0a43a}
+.pc-ct-n{color:var(--ct-text)}.pc-tr-n{color:#f0a43a}
+[data-modo="claro"] .pc-tr-n{color:#a86400}
 .pc-vir{top:-18px}
 @media(max-width:640px){.pc{grid-template-columns:1fr auto 1fr;padding:12px;gap:8px}.pc-pl{font-size:36px;gap:8px}.pc-t b{font-size:14px}.pc-t span{font-size:10px}}
+.lr-ic{width:11px;height:11px;display:block}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
@@ -2962,6 +2964,7 @@ function detRound(r,j){
 // linha do tempo no estilo do placar do CS2, separada por tempo: em cima os rounds do seu time, embaixo os do adversário
 // pistol só abre o 1º e o 2º tempo; a prorrogação começa com armamento cheio (Juan, 16/12)
 function ehPistol(r){return !!r.pi&&r.n<=24}
+var IC_CLUTCH='<svg class="lr-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.5 3.1 3.4.5-2.5 2.4.6 3.4L6 8.8 3 10.4l.6-3.4L1.1 4.6l3.4-.5z" fill="currentColor"/></svg>';
 function tempoDe(n){return n<=12?0:n<=24?1:2+Math.floor((n-25)/3)}
 function placarAte(R,n){var a=0,b=0;R.forEach(function(r){if(r.n<=n){if(r.v==='nos')a++;else if(r.v==='eles')b++}});return [a,b]}
 function linhaRounds(v){
@@ -2972,7 +2975,7 @@ function linhaRounds(v){
  var grade=function(sg,cap){
   var ini=sg.k<2?sg.k*12:24+(sg.k-2)*3;
   var cel=sg.rs.map(function(r){
-   var w=r.v==='nos'?r.l.nos:outro(r.l.nos),m=r.cl.some(function(c){return c.ganhou})?'★':ehPistol(r)?'P':'';
+   var w=r.v==='nos'?r.l.nos:outro(r.l.nos),m=r.cl.some(function(c){return c.ganhou})?IC_CLUTCH:ehPistol(r)?'P':'';
    var t='<span class="lr-b lr-'+(w==='T'?'tr':'ct')+'">'+m+'</span>',d=esc(detRoundL(r,v.jogadores,v.rounds).join('\n'));
    return '<button type="button" class="lr-c rdp'+(r.n===ultN?' lr-fim':'')+'" data-t="'+d+'" aria-label="'+d+'"><span>'+(r.v==='nos'?t:'')+'</span><span>'+(r.v==='eles'?t:'')+'</span><small'+(r.ab&&r.ab.por==='eles'?' class="lr-ab"':'')+'>'+r.n+'</small></button>'}).join('');
   for(var x=sg.rs.length;x<cap&&sg===ult;x++)cel+='<span class="lr-c lr-vz" aria-hidden="true"><span></span><span></span><small>'+(ini+x+1)+'</small></span>';
@@ -3068,10 +3071,13 @@ function pistolsTxt(R){
 function cartoesPorque(v){
  var C=[],c=v.coletivo&&v.coletivo.nos,e=v.coletivo&&v.coletivo.eles,R=v.rounds||[];
  if(c){var nAb=c.aberturas_positivas+c.aberturas_negativas;
-  if(nAb)C.push({k:'First kill',n:Math.round(c.aberturas_positivas/nAb*100)+'%',t:'dos rounds o seu time fez a first kill.'+(c.aberturas_positivas?' Com ela, venceu '+c.venceu_apos_abertura_positiva+' de '+c.aberturas_positivas+' ('+Math.round(c.venceu_apos_abertura_positiva/c.aberturas_positivas*100)+'%).':'')})}
+  if(nAb)C.push({k:'First kill',n:Math.round(c.aberturas_positivas/nAb*100)+'%',t:'dos rounds o seu time fez a first kill.'+(v.venceu===true&&c.aberturas_positivas?' Com ela, venceu '+c.venceu_apos_abertura_positiva+' de '+c.aberturas_positivas+' ('+Math.round(c.venceu_apos_abertura_positiva/c.aberturas_positivas*100)+'%).':'')})}
  var T=v.lados&&v.lados.T,CT=v.lados&&v.lados.CT;
  if(T&&CT&&T.n&&CT.n){var pt=T.g/T.n,pc2=CT.g/CT.n,forte=pt>=pc2?['TR',T,'CT',CT]:['CT',CT,'TR',T];
-  C.push({k:'Lado mais forte',n:forte[0],cor:forte[0]==='TR'?'tr':'ct',t:Math.abs(pt-pc2)<.05?'Os dois lados ficaram parecidos: '+T.g+' de '+T.n+' de TR e '+CT.g+' de '+CT.n+' de CT.':'O seu time venceu '+forte[1].g+' de '+forte[1].n+' rounds de '+forte[0]+', contra '+forte[3].g+' de '+forte[3].n+' de '+forte[2]+'.'})}
+  var parecido=Math.abs(pt-pc2)<.05,txtPar='Os dois lados ficaram parecidos: '+T.g+' de '+T.n+' de TR e '+CT.g+' de '+CT.n+' de CT.';
+  if(v.venceu===false){var fraco=pt<pc2?['TR',T,'CT',CT]:['CT',CT,'TR',T];
+   C.push({k:'Lado mais fraco',n:fraco[0],cor:fraco[0]==='TR'?'tr':'ct',t:parecido?txtPar:'O seu time venceu só '+fraco[1].g+' de '+fraco[1].n+' rounds de '+fraco[0]+', contra '+fraco[3].g+' de '+fraco[3].n+' de '+fraco[2]+'.'})}
+  else C.push({k:'Lado mais forte',n:forte[0],cor:forte[0]==='TR'?'tr':'ct',t:parecido?txtPar:'O seu time venceu '+forte[1].g+' de '+forte[1].n+' rounds de '+forte[0]+', contra '+forte[3].g+' de '+forte[3].n+' de '+forte[2]+'.'})}
  var ps=R.filter(ehPistol);if(ps.length)C.push({k:'Pistols',n:ps.filter(function(r){return r.v==='nos'}).length+' de '+ps.length,t:pistolsTxt(R)});
  var tn=c&&c.mortes_tradaveis?c.mortes_trocadas/c.mortes_tradaveis:null,te=e&&e.mortes_tradaveis?e.mortes_trocadas/e.mortes_tradaveis:null;
  if(tn!=null&&te!=null&&tn>te+.04)C.push({k:'Trades',n:Math.round(tn*100)+'%',t:'das mortes do seu time foram trocadas, contra '+Math.round(te*100)+'% do adversário.'});
@@ -3079,6 +3085,11 @@ function cartoesPorque(v){
   C.push({k:'Clutches',n:String(c.clutches_ganhos),t:(c.clutches_ganhos===1?'clutch vencido':'clutches vencidos')+(quem.length?': '+quem.join(', ')+'.':'.')})}
  var ec=R.filter(function(r){return r.v==='nos'&&compraDe(r,'nos')==='eco'&&compraDe(r,'eles')==='full'}).length;
  if(ec)C.push({k:'Ecos vencidos',n:String(ec),t:ec===1?'round ganho jogando de eco contra o adversário armado.':'rounds ganhos jogando de eco contra o adversário armado.'});
+ var arm=armadosDe(R);
+ if(v.venceu===false){var base=C.filter(function(x){return x.k==='First kill'||x.k==='Lado mais fraco'||x.k==='Pistols'});
+  if(arm.n)base.unshift({k:'Armados',n:arm.g+' de '+arm.n,t:'rounds vencidos com os dois times armados. É onde a partida se decide.'});
+  return base.slice(0,4)}
+ if(arm.n&&arm.g*2>arm.n&&C.length<4)C.push({k:'Armados',n:arm.g+' de '+arm.n,t:'rounds vencidos com os dois times armados.'});
  return C.slice(0,4);
 }
 function pontosAtencao(v){
@@ -3160,7 +3171,7 @@ function tipoResultado(v){
   return {t:'Vitória',cls:'ok',d:''};
  }
  if(v.venceu===false){
-  if(n<5)return {t:'Derrota por atropelo',cls:'no',d:'O seu time fez menos de 5 rounds.'};
+  if(n<5)return {t:'Foram atropelados',cls:'no',d:'O seu time fez menos de 5 rounds.'};
   if(ot||e-n<=2)return {t:'Derrota no quase',cls:'no',d:ot?'Perdida na prorrogação.':'Perdida nos últimos rounds.'};
   return {t:'Derrota',cls:'no',d:''};
  }
@@ -3203,7 +3214,7 @@ function htmlAnalisePartida(v,o){
  var lados=[];R.forEach(function(r){if(lados[lados.length-1]!==r.l.nos)lados.push(r.l.nos)});lados=lados.filter(function(l,i){return lados.indexOf(l)===i});
  var nomeTime=o.nome||(ME&&ME.cla&&ME.cla.nome)||'';
  var vi0=viradaDe(v),placar=o.semPlacar?'':cabPartida({k:nomeTime?'Seu time':'',nome:nomeTime||'Seu time',nos:v.placar.nos,eles:v.placar.eles,res:res,lados:ladosDe(v),rounds:R.length,mapa:v.mapa}).replace(/<\/div>$/,(vi0&&vi0.tipo==='fez'?tagVirada():'')+'</div>');
- var leg='Como ler\nAzul: round vencido como CT\nLaranja: round vencido como TR\nP: pistol (1º round do 1º e do 2º tempo)\n★: clutch vencido\nNúmero em vermelho: first kill do adversário\n⚑: último round da partida\n\nToque em um round para ver o que aconteceu nele.';
+ var leg='Como ler\nAzul: round vencido como CT\nLaranja: round vencido como TR\nP: pistol (1º round do 1º e do 2º tempo)\nEstrela: clutch vencido\nNúmero em vermelho: first kill do adversário\nBandeira: último round da partida\n\nToque em um round para ver o que aconteceu nele.';
  var mom='<div class="apx-c apx-mom"><div class="apx-h"><h4 class="apx-h4i">Como o placar andou '+info(leg)+'</h4><span class="apx-dica">Toque em um round</span></div>'+(ALT_PLACAR==='B'?placarNoCard(v):'')+linhaRounds(v)+resumoPartida(v,ALT_PLACAR==='B')+'</div>';
  var M=momentosDe(v);
  var mc='<div class="apx-c apx-mc"><h4>Momentos-chave</h4>'+M.map(function(t){return '<div class="mc-t"><div class="mc-h"><span>'+esc(t.tit)+'</span><b>'+t.pl[0]+' : '+t.pl[1]+'</b></div><ul>'+t.L.map(function(x){return '<li class="'+(x.ok?'ok':'no')+'"><span class="mc-n">'+x.n+'</span><span class="mc-tx">'+esc(x.t)+'</span><span class="mc-r">'+(x.ok?'Venceu':'Perdeu')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
