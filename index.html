@@ -1583,6 +1583,89 @@ nav>a.on{border-radius:var(--r-sm)}
 .fichas a.on,.fichas a.on:focus,.fichas a.on:active{border-radius:12px 12px 0 0;outline:none;box-shadow:none}
 .fichas a.on::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-2px;height:3px;background:var(--panel)}
 .fichas a:focus-visible{outline:2px solid var(--t-text);outline-offset:-4px;border-radius:12px 12px 0 0}
+/* tela da partida (16/12): selo do rank compacto, legenda no (i), prorrogação lado a lado, virada */
+.dx-t td.c .rt{width:auto;margin:0 auto}
+.dx-t td.c .rt>b{flex:none;padding:1px 9px 0 7px}
+.apx-h4i{display:flex;align-items:center;gap:8px}
+.lr-ot2{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+.lr-meia{min-width:0}
+.lr-sub{display:block;margin:0 0 6px;font:600 12px var(--body);color:var(--muted)}
+.lr-sub b{color:var(--text);margin-left:4px}
+.apx-at{margin:22px 0 4px;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--red-text)}
+.apx-vir{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:700 12.5px var(--body);white-space:nowrap}
+.apx-vir-fez{background:rgba(var(--ct-rgb),.16);color:var(--ct-text)}
+.apx-vir-sofreu{background:rgba(var(--red-rgb),.16);color:var(--red-text)}
+.lr-ot .lr-lab{padding-top:26px}
+.lr-ot .lr-sub{margin-bottom:12px}
+/* análise da partida, versão 2 (16/12) */
+.apx-dois2{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.apx-dica{font:500 12.5px var(--body);color:var(--muted)}
+.apx-mc h4{margin-bottom:14px}
+.mc-t+.mc-t{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.mc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font:600 13px var(--body);color:var(--muted)}
+.mc-h b{font:800 15px var(--disp);color:var(--text)}
+.mc-t ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mc-t li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:rgba(var(--w),.03)}
+.mc-n{display:grid;place-items:center;height:24px;border-radius:6px;background:rgba(var(--w),.06);font:700 12px var(--body);color:var(--muted)}
+.mc-tx{font:500 14px/1.35 var(--body);color:var(--text)}
+.mc-r{font:700 12px var(--body);padding:3px 8px;border-radius:999px}
+.mc-t li.ok .mc-r{background:rgba(var(--ct-rgb),.14);color:var(--ct-text)}
+.mc-t li.no .mc-r{background:rgba(var(--red-rgb),.14);color:var(--red-text)}
+.apx-pq{margin-top:18px}
+.apx-pq>h4{margin:0 0 14px;font:800 20px var(--disp)}
+.pq-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pq-c{padding:20px 20px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel2);display:flex;flex-direction:column;gap:6px;min-width:0}
+.pq-k{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pq-n{font:900 44px/1.05 var(--disp);letter-spacing:-.02em;color:var(--t-text)}
+.pq-n.pq-tr{color:#f0a43a}.pq-n.pq-ct{color:var(--ct-text)}
+[data-modo="claro"] .pq-n.pq-tr{color:#a86400}
+.pq-c p{margin:0;font:500 14.5px/1.45 var(--body);color:var(--text)}
+.at-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.apx-at2>h4{color:var(--red-text)}
+.at-c{padding:16px 18px;border:1px solid rgba(var(--red-rgb),.55);border-radius:var(--r-md);background:rgba(var(--red-rgb),.05);min-width:0}
+.at-c b{display:block;margin-bottom:4px;font:700 15.5px var(--body)}
+.at-c p{margin:0;font:500 14px/1.45 var(--body);color:var(--muted)}
+@media(max-width:1100px){.apx-dois2{grid-template-columns:minmax(0,1fr)}.pq-g{grid-template-columns:repeat(2,minmax(0,1fr))}.at-g{grid-template-columns:1fr}}
+@media(max-width:480px){.pq-g{grid-template-columns:1fr}}
+@media(max-width:640px){.pq-n{font-size:36px}.pq-c{padding:16px}}
+#rd-pop{position:fixed;z-index:320;max-width:300px;display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--panel2);box-shadow:0 18px 40px -16px rgba(0,0,0,.55);font:500 13.5px/1.4 var(--body);color:var(--muted)}
+#rd-pop b{color:var(--text);font-size:14px;margin-bottom:2px}
+.rdp[aria-pressed="true"]{outline:2px solid var(--t-text);outline-offset:2px;border-radius:6px}
+/* virada no placar: texto com brilho passando */
+.apx-sb{position:relative}
+.apx-virada{position:absolute;left:50%;top:12px;transform:translateX(-50%);font:900 15px/1 var(--disp);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--t-text);background:linear-gradient(100deg,var(--t-text) 0 40%,#fff 50%,var(--t-text) 60% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(var(--t-rgb),.55));animation:virada-brilho 2.8s ease-in-out infinite;white-space:nowrap}
+@keyframes virada-brilho{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.apx-virada{animation:none;-webkit-text-fill-color:var(--t-text)}}
+.apx-sb:has(.apx-virada) .apx-pl{margin-top:16px}
+@media(max-width:640px){.apx-virada{position:static;transform:none;grid-column:1/-1;order:-1;justify-self:start;font-size:13px}.apx-sb:has(.apx-virada) .apx-pl{margin-top:0}}
+/* tipos de resultado, ícones dos pontos de atenção e alternativas do card do placar (16/12) */
+.pq-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:0 0 14px}
+.pq-top h4{margin:0;font:800 20px var(--disp)}
+.tipo{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:700 13px var(--body);white-space:nowrap}
+.tipo-ok{background:rgba(var(--ct-rgb),.14);color:var(--ct-text)}
+.tipo-no{background:rgba(var(--red-rgb),.14);color:var(--red-text)}
+.tipo-d{font:500 13.5px var(--body);color:var(--muted)}
+.at-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.at-h b{margin:0;flex:1;min-width:0}
+.at-ic{width:22px;height:22px;flex:none;color:var(--red-text)}
+.at-c{display:flex;flex-direction:column}.at-c p{flex:1}
+.at-imp{align-self:flex-start;margin-top:12px;font:600 11.5px var(--body);padding:3px 8px;border-radius:999px;background:rgba(var(--red-rgb),.12);color:var(--red-text);white-space:nowrap}
+.rs-p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}.rs-p.rs-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rs-p>div{padding:12px 14px;border-radius:12px;background:rgba(var(--w),.04);display:grid;gap:4px;min-width:0}
+.rs-p span{font:600 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rs-p b{font:800 20px var(--disp);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.rs-p,.rs-p.rs-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin:4px 0 14px;padding:16px 18px;border-radius:12px;background:rgba(var(--w),.04)}
+.pc-t{display:grid;gap:3px;padding-left:12px;border-left:3px solid}
+.pc-t b{font:800 17px var(--disp)}
+.pc-t span{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pc-dir{text-align:right;padding-left:0;padding-right:12px;border-left:0;border-right:3px solid}
+.pc-ct{border-color:var(--ct)}.pc-tr{border-color:#f0a43a}
+.pc-pl{position:relative;display:flex;align-items:center;gap:14px;font:900 52px/1 var(--disp)}
+.pc-pl i{font:italic 800 18px var(--body);color:var(--dim)}
+.pc-ct-n{color:var(--ct)}.pc-tr-n{color:#f0a43a}
+.pc-vir{top:-18px}
+@media(max-width:640px){.pc{grid-template-columns:1fr auto 1fr;padding:12px;gap:8px}.pc-pl{font-size:36px;gap:8px}.pc-t b{font-size:14px}.pc-t span{font-size:10px}}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
@@ -2848,7 +2931,7 @@ function desenharPartidasTime(){
 function chipRound(r,j){
  var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:'?'};
  var t=['Round '+r.n+' ('+(r.l.nos==='T'?'TR':'CT')+')',r.v==='nos'?'vitória':r.v==='eles'?'derrota':'sem resultado'];
- if(r.pi)t.push('pistola');else t.push('compra '+r.c.nos+' contra '+r.c.eles);
+ if(ehPistol(r))t.push('pistol');else t.push('compra '+r.c.nos+' contra '+r.c.eles);
  if(r.ab)t.push(r.ab.por==='nos'?'primeiro duelo ganho':'primeiro duelo perdido');
  if(r.dp==='nos')t.push('vantagem numérica desperdiçada');
  r.cl.forEach(function(c){t.push('clutch 1x'+c.vs+' de '+nm(c.s)+(c.ganhou?' (venceu)':' (perdeu)'))});
@@ -2869,7 +2952,7 @@ function chipLado(l){return '<span class="apx-lado apx-'+(l==='T'?'tr':'ct')+'">
 function detRound(r,j){
  var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:'?'};
  var t=['Round '+r.n+' ('+(r.l.nos==='T'?'TR':'CT')+')',r.v==='nos'?'vitória':r.v==='eles'?'derrota':'sem resultado'];
- if(r.pi)t.push('pistola');else t.push('compra '+r.c.nos+' contra '+r.c.eles);
+ if(ehPistol(r))t.push('pistol');else t.push('compra '+r.c.nos+' contra '+r.c.eles);
  if(r.ab)t.push(r.ab.por==='nos'?'primeiro duelo ganho':'primeiro duelo perdido');
  if(r.dp==='nos')t.push('vantagem numérica desperdiçada');
  r.cl.forEach(function(c){t.push('clutch 1x'+c.vs+' de '+nm(c.s)+(c.ganhou?' (venceu)':' (perdeu)'))});
@@ -2877,21 +2960,154 @@ function detRound(r,j){
  return t.join(' - ');
 }
 // linha do tempo no estilo do placar do CS2, separada por tempo: em cima os rounds do seu time, embaixo os do adversário
+// pistol só abre o 1º e o 2º tempo; a prorrogação começa com armamento cheio (Juan, 16/12)
+function ehPistol(r){return !!r.pi&&r.n<=24}
+function tempoDe(n){return n<=12?0:n<=24?1:2+Math.floor((n-25)/3)}
+function placarAte(R,n){var a=0,b=0;R.forEach(function(r){if(r.n<=n){if(r.v==='nos')a++;else if(r.v==='eles')b++}});return [a,b]}
 function linhaRounds(v){
  var R=v.rounds,N=R.length;if(!N)return '';
- var outro=function(l){return l==='T'?'CT':'T'};
- var seg=[],cur=null;
- R.forEach(function(r,i){if(!cur||cur.l!==r.l.nos){cur={l:r.l.nos,rs:[],ini:i};seg.push(cur)}cur.rs.push(r)});
- var html=seg.map(function(sg,k){
-  var cap=k<2?12:3,tit=k<2?(k+1)+'º tempo':'Prorrogação '+(Math.floor((k-2)/2)+1);
-  var n=sg.rs.filter(function(r){return r.v==='nos'}).length,e=sg.rs.filter(function(r){return r.v==='eles'}).length;
-  var cel=sg.rs.map(function(r,j){
-   var w=r.v==='nos'?r.l.nos:outro(r.l.nos),m=r.cl.some(function(c){return c.ganhou})?'★':r.pi?'P':'';
-   var t='<span class="lr-b lr-'+(w==='T'?'tr':'ct')+'">'+m+'</span>',ult=sg.ini+j===N-1;
-   return '<button type="button" class="lr-c rdp'+(ult?' lr-fim':'')+'" data-t="'+esc(detRound(r,v.jogadores))+'" aria-label="'+esc(detRound(r,v.jogadores))+'"><span>'+(r.v==='nos'?t:'')+'</span><span>'+(r.v==='eles'?t:'')+'</span><small'+(r.ab&&r.ab.por==='eles'?' class="lr-ab"':'')+'>'+r.n+'</small></button>'}).join('');
-  for(var x=sg.rs.length;x<cap&&sg===seg[seg.length-1];x++)cel+='<span class="lr-c lr-vz" aria-hidden="true"><span></span><span></span><small>'+(sg.ini+x+1)+'</small></span>';
-  return '<div class="lr-t"><div class="lr-h"><span>'+tit+' - '+(sg.l==='T'?'TR':'CT')+'</span><b>'+n+' : '+e+'</b></div><div class="lr-row"><div class="lr-lab" aria-hidden="true"><span>Seu time</span><span>Adversário</span></div><div class="lr-g" style="--n:'+Math.max(cap,sg.rs.length)+'">'+cel+'</div></div></div>'}).join('');
+ var outro=function(l){return l==='T'?'CT':'T'},ultN=R[N-1].n;
+ var seg=[];R.forEach(function(r){var k=tempoDe(r.n);if(!seg[k])seg[k]={k:k,l:r.l.nos,rs:[]};seg[k].rs.push(r)});seg=seg.filter(Boolean);
+ var ult=seg[seg.length-1];
+ var grade=function(sg,cap){
+  var ini=sg.k<2?sg.k*12:24+(sg.k-2)*3;
+  var cel=sg.rs.map(function(r){
+   var w=r.v==='nos'?r.l.nos:outro(r.l.nos),m=r.cl.some(function(c){return c.ganhou})?'★':ehPistol(r)?'P':'';
+   var t='<span class="lr-b lr-'+(w==='T'?'tr':'ct')+'">'+m+'</span>',d=esc(detRoundL(r,v.jogadores,v.rounds).join('\n'));
+   return '<button type="button" class="lr-c rdp'+(r.n===ultN?' lr-fim':'')+'" data-t="'+d+'" aria-label="'+d+'"><span>'+(r.v==='nos'?t:'')+'</span><span>'+(r.v==='eles'?t:'')+'</span><small'+(r.ab&&r.ab.por==='eles'?' class="lr-ab"':'')+'>'+r.n+'</small></button>'}).join('');
+  for(var x=sg.rs.length;x<cap&&sg===ult;x++)cel+='<span class="lr-c lr-vz" aria-hidden="true"><span></span><span></span><small>'+(ini+x+1)+'</small></span>';
+  return '<div class="lr-g" style="--n:'+Math.max(cap,sg.rs.length)+'">'+cel+'</div>'};
+ var pl=function(rs){return rs.filter(function(r){return r.v==='nos'}).length+' : '+rs.filter(function(r){return r.v==='eles'}).length};
+ var lab='<div class="lr-lab" aria-hidden="true"><span>Seu time</span><span>Adversário</span></div>';
+ var html='';
+ seg.forEach(function(sg){if(sg.k>=2)return;
+  html+='<div class="lr-t"><div class="lr-h"><span>'+(sg.k+1)+'º tempo - '+(sg.l==='T'?'TR':'CT')+'</span><b>'+pl(sg.rs)+'</b></div><div class="lr-row">'+lab+grade(sg,12)+'</div></div>'});
+ /* prorrogação: as duas metades (3 rounds cada) lado a lado, num bloco só */
+ var ot=seg.filter(function(sg){return sg.k>=2});
+ var meia=function(sg){return '<div class="lr-meia"><span class="lr-sub">'+(sg.l==='T'?'TR':'CT')+' <b>'+pl(sg.rs)+'</b></span>'+grade(sg,3)+'</div>'};
+ for(var i=0;i<ot.length;i+=2){
+  var a=ot[i],b=ot[i+1],num=Math.floor((a.k-2)/2)+1;
+  html+='<div class="lr-t lr-ot"><div class="lr-h"><span>Prorrogação'+(ot.length>2?' '+num:'')+'</span><b>'+pl(a.rs.concat(b?b.rs:[]))+'</b></div><div class="lr-row">'+lab+'<div class="lr-ot2">'+meia(a)+(b?meia(b):'<div class="lr-meia"></div>')+'</div></div></div>'}
  return '<div class="lr"><div class="lr-ts">'+html+'</div></div>';
+}
+// "Por que seu time ganhou": frases do ponto de vista de quem está vendo (16/12)
+// virada = terminou o 1º tempo perdendo e venceu a partida (com ou sem prorrogação)
+function viradaDe(v){
+ var R=v.rounds||[];if(R.length<13||v.venceu==null)return null;
+ var h=placarAte(R,12),reg=placarAte(R,24),ot=R[R.length-1].n>24;
+ if(v.venceu&&h[0]<h[1])return {tipo:'fez',h:h,reg:reg,ot:ot};
+ if(!v.venceu&&h[0]>h[1])return {tipo:'sofreu',h:h,reg:reg,ot:ot};
+ return null;
+}
+var TIT_ERRO={'Aberturas negativas':'First kill do adversário'};
+function seuTime(t){return String(t).replace(/O time perdeu o primeiro duelo em (\d+) de (\d+) rounds/,'O adversário fez a first kill em $1 de $2 rounds').replace(/quando abriu positivo/,'quando fez a first kill').replace(/^O time /,'O seu time ').replace(/([,.:;] )o time /g,'$1o seu time ').replace(/ que o time\b/g,' que o seu time')}
+// ---- Leitura da partida (regras do Juan, 16/12) ----
+// Pistol: 1º round do 1º e do 2º tempo. A prorrogação começa com dinheiro fixo: todo mundo armado.
+// Forçado: depois de perder o pistol (ou em qualquer round), o time gasta quase tudo sem ficar armado completo.
+// Eco: o time não compra (guarda dinheiro). Armado: rifle, colete com capacete, granadas e kit.
+// Primeiro armado: o primeiro round do tempo em que os dois times jogam armados.
+// O robô classifica a compra pelo equipamento médio no fim do congelamento: pistola, eco, force, full.
+function compraDe(r,q){var c=r.c&&r.c[q];if(r.n>24)return 'full';if(c==='pistola'&&!ehPistol(r))return 'full';return c||''}
+var NOME_COMPRA={pistola:'pistol',eco:'eco',force:'compra parcial',forcado:'forçado',meia:'meia-compra',heroi:'compra de herói',full:'armado'};
+// partidas lidas a partir de 16/12 trazem forcado/meia/heroi (o robô lê o dinheiro no banco); as antigas trazem force
+function ehParcial(c){return c==='force'||c==='forcado'||c==='meia'||c==='heroi'}
+// O robô ainda não lê o dinheiro no banco, então "force" junta meia-compra e forçado.
+// Logo depois de perder o pistol, a compra parcial é forçado (o time gasta o bônus de derrota inteiro).
+function posPistolPerdido(R,r){if(r.n!==2&&r.n!==14)return false;var p=rd(R,r.n-1);return !!p&&p.v==='eles'}
+function posPistolGanho(R,r){if(r.n!==2&&r.n!==14)return false;var p=rd(R,r.n-1);return !!p&&p.v==='nos'}
+function rotCompra(R,r,q){var c=compraDe(r,q);if(ehPistol(r))return 'pistol';if(NOME_COMPRA[c]&&c!=='force'&&c!=='full'&&c!=='meia')return NOME_COMPRA[c];if(c==='force'){var perdeu=q==='nos'?posPistolPerdido(R,r):posPistolGanho(R,r);return perdeu?'forçado':'compra parcial'}
+ if(c==='full'&&r.n<=24&&(r.n===2||r.n===14)){var o=compraDe(r,q==='nos'?'eles':'nos'),ganhou=q==='nos'?posPistolGanho(R,r):posPistolPerdido(R,r);if(ganhou&&o==='eco')return 'anti-eco'}
+ if(c==='meia'&&(r.n===2||r.n===14)){var o2=compraDe(r,q==='nos'?'eles':'nos'),g3=q==='nos'?posPistolGanho(R,r):posPistolPerdido(R,r);if(g3&&o2==='eco')return 'anti-eco'}
+ return NOME_COMPRA[c]||c||'?'}
+function plantouNos(r){return !!r.pl&&r.l.nos==='T'}
+function plantouEles(r){return !!r.pl&&r.l.nos==='CT'}
+function rd(R,n){for(var i=0;i<R.length;i++)if(R[i].n===n)return R[i];return null}
+function nomeLado(l){return l==='T'?'TR':'CT'}
+// momentos-chave de cada tempo: pistol, o round seguinte (forçado ou anti-eco), o primeiro armado e os ecos
+function momentosDe(v){
+ var R=v.rounds||[],T=[];
+ [1,13].forEach(function(ini,k){
+  var p=rd(R,ini);if(!p)return;
+  var L=[],lado=nomeLado(p.l.nos),gp=p.v==='nos';
+  L.push({n:p.n,ok:gp,t:(gp?'Venceu':'Perdeu')+' o pistol de '+lado+(!gp&&p.l.nos==='T'&&p.pl?', mas plantou a C4 (+800 para o time)':gp&&p.l.nos==='CT'&&p.pl?' (o adversário plantou)':gp&&p.l.nos==='T'&&p.pl?' (plantou a C4)':'')});
+  var r2=rd(R,ini+1);
+  if(r2){var cn=compraDe(r2,'nos'),ce=compraDe(r2,'eles'),g2=r2.v==='nos';
+   if(!gp&&(cn==='force'||cn==='forcado'))L.push({n:r2.n,ok:g2,t:(g2?'Forçou e venceu o forçado. A economia do adversário quebrou':'Forçou e perdeu o forçado')});
+   else if(!gp&&cn==='meia')L.push({n:r2.n,ok:g2,t:'Fez meia-compra depois do pistol perdido e '+(g2?'venceu':'perdeu')});
+   else if(!gp&&cn==='eco')L.push({n:r2.n,ok:g2,t:g2?'Economizou (eco) e mesmo assim venceu o round':'Economizou (eco) para comprar armado depois'});
+   else if(!gp&&cn==='full')L.push({n:r2.n,ok:g2,t:'Comprou armado logo depois do pistol perdido e '+(g2?'venceu':'perdeu')});
+   else if(gp&&(ce==='force'||ce==='forcado'))L.push({n:r2.n,ok:g2,t:'O adversário forçou e o seu time '+(g2?'segurou o forçado':'perdeu para o forçado')});
+   else if(gp&&ce==='meia')L.push({n:r2.n,ok:g2,t:'O adversário fez meia-compra e o seu time '+(g2?'venceu':'perdeu')});
+   else if(gp&&ce==='eco')L.push({n:r2.n,ok:g2,t:'Anti-eco: o adversário economizou e o seu time '+(g2?'venceu':'perdeu o round')});
+   else if(gp)L.push({n:r2.n,ok:g2,t:(g2?'Confirmou a vantagem do pistol':'Perdeu o round seguinte ao pistol')})}
+  var fim=ini+11,arm=null;
+  R.forEach(function(r){if(!arm&&r.n>ini&&r.n<=fim&&compraDe(r,'nos')==='full'&&compraDe(r,'eles')==='full')arm=r});
+  if(arm)L.push({n:arm.n,ok:arm.v==='nos',t:(arm.v==='nos'?'Venceu':'Perdeu')+' o primeiro armado de '+lado});
+  R.forEach(function(r){if(r.n>ini+1&&r.n<=fim&&r.v==='nos'&&compraDe(r,'nos')==='eco'&&compraDe(r,'eles')==='full')L.push({n:r.n,ok:true,t:'Venceu um round de eco contra o adversário armado'})});
+  R.forEach(function(r){if(r.n>ini+1&&r.n<=fim&&r.v==='eles'&&compraDe(r,'nos')==='full'&&compraDe(r,'eles')==='eco')L.push({n:r.n,ok:false,t:'Perdeu armado para um eco do adversário'})});
+  R.forEach(function(r){if(r.n>ini+1&&r.n<=fim&&compraDe(r,'nos')==='forcado')L.push({n:r.n,ok:r.v==='nos',t:'Forçou e '+(r.v==='nos'?'venceu':'perdeu')+' o forçado'})});
+  R.forEach(function(r){if(r.n>ini+1&&r.n<=fim&&r.v==='nos'&&compraDe(r,'eles')==='forcado')L.push({n:r.n,ok:true,t:'O adversário forçou e o seu time segurou'})});
+  R.forEach(function(r){if(r.n>ini&&r.n<=fim&&compraDe(r,'nos')==='heroi')L.push({n:r.n,ok:r.v==='nos',t:'Compra de herói (um armado, o resto em eco) e '+(r.v==='nos'?'venceu':'perdeu')})});
+  var vist={};L=L.filter(function(x){if(vist[x.n])return false;vist[x.n]=1;return true});
+  L.sort(function(a,b){return a.n-b.n});
+  var pl=placarAte(R.filter(function(r){return r.n>=ini&&r.n<=fim}),fim);
+  T.push({tit:(k+1)+'º tempo - '+lado,pl:pl,L:L});
+ });
+ var ot=R.filter(function(r){return r.n>24});
+ if(ot.length){var g=ot.filter(function(r){return r.v==='nos'}).length;
+  T.push({tit:'Prorrogação',pl:[g,ot.length-g],L:[{n:25,ok:g>ot.length-g,t:'Todo mundo armado desde o 1º round. O seu time venceu '+g+' de '+ot.length+'.'}]})}
+ return T;
+}
+function pistolsTxt(R){
+ var ps=R.filter(ehPistol);if(!ps.length)return null;
+ var g=ps.filter(function(r){return r.v==='nos'});
+ if(ps.length===2){if(g.length===2)return 'Venceu os dois pistols.';if(!g.length)return 'Perdeu os dois pistols.';return 'Venceu o pistol de '+nomeLado(g[0].l.nos)+' e perdeu o de '+nomeLado(ps.filter(function(r){return r.v!=='nos'})[0].l.nos)+'.'}
+ return g.length?'Venceu o pistol.':'Perdeu o pistol.';
+}
+// cartões do "Por que seu time ganhou": número grande + uma frase
+function cartoesPorque(v){
+ var C=[],c=v.coletivo&&v.coletivo.nos,e=v.coletivo&&v.coletivo.eles,R=v.rounds||[];
+ if(c){var nAb=c.aberturas_positivas+c.aberturas_negativas;
+  if(nAb)C.push({k:'First kill',n:Math.round(c.aberturas_positivas/nAb*100)+'%',t:'dos rounds o seu time fez a first kill.'+(c.aberturas_positivas?' Com ela, venceu '+c.venceu_apos_abertura_positiva+' de '+c.aberturas_positivas+' ('+Math.round(c.venceu_apos_abertura_positiva/c.aberturas_positivas*100)+'%).':'')})}
+ var T=v.lados&&v.lados.T,CT=v.lados&&v.lados.CT;
+ if(T&&CT&&T.n&&CT.n){var pt=T.g/T.n,pc2=CT.g/CT.n,forte=pt>=pc2?['TR',T,'CT',CT]:['CT',CT,'TR',T];
+  C.push({k:'Lado mais forte',n:forte[0],cor:forte[0]==='TR'?'tr':'ct',t:Math.abs(pt-pc2)<.05?'Os dois lados ficaram parecidos: '+T.g+' de '+T.n+' de TR e '+CT.g+' de '+CT.n+' de CT.':'O seu time venceu '+forte[1].g+' de '+forte[1].n+' rounds de '+forte[0]+', contra '+forte[3].g+' de '+forte[3].n+' de '+forte[2]+'.'})}
+ var ps=R.filter(ehPistol);if(ps.length)C.push({k:'Pistols',n:ps.filter(function(r){return r.v==='nos'}).length+' de '+ps.length,t:pistolsTxt(R)});
+ var tn=c&&c.mortes_tradaveis?c.mortes_trocadas/c.mortes_tradaveis:null,te=e&&e.mortes_tradaveis?e.mortes_trocadas/e.mortes_tradaveis:null;
+ if(tn!=null&&te!=null&&tn>te+.04)C.push({k:'Trades',n:Math.round(tn*100)+'%',t:'das mortes do seu time foram trocadas, contra '+Math.round(te*100)+'% do adversário.'});
+ if(c&&c.clutches_ganhos){var quem=(v.jogadores||[]).filter(function(p){return p.clutches_ganhos}).map(function(p){return p.nome+(p.clutches_ganhos>1?' ('+p.clutches_ganhos+')':'')});
+  C.push({k:'Clutches',n:String(c.clutches_ganhos),t:(c.clutches_ganhos===1?'clutch vencido':'clutches vencidos')+(quem.length?': '+quem.join(', ')+'.':'.')})}
+ var ec=R.filter(function(r){return r.v==='nos'&&compraDe(r,'nos')==='eco'&&compraDe(r,'eles')==='full'}).length;
+ if(ec)C.push({k:'Ecos vencidos',n:String(ec),t:ec===1?'round ganho jogando de eco contra o adversário armado.':'rounds ganhos jogando de eco contra o adversário armado.'});
+ return C.slice(0,4);
+}
+function pontosAtencao(v){
+ var A=[],vi=viradaDe(v),c=v.coletivo&&v.coletivo.nos,e=v.coletivo&&v.coletivo.eles,R=v.rounds||[];
+ if(vi&&vi.tipo==='sofreu')A.push({k:'virada',p:.7,titulo:'Virada sofrida',texto:'O seu time fechou o 1º tempo vencendo por '+vi.h[0]+' a '+vi.h[1]+' e perdeu por '+v.placar.nos+' a '+v.placar.eles+'.'});
+ (v.erros||[]).filter(function(x){return x.peso>0.05}).forEach(function(x){A.push({k:x.id||'vantagem',p:x.peso,titulo:TIT_ERRO[x.titulo]||x.titulo,texto:seuTime(x.texto)})});
+ var tn=c&&c.mortes_tradaveis?c.mortes_trocadas/c.mortes_tradaveis:null,te=e&&e.mortes_tradaveis?e.mortes_trocadas/e.mortes_tradaveis:null;
+ if(tn!=null&&te!=null&&te>tn+.04)A.push({k:'trocas',p:.3,titulo:'Adversário trocou mais',texto:'O adversário trocou '+Math.round(te*100)+'% das mortes. O seu time, '+Math.round(tn*100)+'%.'});
+ var pe=R.filter(function(r){return r.v==='eles'&&compraDe(r,'nos')==='full'&&compraDe(r,'eles')==='eco'});
+ var pc=R.filter(function(r){return r.n<=24&&!ehPistol(r)&&ehParcial(compraDe(r,'nos'))&&!posPistolPerdido(R,r)});
+ var pcg=pc.filter(function(r){return r.v==='nos'}).length;
+ if(pc.length>=3&&pcg/pc.length<.4)A.push({k:'compra',p:.35,titulo:'Compras parciais demais',texto:'O seu time jogou '+pc.length+' rounds com compra parcial e venceu '+pcg+'. Fazer eco e comprar armado no round seguinte costuma render mais.'});
+ if(pe.length)A.push({k:'eco',p:.4,titulo:'Armado perdendo para eco',texto:'O seu time perdeu '+(pe.length===1?'1 round armado':pe.length+' rounds armados')+' para o adversário de eco (round '+pe.map(function(r){return r.n}).join(', ')+').'});
+ return A.slice(0,6);
+}
+function viradaNoCab(v){var c=el('dx-cab');if(!c||c.querySelector('.apx-virada'))return;var vi=viradaDe(v);if(vi&&vi.tipo==='fez')c.insertAdjacentHTML('beforeend',tagVirada())}
+function tagVirada(){return '<span class="apx-virada" role="status">Virada</span>'}
+// detalhe do round, em linhas (aparece flutuando ao tocar no round)
+function detRoundL(r,j,R){
+ var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:null};
+ var L=['Round '+r.n+' - '+nomeLado(r.l.nos)+' - '+(r.v==='nos'?'vitória':r.v==='eles'?'derrota':'sem resultado')];
+ var cn=compraDe(r,'nos'),ce=compraDe(r,'eles');
+ if(ehPistol(r))L.push('Round de pistol');else if(r.n>24)L.push('Prorrogação: os dois times armados');else if(cn)L.push('Seu time: '+rotCompra(R||[],r,'nos')+' - Adversário: '+rotCompra(R||[],r,'eles'));
+ if(r.ab){var q=r.ab.por==='nos'&&r.ab.k?nm(r.ab.k):null;L.push(r.ab.por==='nos'?'First kill do seu time'+(q?' ('+q+')':''):'First kill do adversário')}
+ if(r.pl)L.push(r.l.nos==='T'?'O seu time plantou a C4':'O adversário plantou a C4');
+ if(r.dp==='nos')L.push('Perdeu com vantagem numérica');
+ r.cl.forEach(function(c){L.push('Clutch 1x'+c.vs+' de '+(nm(c.s)||'?')+(c.ganhou?' - venceu':' - perdeu'))});
+ if(r.semTrade.length)L.push('Sem trade: '+r.semTrade.map(function(s){return nm(s)||'?'}).join(', '));
+ return L;
 }
 function graficoMomento(v){ /* diferença no placar round a round; fundo azul no tempo de CT e laranja no de TR */
  var R=v.rounds,N=R.length;if(!N)return '';
@@ -2917,53 +3133,112 @@ function pizzaRounds(fat){var t=fat.reduce(function(a,b){return a+b[0]},0);if(!t
 // cabeçalho da partida (placar de transmissão): usado na tela da partida e dentro da análise
 // c: {k:'Seu time', nome, nos, eles, res:'v'|'d'|'e'|'', lados:['CT','T'], rounds, mapa, data, id}
 function ladosDe(v){var l=[];(v.rounds||[]).forEach(function(r){if(r.l&&l.indexOf(r.l.nos)<0)l.push(r.l.nos)});return l}
-function ladosNoCab(v){var c=el('dx-cab'),l=c&&c.querySelector('.apx-lados');if(l)l.innerHTML=ladosDe(v).map(chipLado).join('')}
+function ladosNoCab(v){var c=el('dx-cab'),l=c&&c.querySelector('.apx-lados');if(l)l.innerHTML=ladosDe(v).map(chipLado).join('');viradaNoCab(v)}
 function cabPartida(c){
  var res=c.res||'';
  return '<div class="apx-sb apx-'+(res||'e')+'"'+(c.id?' id="'+c.id+'"':'')+'><div>'+(c.k?'<span class="apx-k">'+esc(c.k)+'</span>':'')+'<b class="apx-tm">'+esc(c.nome)+'</b><div class="apx-lados">'+(c.lados||[]).map(chipLado).join('')+'</div></div>'
   +'<div class="apx-pl"><span class="apx-nos">'+c.nos+'</span><i>:</i><span>'+c.eles+'</span></div>'
   +'<div class="apx-dir"><span class="apx-k">Resultado</span><b class="apx-res">'+(res==='v'?'Vitória':res==='d'?'Derrota':res==='e'?'Empate':'Partida')+'</b><span class="apx-k">'+c.rounds+' rounds'+(c.mapa?' - '+esc(nomeMapa(c.mapa)):'')+(c.data?' - '+c.data:'')+'</span></div></div>';
 }
+// ---- tipo de vitória ou derrota (Juan, 16/12) ----
+// Vitória por atropelo: o adversário fez menos de 5 rounds.
+// Vitória por consistência: venceu os 2 pistols, a maioria dos armados e a maioria dos clutches.
+// Vitória heroica: perdeu os 2 pistols, venceu um eco e a maioria dos clutches.
+// Vitória apertada: 13 a 11, 13 a 12 ou na prorrogação.
+// Derrota por atropelo: o seu time fez menos de 5 rounds. Derrota no quase: 11 a 13, 12 a 13 ou na prorrogação.
+function armadosDe(R){var a=R.filter(function(r){return compraDe(r,'nos')==='full'&&compraDe(r,'eles')==='full'});return {g:a.filter(function(r){return r.v==='nos'}).length,n:a.length}}
+function tipoResultado(v){
+ var R=v.rounds||[],c=v.coletivo&&v.coletivo.nos,n=v.placar.nos,e=v.placar.eles,ot=R.length&&R[R.length-1].n>24;
+ var ps=R.filter(ehPistol),pg=ps.filter(function(r){return r.v==='nos'}).length,arm=armadosDe(R);
+ var cl=c&&c.clutches?c.clutches_ganhos*2>=c.clutches:true;
+ var eco=R.some(function(r){return r.v==='nos'&&compraDe(r,'nos')==='eco'&&compraDe(r,'eles')!=='eco'&&!ehPistol(r)});
+ if(v.venceu===true){
+  if(e<5)return {t:'Vitória por atropelo',cls:'ok',d:'O adversário fez menos de 5 rounds.'};
+  if(ps.length===2&&pg===0&&eco&&cl)return {t:'Vitória heroica',cls:'ok',d:'Perdeu os dois pistols, venceu round de eco e segurou os clutches.'};
+  if(ps.length===2&&pg===2&&arm.n&&arm.g*2>arm.n&&cl)return {t:'Vitória por consistência',cls:'ok',d:'Venceu os dois pistols, a maioria dos armados e dos clutches.'};
+  if(ot||n-e<=2)return {t:'Vitória apertada',cls:'ok',d:ot?'Decidida na prorrogação.':'Decidida nos últimos rounds.'};
+  return {t:'Vitória',cls:'ok',d:''};
+ }
+ if(v.venceu===false){
+  if(n<5)return {t:'Derrota por atropelo',cls:'no',d:'O seu time fez menos de 5 rounds.'};
+  if(ot||e-n<=2)return {t:'Derrota no quase',cls:'no',d:ot?'Perdida na prorrogação.':'Perdida nos últimos rounds.'};
+  return {t:'Derrota',cls:'no',d:''};
+ }
+ return {t:'Empate',cls:'',d:''};
+}
+// ícones dos pontos de atenção (traço simples, sem copiar nada do jogo)
+var IC_AT={
+ trade:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ vantagem:'<path d="M4 18l6-6 4 4 6-8"/><path d="M14 8h6v6"/>',
+ abertura:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+ compra:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+ eco:'<path d="M12 3l8 4v5c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
+ virada:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+ trocas:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>'
+};
+function icAt(k){return '<svg class="at-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC_AT[k]||IC_AT.vantagem)+'</svg>'}
+function impacto(p){return p>=.5?'Alto impacto':p>=.25?'Médio impacto':'Baixo impacto'}
+// resumo da partida que ocupa o espaço embaixo da linha dos rounds (alternativa A)
+function resumoPartida(v,semLado){
+ var R=v.rounds||[];if(!R.length)return '';
+ var arm=armadosDe(R),f=R.filter(function(r){var c=compraDe(r,'nos');return (c==='forcado'||(c==='force'&&posPistolPerdido(R,r)))});
+ var ec=R.filter(function(r){return compraDe(r,'nos')==='eco'&&!ehPistol(r)});
+ var it=[['Começou de',nomeLado(R[0].l.nos)],['Mapa',nomeMapa(v.mapa||'')||'-'],['Armados vencidos',arm.n?arm.g+' de '+arm.n:'-'],['Forçados vencidos',f.length?f.filter(function(r){return r.v==='nos'}).length+' de '+f.length:'-'],['Ecos vencidos',ec.length?ec.filter(function(r){return r.v==='nos'}).length+' de '+ec.length:'-']];
+ if(semLado)it=it.slice(1);
+ return '<div class="rs-p'+(semLado?' rs-4':'')+'">'+it.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>';
+}
+// placar dentro do card (alternativa B)
+function placarNoCard(v){
+ var R=v.rounds||[];if(!R.length)return '';
+ var ln=R[0].l.nos,le=ln==='T'?'CT':'T',vi=viradaDe(v);
+ var lado=function(l){return l==='T'?'tr':'ct'};
+ return '<div class="pc">'+'<div class="pc-t pc-'+lado(ln)+'"><b>Seu time</b><span>Começou de '+nomeLado(ln)+'</span></div>'
+  +'<div class="pc-pl">'+(vi&&vi.tipo==='fez'?'<span class="apx-virada pc-vir">Virada</span>':'')+'<b class="pc-'+lado(ln)+'-n">'+v.placar.nos+'</b><i>x</i><b class="pc-'+lado(le)+'-n">'+v.placar.eles+'</b></div>'
+  +'<div class="pc-t pc-dir pc-'+lado(le)+'"><b>Adversário</b><span>Começou de '+nomeLado(le)+'</span></div></div>';
+}
+var ALT_PLACAR='B';
 function htmlAnalisePartida(v,o){
  o=o||{};
  var R=v.rounds,res=v.venceu===true?'v':v.venceu===false?'d':'e';
  var lados=[];R.forEach(function(r){if(lados[lados.length-1]!==r.l.nos)lados.push(r.l.nos)});lados=lados.filter(function(l,i){return lados.indexOf(l)===i});
  var nomeTime=o.nome||(ME&&ME.cla&&ME.cla.nome)||'';
- var placar=o.semPlacar?'':cabPartida({k:nomeTime?'Seu time':'',nome:nomeTime||'Seu time',nos:v.placar.nos,eles:v.placar.eles,res:res,lados:ladosDe(v),rounds:R.length,mapa:v.mapa});
- var leg='<div class="apx-leg lr-leg"><span><i class="lr-ct"></i>vencido como CT</span><span><i class="lr-tr"></i>vencido como TR</span><span><b>P</b> pistol</span><span><b class="apx-cl-t">★</b> clutch</span><span><b class="lr-ab">nº vermelho</b> 1º duelo perdido</span><span><b>⚑</b> fim da partida</span></div>';
- var mom='<div class="apx-c apx-mom"><h4>Como o placar andou</h4>'+linhaRounds(v)+leg
-  +'<p class="an-rd-det" aria-live="polite">Toque em um round para ver o que aconteceu nele.</p></div>';
- var perd=R.filter(function(r){return r.v==='eles'}),ganh=R.filter(function(r){return r.v==='nos'}).length;
- var pa=perd.filter(function(r){return r.ab&&r.ab.por==='eles'}).length,pf=perd.filter(function(r){return r.ab&&r.ab.por==='nos'}).length,po=perd.length-pa-pf;
- var fat=[[pa,'var(--red)','perdidos abrindo atrás'],[pf,'rgba(var(--red-rgb),.38)','perdidos abrindo na frente'],[po,'rgba(var(--w),.18)','perdidos sem duelo registrado'],[ganh,'var(--ct)','vencidos']];
- var cn=v.coletivo&&v.coletivo.nos,ce=v.coletivo&&v.coletivo.eles;
- var tr=function(c){return c&&c.mortes_tradaveis?c.mortes_trocadas/c.mortes_tradaveis:null};
- var tn=tr(cn),te=tr(ce);
- var linhas=v.relatorio.filter(function(l){return !/^(Vitória|Derrota|Empate) por \d/.test(l)});
- var er=v.erros.filter(function(e){return e.peso>0.05}).slice(0,3);
- var porque='<div class="apx-c"><h4>Por que '+(v.venceu===false?'perdeu':v.venceu===true?'ganhou':'empatou')+'</h4>'
-  +(linhas.length?'<div class="apx-rel">'+linhas.map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+'</div>':'')
-  +'<div class="apx-pz">'+pizzaRounds(fat)+'<div class="apx-pz-l">'+fat.filter(function(f){return f[0]}).map(function(f){return '<span><i style="background:'+f[1]+'"></i>'+f[0]+' '+f[2]+'</span>'}).join('')+'</div></div>'
-  +(tn!=null&&te!=null?'<div class="apx-cmp"><span>Trocas do time</span>'+apBarra(tn,'var(--ct)',8)+'<b>'+Math.round(tn*100)+'%</b><span>Adversário</span>'+apBarra(te,'var(--red)',8)+'<b>'+Math.round(te*100)+'%</b></div>':'')
-  +(er.length?'<div class="apx-er">'+er.map(function(e){return '<div title="'+esc(e.texto)+'"><b>'+esc(e.titulo)+'</b><small>'+esc(e.texto)+'</small></div>'}).join('')+'</div>':'')+'</div>';
+ var vi0=viradaDe(v),placar=o.semPlacar?'':cabPartida({k:nomeTime?'Seu time':'',nome:nomeTime||'Seu time',nos:v.placar.nos,eles:v.placar.eles,res:res,lados:ladosDe(v),rounds:R.length,mapa:v.mapa}).replace(/<\/div>$/,(vi0&&vi0.tipo==='fez'?tagVirada():'')+'</div>');
+ var leg='Como ler\nAzul: round vencido como CT\nLaranja: round vencido como TR\nP: pistol (1º round do 1º e do 2º tempo)\n★: clutch vencido\nNúmero em vermelho: first kill do adversário\n⚑: último round da partida\n\nToque em um round para ver o que aconteceu nele.';
+ var mom='<div class="apx-c apx-mom"><div class="apx-h"><h4 class="apx-h4i">Como o placar andou '+info(leg)+'</h4><span class="apx-dica">Toque em um round</span></div>'+(ALT_PLACAR==='B'?placarNoCard(v):'')+linhaRounds(v)+resumoPartida(v,ALT_PLACAR==='B')+'</div>';
+ var M=momentosDe(v);
+ var mc='<div class="apx-c apx-mc"><h4>Momentos-chave</h4>'+M.map(function(t){return '<div class="mc-t"><div class="mc-h"><span>'+esc(t.tit)+'</span><b>'+t.pl[0]+' : '+t.pl[1]+'</b></div><ul>'+t.L.map(function(x){return '<li class="'+(x.ok?'ok':'no')+'"><span class="mc-n">'+x.n+'</span><span class="mc-tx">'+esc(x.t)+'</span><span class="mc-r">'+(x.ok?'Venceu':'Perdeu')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
+ var cards=cartoesPorque(v),at=pontosAtencao(v);
+ var tp=tipoResultado(v);
+ var porque='<section class="apx-pq"><div class="pq-top"><h4>Por que seu time '+(v.venceu===false?'perdeu':v.venceu===true?'ganhou':'empatou')+'</h4><span class="tipo tipo-'+tp.cls+'">'+esc(tp.t)+'</span>'+(tp.d?'<span class="tipo-d">'+esc(tp.d)+'</span>':'')+'</div><div class="pq-g">'
+  +cards.map(function(x){return '<div class="pq-c"><span class="pq-k">'+esc(x.k)+'</span><b class="pq-n'+(x.cor?' pq-'+x.cor:'')+'">'+esc(x.n)+'</b><p>'+esc(x.t)+'</p></div>'}).join('')+'</div></section>';
+ var aten=at.length?'<section class="apx-pq apx-at2"><h4>Pontos de atenção</h4><div class="at-g">'+at.map(function(x){return '<div class="at-c"><div class="at-h">'+icAt(x.k)+'<b>'+esc(x.titulo)+'</b></div><p>'+esc(x.texto)+'</p><span class="at-imp">'+impacto(x.p||0)+'</span></div>'}).join('')+'</div></section>':'';
  var J=v.jogadores.slice().sort(function(a,b){return b.abates-a.abates});
  var mx=Math.max(1,Math.max.apply(null,J.map(function(p){return Math.max(p.abates,p.mortes)})));
  var jg='<div class="apx-c"><div class="apx-h"><h4>Cada jogador</h4><div class="apx-leg"><span><i style="background:var(--red)"></i>mortes</span><span><i style="background:var(--ct)"></i>abates</span></div></div>'
-  +'<div class="apx-jw"><div class="apx-j apx-jh"><span></span><span class="apx-dr">mortes</span><span>abates</span><span class="apx-st"><span>1º duelo</span><span>trades</span><span>sem trade</span><span>clutches</span></span></div>'
+  +'<div class="apx-jw"><div class="apx-j apx-jh"><span></span><span class="apx-dr">mortes</span><span>abates</span><span class="apx-st"><span>first kill</span><span>trades</span><span>sem trade</span><span>clutches</span></span></div>'
   +J.map(function(p){var o2={steam64:p.steam64,apelido:p.nome,avatar:p.avatar};
    return '<div class="apx-j"><span class="apx-nm">'+av(o2,'sm')+esc(p.nome)+'</span><span class="apx-b apx-dr"><b>'+p.mortes+'</b><i style="width:'+(p.mortes/mx*100).toFixed(1)+'%;background:var(--red)"></i></span><span class="apx-b"><i style="width:'+(p.abates/mx*100).toFixed(1)+'%;background:var(--ct)"></i><b>'+p.abates+'</b></span>'
     +'<span class="apx-st"><b>'+p.aberturas_ganhas+'/'+p.aberturas_perdidas+'</b><b>'+p.trades_feitos+'</b><b>'+p.mortes_sem_trade+'/'+p.mortes_tradaveis+'</b><b>'+p.clutches_ganhos+'/'+p.clutches+'</b></span></div>'
-    +(!o.time&&p.diagnostico&&p.diagnostico.length?'<p class="apx-dg">'+p.diagnostico.map(esc).join(' ')+'</p>':'')}).join('')+'</div></div>';
- return '<div class="an-det apx">'+placar+'<div class="apx-dois">'+mom+porque+'</div>'+jg+'</div>';
+    +(!o.time&&p.diagnostico&&p.diagnostico.length?'<p class="apx-dg">'+p.diagnostico.map(function(t){return esc(String(t).replace(/^Ganha o primeiro duelo/,'Faz a first kill').replace(/^Perde o primeiro duelo/,'Sofre a first kill').replace(/Abrir round sozinho/,'Entrar sozinho'))}).join(' ')+'</p>':'')}).join('')+'</div></div>';
+ return '<div class="an-det apx">'+placar+'<div class="apx-dois apx-dois2">'+mom+mc+'</div>'+porque+aten+jg+'</div>';
 }
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('rdp')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-// tocar (ou Enter) num round mostra o que aconteceu nele, logo abaixo da faixa
+// tocar (ou Enter) num round abre um cartão flutuando com o que aconteceu nele
+function fecharRdPop(){var p=el('rd-pop');if(p)p.remove();[].forEach.call(document.querySelectorAll('.rdp[aria-pressed]'),function(x){x.removeAttribute('aria-pressed')})}
 document.addEventListener('click',function(e){
- var b=e.target.closest&&e.target.closest('.an-det button.rd, .an-det .rdp');if(!b)return;
- var det=b.closest('.an-det'),box=det&&det.querySelector('.an-rd-det');if(!box)return;
- [].forEach.call(det.querySelectorAll('button.rd[aria-pressed],.rdp[aria-pressed]'),function(x){x.removeAttribute('aria-pressed')});
- b.setAttribute('aria-pressed','true');box.textContent=b.getAttribute('data-t');box.classList.add('on');
+ var b=e.target.closest&&e.target.closest('.an-det button.rd, .an-det .rdp');
+ if(!b){if(!(e.target.closest&&e.target.closest('#rd-pop')))fecharRdPop();return}
+ var era=b.getAttribute('aria-pressed')==='true';fecharRdPop();if(era)return;
+ b.setAttribute('aria-pressed','true');
+ var L=String(b.getAttribute('data-t')||'').split('\n');
+ var p=document.createElement('div');p.id='rd-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label',L[0]);
+ p.innerHTML='<b>'+esc(L[0])+'</b>'+L.slice(1).map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
+ document.body.appendChild(p);
+ var r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.min(window.innerWidth-w-10,Math.max(10,r.left+r.width/2-w/2)),y=r.top-h-10;
+ if(y<70)y=r.bottom+10;p.style.left=x+'px';p.style.top=y+'px';
 });
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharRdPop()});
+window.addEventListener('scroll',function(){if(el('rd-pop'))fecharRdPop()},{passive:true});
 function desenharAnalise(){
  var box=el('an-box');if(!box)return;
  var h='<article class="pro-c an-c">';
