@@ -14,9 +14,13 @@ export function lerEventos(dp, arquivo) {
     [], ['is_warmup_period']
   );
   const fe = ev.filter(e => e.event_name === 'round_freeze_end').map(e => e.tick);
-  const amostra = fe.length
-    ? dp.parseTicks(arquivo, ['team_num', 'name', 'steamid', 'current_equip_value'], fe)
-    : [];
+  // 16/12: também o dinheiro no banco depois da compra (balance), para separar forçado de meia-compra.
+  // Se o leitor não tiver esse campo, segue só com o equipamento (regra antiga).
+  let amostra = [];
+  if (fe.length) {
+    try { amostra = dp.parseTicks(arquivo, ['team_num', 'name', 'steamid', 'current_equip_value', 'balance'], fe); }
+    catch { amostra = dp.parseTicks(arquivo, ['team_num', 'name', 'steamid', 'current_equip_value'], fe); }
+  }
   const h = dp.parseHeader(arquivo);
   return { ev, amostra, mapa: h.map_name };
 }
@@ -61,8 +65,25 @@ export function calcular({ ev, amostra, mapa }) {
     const equip = { 2: 0, 3: 0 };
     for (const p of elenco) equip[p.team_num] += p.current_equip_value || 0;
     const n2 = vivos[2].length || 1, n3 = vivos[3].length || 1;
-    const pist = rounds.length === 0 || (rounds[rounds.length - 1].lados.A !== (ladoDoGrupo.A === 2 ? 'T' : 'CT'));
-    const buy = (v, n) => { const m = v / n; return pist ? 'pistola' : m < 1500 ? 'eco' : m < 3500 ? 'force' : 'full'; };
+    // pistol: só o 1º round de cada tempo do jogo normal (rounds 1 e 13). A prorrogação começa com todo mundo armado.
+    const nr = rounds.length + 1;
+    const pist = nr === 1 || nr === 13;
+    // compra do time (regras do Juan + guia de economia, 16/12):
+    // armado = equipamento médio 3500+; herói = só 1 armado e o resto em eco; eco = equipamento médio abaixo de 1200;
+    // forçado = nem eco nem armado, com menos de 700 no banco em média; meia-compra = nem eco nem armado, guardando dinheiro.
+    // Sem o dinheiro no banco (leitor sem o campo), fica "force" como antes (compra parcial).
+    const buy = (tn) => {
+      if (pist) return 'pistola';
+      const L = elenco.filter(p => p.team_num === tn); if (!L.length) return 'eco';
+      const eq = L.map(p => p.current_equip_value || 0), m = eq.reduce((a, b) => a + b, 0) / L.length;
+      if (m >= 3500) return 'full';
+      const arm = eq.filter(v => v >= 3500).length, resto = eq.filter(v => v < 3500);
+      if (arm === 1 && L.length >= 3 && resto.reduce((a, b) => a + b, 0) / resto.length < 1200) return 'heroi';
+      if (m < 1200) return 'eco';
+      const bk = L.map(p => p.balance).filter(v => typeof v === 'number');
+      if (bk.length !== L.length) return 'force';
+      return bk.reduce((a, b) => a + b, 0) / bk.length < 700 ? 'forcado' : 'meia';
+    };
 
     const dr = mortes.filter(m => m.tick >= f0 && m.tick <= fim.tick);
     const alive = { 2: new Set(vivos[2]), 3: new Set(vivos[3]) };
@@ -117,8 +138,8 @@ export function calcular({ ev, amostra, mapa }) {
       v: vencedorGrupo,
       motivo: fim.reason,
       lados: { A: ladoDoGrupo.A === 2 ? 'T' : 'CT', B: ladoDoGrupo.B === 2 ? 'T' : 'CT' },
-      pistola: rounds.length===0 || (rounds[rounds.length-1].lados.A !== (ladoDoGrupo.A === 2 ? 'T' : 'CT')),
-      compra: { A: buy(equip[ladoDoGrupo.A], ladoDoGrupo.A === 2 ? n2 : n3), B: buy(equip[ladoDoGrupo.B], ladoDoGrupo.B === 2 ? n2 : n3) },
+      pistola: pist,
+      compra: { A: buy(ladoDoGrupo.A), B: buy(ladoDoGrupo.B) },
       plantou: plant.some(t => t >= f0 && t <= fim.tick),
       abertura: abertura ? { k: abertura.a, v: abertura.v, g: grupoDe[abertura.a] } : null,
       desperdicio,
@@ -179,7 +200,8 @@ export function calcular({ ev, amostra, mapa }) {
       clutches: soma('clutches'), clutches_ganhos: soma('clutches_ganhos')
     };
   }
-  return { mapa, rounds_total: rounds.length, placar, grupos, jogadores: Object.values(jog), coletivo, rounds };
+  const banco = amostra.some(p => typeof p.balance === 'number'); // só para a conferência (não vai para o banco de dados)
+  return { mapa, rounds_total: rounds.length, placar, grupos, jogadores: Object.values(jog), coletivo, rounds, banco };
 }
 
 // Versão enxuta para guardar no banco: mortes como [seg, assassino, vítima, flags]

@@ -783,6 +783,10 @@ for (const pt of porPartida.values()) {
     try {
       const an = calcular(lerEventos(libAtual, arq));
       if (an) analises.push({ partida: pt.id, t: pt.horario, a: compactar(an) });
+      if (an) { // conferência da compra (16/12): só contagens, sem nomes
+        const cs = an.rounds.flatMap((r) => [r.compra.A, r.compra.B]), k = (x) => cs.filter((c) => c === x).length;
+        log(`  Compra por round: dinheiro no banco ${an.banco ? 'lido' : 'NÃO lido (regra antiga)'} | armado ${k('full')}, meia ${k('meia')}, forçado ${k('forcado')}, eco ${k('eco')}, herói ${k('heroi')}, parcial sem banco ${k('force')}`);
+      }
     } catch (e) { log('  (análise de rounds indisponível nesta partida)'); }
     usar(dpLib);
     rmSync(arq, { force: true });

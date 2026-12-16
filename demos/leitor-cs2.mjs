@@ -48,11 +48,22 @@ export async function lerComCs2(arquivo, mod) {
         mvps: g('m_iMVPs') }; // estrelas de MVP acumuladas na partida (22/11: o evento round_mvp não vem na demo)
     } catch { return {}; }
   };
+  // dinheiro no banco e gasto no round (16/12), nos nomes do demoparser2: balance e cash_spent_this_round
+  const dinheiro = (p) => {
+    try {
+      let e = null;
+      try { e = rd.getEntity(p.entityId, 'CCSPlayerController'); } catch { /* segue */ }
+      e = e || (p.entity && p.entity.properties) || null;
+      if (!e) return {};
+      const g = (k) => { const c = 'CCSPlayerController.CCSPlayerController_InGameMoneyServices.' + k; let v = e[c]; if (v == null && typeof e.get === 'function') v = e.get(c); return typeof v === 'number' ? v : typeof v === 'bigint' ? Number(v) : null; };
+      return { balance: g('m_iAccount'), cash_spent_this_round: g('m_iCashSpentThisRound') };
+    } catch { return {}; }
+  };
   const fotografar = (tick) => {
     for (const p of rd.playerControllers) {
       const id = String(p.steamId || '');
       if (!/^\d{17}$/.test(id)) continue;
-      fotos.push({ tick, steamid: id, name: p.name, team_num: p.teamNumber, current_equip_value: equipamento(p), ...rating(p) });
+      fotos.push({ tick, steamid: id, name: p.name, team_num: p.teamNumber, current_equip_value: equipamento(p), ...dinheiro(p), ...rating(p) });
     }
   };
   // última foto do inventário de cada jogador (o cs2parser avisa quando o inventário muda)
