@@ -1697,6 +1697,80 @@ nav>a.on{border-radius:var(--r-sm)}
 .pl2-vir{top:-16px}
 .pl2-n{white-space:nowrap}
 @media(max-width:640px){.pl2{gap:8px;padding-top:22px}.pl2 b{font-size:38px}.pl2-n{font-size:13px;min-width:0}.pl2 .apx-virada{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:12px}}
+/* indicador do período (17/12) */
+.semana.kick-ic{padding:8px 14px 8px 12px;gap:10px;max-width:100%}
+.semana.kick-ic::before{display:none}
+.ind{display:inline-flex;align-items:center;gap:10px;flex-wrap:nowrap}
+@media(max-width:640px){.ind{flex-wrap:wrap;row-gap:6px}.ind-gs{flex-wrap:wrap;row-gap:4px}.semana.kick-ic{border-radius:16px}}
+.ind b{font:700 13px var(--body);color:var(--text);white-space:nowrap}
+.ind em{font:500 12.5px var(--body);font-style:normal;color:var(--muted);white-space:nowrap}
+.ind-row{display:inline-flex;align-items:center;gap:5px}
+.ind-p{width:8px;height:8px;border-radius:50%;background:rgba(var(--w),.16)}
+.ind-p.ind-f{background:var(--t)}
+.ind-p.ind-h{background:var(--t);box-shadow:0 0 0 3px rgba(var(--t-rgb),.28)}
+.ind-sem{height:8px;width:calc(var(--dias)*4px);border-radius:999px;background:rgba(var(--w),.16)}
+.ind-sem.ind-f{background:var(--t)}
+.ind-sem.ind-h{background:linear-gradient(90deg,var(--t) 50%,rgba(var(--w),.16) 50%);box-shadow:0 0 0 2px rgba(var(--t-rgb),.25)}
+.ind-trs{display:inline-flex;gap:4px;width:150px}
+.ind-t{height:8px;border-radius:999px;background:rgba(var(--w),.14);overflow:hidden;min-width:16px}
+.ind-t i{display:block;height:100%;background:var(--t);border-radius:inherit}
+.ind-t-on{box-shadow:0 0 0 2px rgba(var(--t-rgb),.25)}
+.ind-gs{display:inline-flex;gap:6px}
+.ind-g{display:inline-flex;gap:2px;padding:2px;border-radius:4px}
+.ind-g-on{box-shadow:0 0 0 1.5px rgba(var(--t-rgb),.6)}
+.ind-q{width:5px;height:10px;border-radius:2px;background:rgba(var(--w),.16)}
+.ind-q.ind-f{background:rgba(var(--t-rgb),.75)}
+.ind-q.ind-h{background:var(--t);box-shadow:0 0 6px rgba(var(--t-rgb),.7)}
+@media(max-width:640px){.ind-trs{width:120px}.ind-sem{width:calc(var(--dias)*3px)}}
+
+/* melhor da semana no topo e campeão da season (17/12) */
+.mds{display:inline-flex;align-items:center;gap:10px;margin-left:8px;padding:6px 14px 6px 6px;border:1px solid rgba(var(--t-rgb),.45);border-radius:999px;background:rgba(var(--t-rgb),.08);cursor:pointer}
+.mds small{display:block;font:600 11.5px var(--body);color:var(--t-text)}
+.mds b{display:block;font:800 15px var(--disp);color:var(--text);line-height:1.15}
+.mds:hover{background:rgba(var(--t-rgb),.14)}
+.mds-novo{animation:piscar-campeao .8s ease-in-out 3}
+@keyframes piscar-campeao{0%,100%{box-shadow:0 0 0 0 rgba(var(--t-rgb),0)}50%{box-shadow:0 0 0 6px rgba(var(--t-rgb),.35),0 0 32px rgba(var(--t-rgb),.45)}}
+@media(prefers-reduced-motion:reduce){.mds-novo,.fc-novo .fc-carregou{animation:none}}
+@media(max-width:640px){.mds{margin-left:0;order:3}}
+.cs-faixa{display:flex;align-items:center;gap:20px;margin:0 0 -40px;padding:22px 26px;border:1px solid rgba(var(--t-rgb),.5);border-radius:var(--r-lg);background:radial-gradient(520px 220px at 0% 0%,rgba(var(--t-rgb),.16),transparent 70%),var(--panel2)}
+.cs-faixa small{font:700 13px var(--body);color:var(--t-text)}
+.cs-faixa b{display:block;margin:2px 0 6px;font:900 30px/1.1 var(--disp);color:var(--text)}
+.cs-faixa p{margin:0;font:500 14.5px/1.45 var(--body);color:var(--text)}
+.cs-faixa .cs-sub{margin-top:6px;color:var(--muted);font-size:13.5px}
+@media(max-width:640px){.cs-faixa{padding:18px;gap:14px}.cs-faixa b{font-size:22px}}
+
+/* brilho passando (17/12): na cor escolhida pela pessoa */
+.brilho{position:relative;overflow:hidden;border-color:rgba(var(--t-rgb),.7)!important;box-shadow:0 0 0 1px rgba(var(--t-rgb),.3),0 0 28px rgba(var(--t-rgb),.22)}
+.brilho::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(var(--t-rgb),.28) 48%,rgba(255,255,255,.22) 50%,rgba(var(--t-rgb),.28) 52%,transparent 65%);transform:translateX(-120%);animation:brilho-passa 3.6s ease-in-out infinite}
+@keyframes brilho-passa{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.brilho::after{animation:none;display:none}}
+.sp-fechou .sp-b b{font-size:26px}
+
+/* semana ou mês que fechou (17/12): título em cima das duas caixas */
+.sp-fh{grid-column:1/-1;display:grid;gap:2px;padding:0 2px 4px}
+.sp-fh b{font:800 24px/1.15 var(--disp);color:var(--text)}
+.sp-fh span{font:500 13.5px var(--body);color:var(--muted)}
+.sp-alas{--c:var(--red);position:relative;overflow:hidden;border-color:rgba(var(--red-rgb),.6)!important}
+.sp-camp{--c:var(--t)}
+.sp-alas .sp-k,.sp-alas .sp-b{position:relative;z-index:1}
+.fx{position:absolute;pointer-events:none;z-index:0}
+/* ideia 1: raio que pisca */
+.fx-raio{right:-6px;top:-10px;width:110px;height:180px;fill:rgba(var(--red-rgb),.22);filter:drop-shadow(0 0 10px rgba(var(--red-rgb),.6));animation:raio-pisca 4s steps(1) infinite}
+@keyframes raio-pisca{0%,86%,92%,100%{opacity:.55}88%,94%{opacity:1;fill:rgba(var(--red-rgb),.45)}}
+/* ideia 2: corte na diagonal */
+.fx-corte{inset:0}
+.fx-corte i{position:absolute;left:45%;right:-12%;top:26%;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--red-rgb),.95) 30%,#fff 50%,rgba(var(--red-rgb),.95) 70%,transparent);transform:rotate(-14deg);box-shadow:0 0 12px rgba(var(--red-rgb),.8)}
+.fx-corte i+i{top:31%;height:1px;opacity:.55;transform:rotate(-14deg) translateX(18px)}
+/* ideia 3: vidro quebrado no canto */
+.fx-vidro{right:0;top:0;width:160px;height:160px;stroke:rgba(255,255,255,.3);stroke-width:1.2;fill:none;filter:drop-shadow(0 0 4px rgba(var(--red-rgb),.55))}
+.fx-vidro path:last-child{stroke:rgba(var(--red-rgb),.5)}
+@media(prefers-reduced-motion:reduce){.fx-raio{animation:none}}
+
+/* 17/12: quem carregou ganha mais destaque que quem alastrou */
+.spot:has(.sp-fh):has(.sp-alas){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.sp-camp .sp-b b{font-size:30px}
+.sp-alas .sp-b b{font-size:20px}
+@media(max-width:900px){.spot:has(.sp-fh):has(.sp-alas){grid-template-columns:minmax(0,1fr)}}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
@@ -2122,7 +2196,7 @@ function drawL(d){
  var box=el('lider');
  if(!cand.length){box.innerHTML=''}else{
   var ord=cand.length>=3?[1,0,2]:cand.length===2?[1,0]:[0];
-  box.innerHTML='<p class="lid-k">'+(modo==='mes'?'Pódio do mês ('+faixaCiclo(cicloMes())+')':modo==='semana'?'Pódio da semana':'Pódio')+'</p><div class="podio">'
+  box.innerHTML='<p class="lid-k">'+(modo==='mes'?'Pódio do mês ('+nomeCiclo('mes')+')':modo==='semana'?'Pódio da semana ('+nomeCiclo('semana')+')':'Pódio')+'</p><div class="podio">'
    +ord.map(function(i){var p=cand[i],r=i+1;
     return '<div class="pd p'+r+'" data-p="'+p.steam64+'">'+av(p,'xxl',r===1?'ring-gold':'')+'<div class="nm">'+esc(p.apelido)+'</div>'+(p.rating?'<div class="rt-l">'+selo(p.rating)+'</div>':'')+'<div class="big">'+cu(p.hltv,2)+'</div><div class="sub">'+p.partidas_analisadas+' partidas'+(p.mvps!=null?' - '+p.mvps+(p.mvps===1?' estrela':' estrelas'):'')+'</div><div class="base" aria-hidden="true">'+r+'</div></div>'}).join('')
    +'</div>';
@@ -2322,13 +2396,35 @@ function anim(n){
  requestAnimationFrame(step);
 }
 
+
+/* card de quem alastrou no período que fechou (17/12): 3 ideias de efeito */
+var ALASTRO_FX='nenhum'; /* 17/12: Juan não quis efeito; fica só a caixa vermelha */
+var FX_ALASTRO={
+ nenhum:'',
+ raio:'<svg class="fx fx-raio" viewBox="0 0 120 200" aria-hidden="true"><path d="M70 0 28 104h34L40 200l56-122H60L84 0z"/></svg>',
+ corte:'<span class="fx fx-corte" aria-hidden="true"><i></i><i></i></span>',
+ vidro:'<svg class="fx fx-vidro" viewBox="0 0 160 160" aria-hidden="true"><g><path d="M118 40 132 30 146 12 152 0M118 40 138 44 160 40M118 40 130 58 148 72 160 88M118 40 116 62 124 90 118 120 126 160M118 40 100 54 88 76 70 96M118 40 98 36 76 40 52 32M118 40 110 22 104 0"/><path d="M106 30 124 27 133 39 128 53 111 56 104 44zM98 36 101 24M139 44 146 33M130 58 122 68M100 54 93 46M116 62 105 64"/></g></svg>'
+};
 function periodoVazio(t){
  var c=t==='mes'?cicloMes():cicloSemana(),nome=t==='mes'?'mês':'semana',na=t==='mes'?'neste mês':'nesta semana';
- var msg='Ninguém do time jogou '+na+' ainda. '+(t==='mes'?'O mês':'A semana')+' começou '+semBR(c.inicio)+' '+diaBR(c.inicio)+' à 0h e fecha '+semBR(c.fim)+' '+diaBR(c.fim)+' à 0h. Os números aparecem assim que a primeira partida for lida.';
+ /* 17/12: depois do reset, até a primeira partida: "fechou, aguardando nova partida" e quem carregou o período que fechou, com brilho passando */
+ var cs=CLA_ATUAL&&CLA_ATUAL.ciclos&&CLA_ATUAL.ciclos[t],ult=cs&&(cs.anteriores||[])[0],acabou=ult&&Math.abs(ult.fim-c.inicio)<DIA_MS;
+ var fem=t==='mes'?'O mês fechou':'A semana fechou';
+ var msg=fem+'. A partir da próxima partida, novos dados serão ranqueados.';
+ var em=t==='mes'?'no mês':'na semana',camp='',alas='';
+ var pessoa=function(x){var mm=null;(CLA_ATUAL.membros||[]).forEach(function(y){if(y.steam64===x.steam64)mm=y});return mm};
+ if(cs&&cs.apurando)camp='<div class="sp sp-camp"><div class="sp-k">Apurando quem carregou</div><div class="sp-b"><div><b>Sai em até 1 hora</b><span>O robô lê as últimas partidas e o resultado aparece aqui.</span></div></div></div>';
+ else if(acabou){
+  if(ult.carregou){var x=ult.carregou,mm=pessoa(x);
+   camp='<div class="sp sp-camp brilho"'+(mm?' data-p="'+x.steam64+'" tabindex="0"':'')+'><div class="sp-k">Carregou '+em+'</div><div class="sp-b">'+av({avatar:mm&&mm.avatar,apelido:x.nome||'Jogador'},'xl','')+'<div><b>'+esc(x.nome||'Jogador')+'</b><span>'+(x.pontos!=null?x.pontos+' pontos de pódio'+(x.lidera&&x.lidera.length?' - lidera em '+esc(x.lidera.join(', ')):''):'')+'</span></div></div></div>'}
+  /* no Pro só aparece quem ganhou; quem jogou mal só no Simples */
+  if(!proOn()&&ult.alastrou){var z=ult.alastrou,mz=pessoa(z);
+   alas='<div class="sp sp-alas alastro-'+ALASTRO_FX+'"'+(mz?' data-p="'+z.steam64+'" tabindex="0"':'')+'>'+FX_ALASTRO[ALASTRO_FX]+'<div class="sp-k">Alastrou '+em+'</div><div class="sp-b">'+av({avatar:mz&&mz.avatar,apelido:z.nome||'Jogador'},'xl','')+'<div><b>'+esc(z.nome||'Jogador')+'</b><span>'+(z.pontos!=null?z.pontos+' pontos de alastro'+(z.lidera&&z.lidera.length?' - lidera em '+esc(z.lidera.join(', ')):''):'')+'</span></div></div></div>'}
+ }
  P=[];NB=0;if(el('nb'))el('nb').textContent=0;
- var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=t==='mes'?'do mês':'da semana';var hp=h1e.parentNode.nextElementSibling;if(hp){hp.setAttribute('data-per',na);hp.textContent='Quem está carregando o time e quem mais alastrou '+na+'.'}}
- var kk=el('kick');if(kk)kk.textContent=textoCiclo(t);
- el('spot').innerHTML='<div class="sp per-vazio"><div class="sp-k">'+(t==='mes'?'Mês':'Semana')+' de '+faixaCiclo(c)+'</div><div class="sp-b"><div><b>Ninguém jogou ainda</b><span>'+esc(msg)+'</span></div></div></div>';
+ var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=t==='mes'?'do mês':'da semana';var hp=h1e.parentNode.nextElementSibling;if(hp){hp.setAttribute('data-per',na);hp.textContent=proOn()?'Quem está carregando o time '+na+'.':'Quem está carregando o time e quem mais alastrou '+na+'.'}}
+ var kk=el('kick');if(kk){kk.innerHTML=indicadorCiclo(t);kk.classList.add('kick-ic')}
+ el('spot').innerHTML='<div class="sp-fh"><b>'+fem+'</b><span>A partir da próxima partida, novos dados serão ranqueados.</span></div>'+camp+alas;
  el('rk-p').textContent=textoCiclo(t)+'.';
  el('rows').innerHTML='<tr><td colspan="9" class="note">'+esc(msg)+'</td></tr>';
  ['cards','cards2','zl','lider'].forEach(function(k){if(el(k))el(k).innerHTML=''});
@@ -2358,8 +2454,8 @@ function init(d){
  var ano=per.mes_id?per.mes_id.split('-')[0]:new Date(d.atualizado_em).getFullYear();
  var jan=modo==='mes'?'neste mês':modo==='semana'?'nesta semana':'nesta season';
  var sd=per.semana_id?per.semana_id.split('-'):null;
- var PL=modo==='mes'?['do mês','neste mês','mês']:modo==='semana'?['da semana','nesta semana','semana']:['da season','nesta season','season'];var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=PL[0];h1e.parentNode.nextElementSibling.setAttribute('data-per',PL[1]);h1e.parentNode.nextElementSibling.textContent=proOn()?'Quem está carregando o time '+PL[1]+'.':'Quem está carregando o time e quem mais alastrou '+PL[1]+'.'}var kk=el('kick');if(kk)kk.textContent=modo==='geral'?('Season '+(SEASON_N||'')+(SEASON_INI?' - desde '+diaBR(SEASON_INI):'')+' - só partidas com 3+ do time'):textoCiclo(modo);el('rk-t').innerHTML=modo==='mes'?'Ranking do mês':modo==='semana'?'Ranking da semana':'Ranking geral';
- el('rk-p').textContent=(modo==='mes'?'Mês de '+faixaCiclo(cicloMes()):modo==='semana'?'Semana de '+faixaCiclo(cicloSemana()):'Season '+(SEASON_N||'')+(SEASON_INI?' (desde '+diaBR(SEASON_INI)+')':''))+' - só partidas com 3+ do time - ordenado pelo '+rot2()+(Date.now()>=RT2_PERFIL?', calculado com abates, mortes, assistências, dano e KAST. Quem ainda não jogou depois da mudança aparece no 1.0 até a próxima partida.':', calculado com abates, mortes e rodadas com multikills.');
+ var PL=modo==='mes'?['do mês','neste mês','mês']:modo==='semana'?['da semana','nesta semana','semana']:['da season','nesta season','season'];var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=PL[0];h1e.parentNode.nextElementSibling.setAttribute('data-per',PL[1]);h1e.parentNode.nextElementSibling.textContent=proOn()?'Quem está carregando o time '+PL[1]+'.':'Quem está carregando o time e quem mais alastrou '+PL[1]+'.'}var kk=el('kick');if(kk){kk.classList.toggle('kick-ic',modo!=='geral');if(modo==='geral')kk.textContent='Season '+(SEASON_N||'')+(SEASON_FIM?' - encerrada':SEASON_INI?' - desde '+diaBR(SEASON_INI):'')+' - só partidas com 3+ do time';else{kk.innerHTML=indicadorCiclo(modo);kk.classList.add('kick-ic')}}el('rk-t').innerHTML=modo==='mes'?'Ranking do mês':modo==='semana'?'Ranking da semana':'Ranking geral';
+ el('rk-p').textContent=(modo==='mes'?nomeCiclo('mes'):modo==='semana'?nomeCiclo('semana'):'Season '+(SEASON_N||'')+(SEASON_INI?' (desde '+diaBR(SEASON_INI)+')':''))+' - só partidas com 3+ do time - ordenado pelo '+rot2()+(Date.now()>=RT2_PERFIL?', calculado com abates, mortes, assistências, dano e KAST. Quem ainda não jogou depois da mudança aparece no 1.0 até a próxima partida.':', calculado com abates, mortes e rodadas com multikills.');
  el('rk-n').textContent='Clique num jogador para abrir o perfil.';
  el('dest-p').textContent='Quem está mandando bem em cada categoria '+jan+'.';
  el('zo-p').textContent='Quem está alastrando mais o time '+jan+'. Quanto mais alto na lista, pior.';
@@ -2538,10 +2634,54 @@ function membroDados(m){
  if(m.dados_em&&m.dados_em<cicloMes().inicio)o.mes=null;
  return o;
 }
-/* ciclos do time (iguais aos do Worker): semana de sábado 0h a sexta 23h59; mês do dia 14 ao dia 13 (horário de Brasília) */
-var OFF_BR=3*3600*1000,DIA_MS=86400000;
-function cicloSemana(ms){var t=new Date((ms||Date.now())-OFF_BR);var i=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()-((t.getUTCDay()+1)%7))+OFF_BR;return {inicio:i,fim:i+7*DIA_MS}}
-function cicloMes(ms){var t=new Date((ms||Date.now())-OFF_BR);var M=t.getUTCMonth()-(t.getUTCDate()<14?1:0);return {inicio:Date.UTC(t.getUTCFullYear(),M,14)+OFF_BR,fim:Date.UTC(t.getUTCFullYear(),M+1,14)+OFF_BR}}
+/* ciclos do time (iguais aos do Worker).
+   Até 31/12/2026: semana de sábado 0h a sexta 23h59 e mês do dia 14 ao dia 13, cortados na virada do ano.
+   A partir de 1/1/2027 (17/12): mês do calendário; semanas 1-7, 8-14, 15-21 e 22 até o fim; a abertura da season corta a semana e o mês. */
+var OFF_BR=3*3600*1000,DIA_MS=86400000,T_CALENDARIO=Date.UTC(2027,0,1,3);
+function cortarNaSeason(c,agora){var s=SEASON_INI;if(!s||c.inicio<T_CALENDARIO||!(s>c.inicio&&s<c.fim))return c;return agora>=s?{inicio:s,fim:c.fim}:{inicio:c.inicio,fim:s}}
+function cicloSemana(ms){var ag=ms||Date.now(),t=new Date(ag-OFF_BR),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate();
+ if(ag<T_CALENDARIO){var i=Date.UTC(y,m,d-((t.getUTCDay()+1)%7))+OFF_BR;return {inicio:i,fim:Math.min(i+7*DIA_MS,T_CALENDARIO)}}
+ var s=d<=7?1:d<=14?8:d<=21?15:22;
+ return cortarNaSeason({inicio:Date.UTC(y,m,s)+OFF_BR,fim:s===22?Date.UTC(y,m+1,1)+OFF_BR:Date.UTC(y,m,s+7)+OFF_BR},ag)}
+function cicloMes(ms){var ag=ms||Date.now(),t=new Date(ag-OFF_BR),y=t.getUTCFullYear(),m=t.getUTCMonth();
+ if(ag<T_CALENDARIO){var M=m-(t.getUTCDate()<14?1:0);return {inicio:Date.UTC(y,M,14)+OFF_BR,fim:Math.min(Date.UTC(y,M+1,14)+OFF_BR,T_CALENDARIO)}}
+ return cortarNaSeason({inicio:Date.UTC(y,m,1)+OFF_BR,fim:Date.UTC(y,m+1,1)+OFF_BR},ag)}
+/* semanas do mês em andamento (para o indicador): cada uma com início e fim */
+function semanasDoMes(ms){var m=cicloMes(ms),L=[],t=m.inicio;while(t<m.fim&&L.length<8){var w=cicloSemana(t);L.push({inicio:Math.max(w.inicio,m.inicio),fim:Math.min(w.fim,m.fim)});t=w.fim}return L}
+/* ---- indicador do período (17/12): sem mostrar a data de fechamento ----
+   'pontos'  = um ponto por dia da semana atual (7 a 10), preenchido até hoje
+   'trilho'  = o mês em 4 trilhos (um por semana), a semana atual enchendo
+   'mini'    = mini calendário do mês: um quadradinho por dia, agrupado nas semanas */
+var IND_CICLO='trilho'; /* 17/12: Juan escolheu os trilhos (o mesmo desenho na semana e no mês) */
+function diasEntre(a,b){return Math.round((b-a)/DIA_MS)}
+/* nome do período em andamento, sem a data de fechamento: "Semana 2 de 4" ou "Janeiro" */
+function nomeCiclo(modo){var ag=Date.now(),m=cicloMes(ag),S=semanasDoMes(ag),iw=0;S.forEach(function(x,i){if(x.inicio<=ag&&ag<x.fim)iw=i});
+ var NM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+ if(modo==='mes')return m.inicio>=T_CALENDARIO?NM[new Date(m.inicio-OFF_BR+DIA_MS).getUTCMonth()]:'Mês em andamento';
+ return 'Semana '+(iw+1)+' de '+S.length}
+function indicadorCiclo(modo,variante){
+ var v=variante||IND_CICLO,ag=Date.now(),w=cicloSemana(ag),m=cicloMes(ag),S=semanasDoMes(ag);
+ var iw=0;S.forEach(function(x,i){if(x.inicio<=ag&&ag<x.fim)iw=i});
+ var nW=S.length,hoje=Math.floor((ag-OFF_BR)/DIA_MS);
+ var NM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+ var rotulo=modo==='mes'?(m.inicio>=T_CALENDARIO?NM[new Date(m.inicio-OFF_BR+DIA_MS).getUTCMonth()]:'Mês')+' - semana '+(iw+1)+' de '+nW:'Semana '+(iw+1)+' de '+nW;
+ var falta=diasEntre(Math.floor((ag-OFF_BR)/DIA_MS)*DIA_MS+OFF_BR,(modo==='mes'?m:w).fim);
+ var txtFalta=falta<=1?'último dia':'faltam '+falta+' dias';
+ if(v==='pontos'){
+  var c=modo==='mes'?m:w,n=diasEntre(c.inicio,c.fim),pd='';
+  if(modo==='mes'){pd=S.map(function(x,i){var st=i<iw?'f':i===iw?'h':'v';return '<i class="ind-sem ind-'+st+'" style="--dias:'+diasEntre(x.inicio,x.fim)+'"></i>'}).join('')}
+  else for(var k=0;k<n;k++){var dia=Math.floor((c.inicio-OFF_BR)/DIA_MS)+k,st=dia<hoje?'f':dia===hoje?'h':'v';pd+='<i class="ind-p ind-'+st+'"></i>'}
+  return '<span class="ind ind-pontos" role="img" aria-label="'+rotulo+', '+txtFalta+'"><b>'+rotulo+'</b><span class="ind-row">'+pd+'</span><em>'+txtFalta+'</em></span>';
+ }
+ if(v==='trilho'){
+  var tr=S.map(function(x,i){var tot=diasEntre(x.inicio,x.fim),pct=i<iw?100:i>iw?0:Math.max(4,Math.min(100,(ag-x.inicio)/(x.fim-x.inicio)*100));
+   return '<span class="ind-t'+(i===iw?' ind-t-on':'')+'" style="flex:1"><i style="width:'+pct.toFixed(1)+'%"></i></span>'}).join('');
+  return '<span class="ind ind-trilho" role="img" aria-label="'+rotulo+', '+txtFalta+'"><b>'+rotulo+'</b><span class="ind-trs">'+tr+'</span><em>'+txtFalta+'</em></span>';
+ }
+ var gr=S.map(function(x,i){var n=diasEntre(x.inicio,x.fim),q='';for(var k=0;k<n;k++){var dia=Math.floor((x.inicio-OFF_BR)/DIA_MS)+k,st=dia<hoje?'f':dia===hoje?'h':'v';q+='<i class="ind-q ind-'+st+'"></i>'}
+  return '<span class="ind-g'+(modo!=='mes'&&i===iw?' ind-g-on':'')+'">'+q+'</span>'}).join('');
+ return '<span class="ind ind-mini" role="img" aria-label="'+rotulo+', '+txtFalta+'"><b>'+(modo==='mes'?rotulo.split(' - ')[0]:rotulo)+'</b><span class="ind-gs">'+gr+'</span><em>'+txtFalta+'</em></span>';
+}
 function diaBR(ms,ano){var t=new Date(ms-OFF_BR);function p2(n){return (n<10?'0':'')+n}return p2(t.getUTCDate())+'/'+p2(t.getUTCMonth()+1)+(ano?'/'+t.getUTCFullYear():'')}
 function faixaCiclo(c){return diaBR(c.inicio)+' a '+diaBR(c.fim-1)}
 function semBR(ms){return ['dom','seg','ter','qua','qui','sex','sáb'][new Date(ms-OFF_BR).getUTCDay()]}
@@ -2549,7 +2689,7 @@ var MQ_PER=window.matchMedia?matchMedia('(max-width:900px)'):null;
 function posPer(){var p=el('per');if(!p)return;var dentro=MQ_PER&&MQ_PER.matches;var f=document.querySelector('.cla-folha'),l=document.querySelector('.abas-linha');
  if(dentro&&f&&p.parentNode!==f)f.insertBefore(p,f.firstChild);else if(!dentro&&l&&p.parentNode!==l)l.appendChild(p)}
 if(MQ_PER){if(MQ_PER.addEventListener)MQ_PER.addEventListener('change',posPer);else if(MQ_PER.addListener)MQ_PER.addListener(posPer)}
-function textoCiclo(t){var c=t==='mes'?cicloMes():cicloSemana();return (t==='mes'?'Mês':'Semana')+' de '+faixaCiclo(c)+' - fecha '+semBR(c.fim)+' '+diaBR(c.fim)+' à 0h'}
+function textoCiclo(t){return nomeCiclo(t)} /* 17/12: sem a data de fechamento; o indicador de pontinhos mostra quanto falta */
 function periodoDe(ms){
  var w=cicloSemana(Date.now()),m=cicloMes(Date.now());
  var a=new Date(w.inicio-OFF_BR),b=new Date(m.inicio-OFF_BR);
@@ -2842,7 +2982,7 @@ function telaCla(slug,meu){
   if(r.j&&r.j.fechado){view(pagina('<h2>Time <u>fechado</u></h2>','<p>Só quem é do time consegue ver esta página. Se você recebeu um convite, abra o link que a galera mandou.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':loginBtn()+' <a class="btn g" href="#/cla/'+CLA_PADRAO+'">Ver o time de exemplo</a>')));return}
   if(!r.ok){view(pagina('<h2>Algo <u>deu errado</u></h2>','<p>'+esc(r.j.erro||'Não consegui carregar o time.')+'</p>'));return}
   CLA_ATUAL=r.j;
-  if(r.j.season){SEASON_N=r.j.season.n;SEASON_INI=r.j.season.inicio}
+  if(r.j.season){SEASON_N=r.j.season.n;SEASON_INI=r.j.season.inicio;SEASON_FIM=r.j.season.fim||null}
   var c=r.j.cla,dono=!!(SES&&c.dono===SES.sid),meuCla=!!(ME&&ME.cla&&ME.cla.slug===c.slug);
   document.body.classList.toggle('so-dono',dono);
   var bar='<div class="clabar">'+claImg(c)+'<div><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros</small></div><div class="gr"><div class="per modo-t" id="modo-t" role="group" aria-label="Modo do time"><button type="button" data-mt="simples">Simples</button><button type="button" data-mt="pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>Pro</button></div>'
@@ -2854,18 +2994,48 @@ function telaCla(slug,meu){
   if(slug===CLA_PADRAO)avisoLigar='<div class="aviso-ligar aviso-ex"><div><b>Time de exemplo.</b><p>Pessoas e números inventados, só para você ver como o Ranko funciona. Os times de verdade só aparecem para quem é do time. Clique em alguém do ranking para ver um perfil de exemplo.</p></div>'+(SES?'':loginBtn('Entrar e criar o meu'))+'</div>';
   view(avisoLigar+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
   var psec=el('partidas');if(psec)psec.insertAdjacentHTML('beforebegin','<section id="mapas"></section>');
-  var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML);pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section>')}
+  var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML);pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section>');var fcs=faixaCampeaoSeason(r.j);if(fcs)pnl.insertAdjacentHTML('beforebegin',fcs)}
   aplicarModoTime();
   PAG={t:'cla',id:ROTA.id};mostrarAba(ROTA.id2);
   document.title=c.nome+' — Ranko';
   setCtx(c.nome);
   montarCla(r.j);
   desenharFechamento(r.j);
+  setTimeout(function(){marcarMelhorSemanaVisto(r.j)},3500); /* a piscada só acontece na primeira vez */
   carregarPartidasTime(c.slug);
   carregarAnalise(c.slug);
  });
 }
 /* fechamento da semana e do mês: quem carregou e quem mais alastrou no ciclo que acabou */
+/* ---- melhor da semana no topo do time e campeão da season (17/12) ---- */
+function chaveVisto(tipo,slug,ini){return 'ranko_visto_'+tipo+'_'+slug+'_'+ini}
+function jaViu(k){try{return localStorage.getItem(k)==='1'}catch(e){return true}}
+function marcarVisto(k){try{localStorage.setItem(k,'1')}catch(e){}}
+/* chip "Melhor da semana" na barra do time; pisca 3 vezes só na primeira vez que a pessoa vê esse campeão */
+function chipMelhorSemana(j){
+ var cs=j&&j.ciclos,ult=cs&&cs.semana&&(cs.semana.anteriores||[])[0],x=ult&&ult.carregou;if(!x)return '';
+ var m=null;(j.membros||[]).forEach(function(y){if(y.steam64===x.steam64)m=y});
+ var novo=!jaViu(chaveVisto('semana',j.cla.slug,ult.inicio));
+ return '<div class="mds'+(novo?' mds-novo':'')+'"'+(m?' data-p="'+x.steam64+'" tabindex="0" role="button"':'')+' title="Carregou o time na semana que fechou ('+esc(faixaCiclo(ult))+')">'
+  +av({avatar:m&&m.avatar,apelido:x.nome||'Jogador'},'sm','')+'<span><small>Melhor da semana</small><b>'+esc(x.nome||'Jogador')+'</b></span></div>';
+}
+function marcarMelhorSemanaVisto(j){var cs=j&&j.ciclos,ult=cs&&cs.semana&&(cs.semana.anteriores||[])[0];if(ult&&ult.carregou)marcarVisto(chaveVisto('semana',j.cla.slug,ult.inicio))}
+/* nos dias sem season: faixa com o campeão da season que fechou */
+function faixaCampeaoSeason(j){
+ var cs=j&&j.ciclos;if(!SEASON_FIM||!cs)return '';
+ if(cs.season_apurando)return '<section class="cs-faixa"><div><small>Season '+(SEASON_N||'')+' encerrada</small><b>Apurando o campeão da season…</b><p>O resultado sai em até 1 hora depois do fechamento.</p></div></section>';
+ var s=cs.season;if(!s||s.n!==SEASON_N)return '';
+ var x=s.carregou,m=null;if(x)(j.membros||[]).forEach(function(y){if(y.steam64===x.steam64)m=y});
+ return '<section class="cs-faixa"'+(x&&m?' data-p="'+x.steam64+'" tabindex="0"':'')+'>'+(x?av({avatar:m&&m.avatar,apelido:x.nome||'Jogador'},'xl',''):'')
+  +'<div><small>Campeão da Season '+(s.n||'')+'</small><b>'+(x?esc(x.nome||'Jogador'):'Ninguém fechou a season com '+(s.minimo||5)+' partidas')+'</b>'
+  +(x?'<p>'+x.pontos+' pontos de pódio na season'+(x.lidera&&x.lidera.length?' - lidera em '+esc(x.lidera.join(', ')):'')+'. '+x.partidas+' partidas do time.</p>':'')
+  +'<p class="cs-sub">A próxima season começa quando a Valve abrir. Enquanto isso, a semana e o mês continuam valendo.</p></div></section>';
+}
+function textoRegraCiclos(cs,pro){
+ var novo=Date.now()>=T_CALENDARIO;
+ return (novo?'O mês segue o calendário e é dividido em 4 semanas: do dia 1 ao 7, do 8 ao 14, do 15 ao 21 e do 22 até o fim do mês. O mês sempre fecha junto com uma semana.':'Até 31/12, a semana vai de sábado 0h até sexta 23h59 e o mês vai do dia 14 até 31/12. A partir de 1º de janeiro, o mês segue o calendário, dividido em 4 semanas.')
+  +' Quando fecham, quem somou mais pontos de pódio (com pelo menos '+cs.semana.minimo+' partidas na semana ou '+cs.mes.minimo+' no mês, só partidas do time) carregou o time'+(pro?'':', e quem somou mais pontos de alastro é o alastrador')+'. O resultado fica guardado.';
+}
 function desenharFechamento(j){
  var box=el('fechamento');if(!box)return;
  var cs=j.ciclos;if(!cs||cs.indisponivel){box.style.display='none';return}
@@ -2880,7 +3050,7 @@ function desenharFechamento(j){
   var c=cs[tipo],ult=(c.anteriores||[])[0],nome=tipo==='semana'?'semana':'mês',art=tipo==='semana'?'da semana':'do mês';
   var h='<div class="fc-col"><h3 class="sub-h">'+(tipo==='semana'?'Semana':'Mês')+' que fechou'+(ult?' <span>'+faixaCiclo(ult)+'</span>':'')+'</h3>';
   if(c.apurando)h+='<div class="fc fc-vz"><b>Apurando…</b><small>'+(tipo==='semana'?'A semana':'O mês')+' fechou à 0h. O resultado sai até 1h da manhã, depois que o robô lê as últimas partidas.</small></div>';
-  else if(!ult)h+='<div class="fc fc-vz"><b>Ainda não fechou nenhum'+(tipo==='semana'?'a semana':' mês')+'</b><small>O primeiro fechamento é '+(tipo==='semana'?'no sábado, 21/11, à 0h':'no dia 14/12, à 0h')+'.</small></div>';
+  else if(!ult)h+='<div class="fc fc-vz"><b>Ainda não fechou nenhum'+(tipo==='semana'?'a semana':' mês')+'</b><small>O resultado aparece aqui assim que '+(tipo==='semana'?'a semana':'o mês')+' fechar.</small></div>';
   else h+='<div class="fc-par">'+cartao(tipo,ult.carregou,'carregou',tipo==='semana'?'Carregou o time na semana':'Carregou o time no mês','2 partidas ou mais')+(pro?'':cartao(tipo,ult.alastrou,'alastrou','Alastrador '+art,''))+'</div>'
    +(!ult.carregou&&ult.jogaram===0?'<p class="note">Para valer, cada pessoa precisa de '+ult.minimo+' partidas ou mais n'+(tipo==='semana'?'a semana':'o mês')+'.</p>':'');
   var ant=(c.anteriores||[]).slice(1).map(function(x){return '<li><span>'+faixaCiclo(x)+'</span><b>'+esc(x.carregou?x.carregou.nome:'-')+'</b>'+(pro?'':'<em>'+esc(x.alastrou?x.alastrou.nome:'-')+'</em>')+'</li>'}).join('');
@@ -2889,7 +3059,7 @@ function desenharFechamento(j){
   return h+'</div>';
  }
  box.style.display='';
- box.innerHTML='<div class="sh"><div><h2>Fechamento</h2><p>A semana vai de sábado 0h até sexta 23h59, e o mês vai do dia 14 até o dia 13. Quando fecham, quem teve o maior Rating (com pelo menos '+cs.semana.minimo+' partidas na semana ou '+cs.mes.minimo+' no mês) carregou o time'+(pro?'':', e quem somou mais pontos de alastro é o alastrador')+'. O resultado fica guardado.</p></div></div>'
+ box.innerHTML='<div class="sh"><div><h2>Fechamento</h2><p>'+textoRegraCiclos(cs,pro)+'</p></div></div>'
   +'<div class="fc-grid">'+bloco('semana')+bloco('mes')+'</div>';
 }
 var PRO_HTML='<section id="pro" class="pro-sec"><div class="sh menor ap-top"><div><h2>Análise do time <span class="pro-b">PRO</span></h2><p id="ap-sub">O Analyst lê as partidas e mostra onde o time perde rounds. O Coach transforma cada problema em treino.</p></div>'
@@ -3360,7 +3530,7 @@ function posInit(){
  desenharMenus();
 }
 function posDraw(){[].forEach.call(document.querySelectorAll('#view [data-p]:not([tabindex])'),function(e){e.tabIndex=0;e.setAttribute('role','button')})}
-var SEASON_N=null,SEASON_INI=null; /* 13/12: "Geral" virou a season do Premier (vem do servidor) */
+var SEASON_N=null,SEASON_INI=null,SEASON_FIM=null; /* 13/12: "Geral" virou a season do Premier (vem do servidor) */
 function renderPer(){
  var b=el('per');if(!b)return;
  b.innerHTML=[['semana','Semana'],['mes','Mês'],['geral',SEASON_N?'Season '+SEASON_N:'Season']].map(function(x){
