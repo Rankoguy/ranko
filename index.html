@@ -729,7 +729,7 @@ select::-ms-expand{display:none}
 .modo-t button[data-mt=pro]:not(.on){color:var(--t-text)}
 .modo-t button[data-mt=pro]:not(.on):hover{background:rgba(var(--t-rgb),.12)}
 .modo-t button[data-mt=pro].on .ic{color:var(--t)}
-body.modo-pro #conquistas,body.modo-pro #zoeira,body.modo-pro .spot .sp.tr{display:none}
+body.modo-pro #conquistas,body.modo-pro #zoeira,body.modo-pro .spot .sp.tr,body.modo-pro .spot .sp-alas{display:none}
 body.modo-pro .spot{grid-template-columns:minmax(0,1fr)}
 
 /* Ranko Analyst (v8) */
@@ -1750,6 +1750,7 @@ nav>a.on{border-radius:var(--r-sm)}
 .sp-fh{grid-column:1/-1;display:grid;gap:2px;padding:0 2px 4px}
 .sp-fh b{font:800 24px/1.15 var(--disp);color:var(--text)}
 .sp-fh span{font:500 13.5px var(--body);color:var(--muted)}
+.sp-pe{grid-column:1/-1;font:500 12px var(--body);color:var(--muted);padding:2px 2px 0}
 .sp-alas{--c:var(--red);position:relative;overflow:hidden;border-color:rgba(var(--red-rgb),.6)!important}
 .sp-camp{--c:var(--t)}
 .sp-alas .sp-k,.sp-alas .sp-b{position:relative;z-index:1}
@@ -1767,10 +1768,11 @@ nav>a.on{border-radius:var(--r-sm)}
 @media(prefers-reduced-motion:reduce){.fx-raio{animation:none}}
 
 /* 17/12: quem carregou ganha mais destaque que quem alastrou */
-.spot:has(.sp-fh):has(.sp-alas){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-.sp-camp .sp-b b{font-size:30px}
-.sp-alas .sp-b b{font-size:20px}
-@media(max-width:900px){.spot:has(.sp-fh):has(.sp-alas){grid-template-columns:minmax(0,1fr)}}
+.spot:has(.sp-fh){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-camp .sp-b b,.sp-alas .sp-b b{font-size:24px}
+.spot:has(.sp-fh) .sp-camp,.spot:has(.sp-fh) .sp-alas{display:flex;flex-direction:column}
+.spot:has(.sp-fh) .sp-b{flex:1;align-items:center}
+@media(max-width:900px){.spot:has(.sp-fh){grid-template-columns:minmax(0,1fr)}}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
@@ -2173,7 +2175,9 @@ function spotlight(){
  /* o destaque segue o período escolhido (semana, mês ou geral) */
  /* só disputa o destaque quem tem o mínimo de partidas do período: geral 5 (o mesmo do ranking), mês 5 (o mesmo do fechamento). Semana (decisão do Juan, 21/11): 2 partidas, como no fechamento;
     mas, enquanto ninguém chegou a 2 (começo da semana), quem já jogou 1 aparece */
- var mn=modo==='mes'?5:modo==='semana'?(P.some(function(p){return (p.partidas_analisadas||0)>=2})?2:1):MIN_RANK;
+ /* 19/12 (decisão do Juan): o mês tem a mesma saída da semana; o fechamento (worker) usa exatamente esta regra */
+ var mnB=modo==='mes'?5:modo==='semana'?2:MIN_RANK;
+ var mn=modo==='geral'?mnB:(P.some(function(p){return (p.partidas_analisadas||0)>=mnB})?mnB:1);
  var Q=P.filter(function(p){return (p.partidas_analisadas||0)>=mn}),sem=false;
  var fb=modo==='geral'?'Destaque da season até agora':modo==='mes'?'Destaque do mês até agora':'Destaque da semana até agora';
  if(!Q.length){var nin='<div><b>Ninguém ainda</b><span>Precisa de '+mn+' partidas ou mais '+(modo==='mes'?'no mês':modo==='semana'?'na semana':'lidas')+' para entrar.</span></div>';
@@ -2424,7 +2428,9 @@ function periodoVazio(t){
  P=[];NB=0;if(el('nb'))el('nb').textContent=0;
  var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=t==='mes'?'do mês':'da semana';var hp=h1e.parentNode.nextElementSibling;if(hp){hp.setAttribute('data-per',na);hp.textContent=proOn()?'Quem está carregando o time '+na+'.':'Quem está carregando o time e quem mais alastrou '+na+'.'}}
  var kk=el('kick');if(kk){kk.innerHTML=indicadorCiclo(t);kk.classList.add('kick-ic')}
- el('spot').innerHTML='<div class="sp-fh"><b>'+fem+'</b><span>A partir da próxima partida, novos dados serão ranqueados.</span></div>'+camp+alas;
+ if(!camp&&!(cs&&cs.apurando))camp='<div class="sp sp-camp"><div class="sp-k">Carregou '+em+'</div><div class="sp-b"><div><b>Ninguém</b><span>Ninguém jogou com o time '+(t==='mes'?'no mês que fechou':'na semana que fechou')+'.</span></div></div></div>';
+ var temDest=camp.indexOf('sp-camp brilho')>-1;
+ el('spot').innerHTML='<div class="sp-fh"><b>'+fem+(temDest?'. Veja os destaques:':'')+'</b></div>'+camp+alas+'<div class="sp-pe">Os novos destaques começam a contar na próxima partida.</div>';
  el('rk-p').textContent=textoCiclo(t)+'.';
  el('rows').innerHTML='<tr><td colspan="9" class="note">'+esc(msg)+'</td></tr>';
  ['cards','cards2','zl','lider'].forEach(function(k){if(el(k))el(k).innerHTML=''});
@@ -2446,7 +2452,7 @@ function init(d){
  var Wk=B.filter(function(p){return p.semana&&p.semana.partidas>=1&&p.semana.hltv!=null});
  DISP={semana:Wk.length>=1,mes:M.length>=1,geral:true};
  /* semana e mês sempre podem ser escolhidos; sem ninguém com partida no período, a página mostra as datas e avisa */
- modo=PER||(M.length>=2?'mes':'geral');
+ modo=PER||'semana'; /* 19/12: abre sempre na semana (decisão do Juan) */
  if(modo!=='geral'&&!(modo==='mes'?M:Wk).length){periodoVazio(modo);return}
  P=(modo==='mes'?M.map(function(p){return vis(p,'mes')}):modo==='semana'?Wk.map(function(p){return vis(p,'semana')}):B.filter(function(p){return (p.partidas_analisadas||0)>=MIN_RANK})).sort(function(a,b){return b.hltv-a.hltv});
  if(!P.length){NB=0;el('rows').innerHTML='<tr><td colspan="9" class="note">'+(B.length?'Ainda ninguém tem '+MIN_RANK+' partidas para entrar no ranking.':'Nenhum jogador com dados ainda. Os números chegam em poucos minutos.')+'</td></tr>';return}
@@ -3034,8 +3040,8 @@ function faixaCampeaoSeason(j){
 }
 function textoRegraCiclos(cs,pro){
  var novo=Date.now()>=T_CALENDARIO;
- return (novo?'O mês segue o calendário e é dividido em 4 semanas: do dia 1 ao 7, do 8 ao 14, do 15 ao 21 e do 22 até o fim do mês. O mês sempre fecha junto com uma semana.':'Até 31/12, a semana vai de sábado 0h até sexta 23h59 e o mês vai do dia 14 até 31/12. A partir de 1º de janeiro, o mês segue o calendário, dividido em 4 semanas.')
-  +' Quando fecham, quem somou mais pontos de pódio (com pelo menos '+cs.semana.minimo+' partidas na semana ou '+cs.mes.minimo+' no mês, só partidas do time) carregou o time'+(pro?'':', e quem somou mais pontos de alastro é o alastrador')+'. O resultado fica guardado.';
+ return (novo?'O mês segue o calendário e é dividido em 4 ou 5 semanas: do dia 1 ao 7, do 8 ao 14, do 15 ao 21, do 22 ao 28 e do 29 até o fim do mês. O mês sempre fecha junto com uma semana.':'Até 31/12, a semana vai de sábado 0h até sexta 23h59 e o mês vai do dia 14 até 31/12. A partir de 1º de janeiro, o mês segue o calendário, dividido em 4 ou 5 semanas.')
+  +' Quando fecham, ficam como destaques quem liderava o Pódio (carregou)'+(pro?'':' e o Alastro (alastrou)')+' naquele momento, contando só partidas do time: na semana, com 2 partidas ou mais; no mês, com 5 ou mais. Se ninguém chegou a esse número, vale quem jogou.';
 }
 function desenharFechamento(j){
  var box=el('fechamento');if(!box)return;
@@ -3053,7 +3059,7 @@ function desenharFechamento(j){
   if(c.apurando)h+='<div class="fc fc-vz"><b>Apurando…</b><small>'+(tipo==='semana'?'A semana':'O mês')+' fechou à 0h. O resultado sai até 1h da manhã, depois que o robô lê as últimas partidas.</small></div>';
   else if(!ult)h+='<div class="fc fc-vz"><b>Ainda não fechou nenhum'+(tipo==='semana'?'a semana':' mês')+'</b><small>O resultado aparece aqui assim que '+(tipo==='semana'?'a semana':'o mês')+' fechar.</small></div>';
   else h+='<div class="fc-par">'+cartao(tipo,ult.carregou,'carregou',tipo==='semana'?'Carregou o time na semana':'Carregou o time no mês','2 partidas ou mais')+(pro?'':cartao(tipo,ult.alastrou,'alastrou','Alastrador '+art,''))+'</div>'
-   +(!ult.carregou&&ult.jogaram===0?'<p class="note">Para valer, cada pessoa precisa de '+ult.minimo+' partidas ou mais n'+(tipo==='semana'?'a semana':'o mês')+'.</p>':'');
+   +(!ult.carregou&&ult.jogaram===0?'<p class="note">'+(ult.minimo>1?'Para valer, cada pessoa precisava de '+ult.minimo+' partidas ou mais n'+(tipo==='semana'?'a semana':'o mês')+'.':'Ninguém jogou com o time n'+(tipo==='semana'?'a semana':'o mês')+'.')+'</p>':'');
   var ant=(c.anteriores||[]).slice(1).map(function(x){return '<li><span>'+faixaCiclo(x)+'</span><b>'+esc(x.carregou?x.carregou.nome:'-')+'</b>'+(pro?'':'<em>'+esc(x.alastrou?x.alastrou.nome:'-')+'</em>')+'</li>'}).join('');
   if(ant)h+='<details class="fc-hist"><summary>'+(tipo==='semana'?'Semanas':'Meses')+' anteriores</summary><ul><li class="fc-hh"><span></span><b>Carregou</b>'+(pro?'':'<em>Alastrou</em>')+'</li>'+ant+'</ul></details>';
   /* 23/11: a linha "Esta semana/Este mês… Fecha em…" saiu; o selo do topo já mostra o período e quando fecha */
