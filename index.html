@@ -1933,7 +1933,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </section>
 
       <section id="ranking">
-        <div class="sh"><div><h2 id="rk-t">Ranking do mês</h2><p id="rk-p">Ordenado pelo Rating HLTV, calculado com abates, mortes e rodadas com multikills.</p></div></div>
+        <div class="sh"><div><h2 id="rk-t">Ranking da semana</h2><p id="rk-p">Ordenado pelo Rating HLTV, calculado com abates, mortes e rodadas com multikills.</p></div></div>
         <div id="lider"></div>
         <p id="hist"></p>
         <div class="tbl"><table>
@@ -2414,7 +2414,7 @@ function periodoVazio(t){
  /* 17/12: depois do reset, até a primeira partida: "fechou, aguardando nova partida" e quem carregou o período que fechou, com brilho passando */
  var cs=CLA_ATUAL&&CLA_ATUAL.ciclos&&CLA_ATUAL.ciclos[t],ult=cs&&(cs.anteriores||[])[0],acabou=ult&&Math.abs(ult.fim-c.inicio)<DIA_MS;
  var fem=t==='mes'?'O mês fechou':'A semana fechou';
- var msg=fem+'. A partir da próxima partida, novos dados serão ranqueados.';
+ var msg=fem+'. Os novos destaques começam a contar na próxima partida.';
  var em=t==='mes'?'no mês':'na semana',camp='',alas='';
  var pessoa=function(x){var mm=null;(CLA_ATUAL.membros||[]).forEach(function(y){if(y.steam64===x.steam64)mm=y});return mm};
  if(cs&&cs.apurando)camp='<div class="sp sp-camp"><div class="sp-k">Apurando quem carregou</div><div class="sp-b"><div><b>Sai em até 1 hora</b><span>O robô lê as últimas partidas e o resultado aparece aqui.</span></div></div></div>';
@@ -2431,9 +2431,13 @@ function periodoVazio(t){
  if(!camp&&!(cs&&cs.apurando))camp='<div class="sp sp-camp"><div class="sp-k">Carregou '+em+'</div><div class="sp-b"><div><b>Ninguém</b><span>Ninguém jogou com o time '+(t==='mes'?'no mês que fechou':'na semana que fechou')+'.</span></div></div></div>';
  var temDest=camp.indexOf('sp-camp brilho')>-1;
  el('spot').innerHTML='<div class="sp-fh"><b>'+fem+(temDest?'. Veja os destaques:':'')+'</b></div>'+camp+alas+'<div class="sp-pe">Os novos destaques começam a contar na próxima partida.</div>';
- el('rk-p').textContent=textoCiclo(t)+'.';
+ el('rk-p').textContent=textoCiclo(t)+'.';if(el('rk-t'))el('rk-t').textContent=t==='mes'?'Ranking do mês':'Ranking da semana'; /* 19/12: o título não era trocado quando o período estava vazio */
  el('rows').innerHTML='<tr><td colspan="9" class="note">'+esc(msg)+'</td></tr>';
- ['cards','cards2','zl','lider'].forEach(function(k){if(el(k))el(k).innerHTML=''});
+ ['cards','cards2','zl','lider','pl','pchips','chips'].forEach(function(k){if(el(k))el(k).innerHTML=''});
+ /* 19/12: o Pódio também zera (antes ficava "Quem mais brilhou" do período anterior) */
+ if(el('brilho')){el('brilho').removeAttribute('data-p');el('brilho').innerHTML='<div class="k">Quem mais brilhou</div><b class="big">Ninguém ainda</b><p>'+esc(msg)+'</p>'}
+ if(el('pl'))el('pl').innerHTML='<div class="vazio z-vazio"><b>Ninguém jogou neste período ainda.</b></div>';
+ if(el('zl'))el('zl').innerHTML='<div class="vazio z-vazio"><b>Ninguém jogou neste período ainda.</b></div>';
  if(el('cards'))el('cards').innerHTML='<div class="vazio">'+esc(msg)+'</div>';
  if(el('troll')){el('troll').removeAttribute('data-p');el('troll').innerHTML='<div class="k">Quem mais alastrou</div><b class="big">Ninguém ainda</b><p>'+esc(msg)+'</p>'}
  if(el('dest-p'))el('dest-p').textContent='Quem está mandando bem em cada categoria '+na+'.';
@@ -2460,7 +2464,7 @@ function init(d){
  var ano=per.mes_id?per.mes_id.split('-')[0]:new Date(d.atualizado_em).getFullYear();
  var jan=modo==='mes'?'neste mês':modo==='semana'?'nesta semana':'nesta season';
  var sd=per.semana_id?per.semana_id.split('-'):null;
- var PL=modo==='mes'?['do mês','neste mês','mês']:modo==='semana'?['da semana','nesta semana','semana']:['da season','nesta season','season'];var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=PL[0];h1e.parentNode.nextElementSibling.setAttribute('data-per',PL[1]);h1e.parentNode.nextElementSibling.textContent=proOn()?'Quem está carregando o time '+PL[1]+'.':'Quem está carregando o time e quem mais alastrou '+PL[1]+'.'}var kk=el('kick');if(kk){kk.classList.toggle('kick-ic',modo!=='geral');if(modo==='geral')kk.textContent='Season '+(SEASON_N||'')+(SEASON_FIM?' - encerrada':SEASON_INI?' - desde '+diaBR(SEASON_INI):'')+' - só partidas com 3+ do time';else{kk.innerHTML=indicadorCiclo(modo);kk.classList.add('kick-ic')}}el('rk-t').innerHTML=modo==='mes'?'Ranking do mês':modo==='semana'?'Ranking da semana':'Ranking geral';
+ var PL=modo==='mes'?['do mês','neste mês','mês']:modo==='semana'?['da semana','nesta semana','semana']:['da season','nesta season','season'];var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=PL[0];h1e.parentNode.nextElementSibling.setAttribute('data-per',PL[1]);h1e.parentNode.nextElementSibling.textContent=proOn()?'Quem está carregando o time '+PL[1]+'.':'Quem está carregando o time e quem mais alastrou '+PL[1]+'.'}var kk=el('kick');if(kk){kk.classList.toggle('kick-ic',modo!=='geral');if(modo==='geral')kk.textContent='Season '+(SEASON_N||'')+(SEASON_FIM?' - encerrada':SEASON_INI?' - desde '+diaBR(SEASON_INI):'')+' - só partidas com 3+ do time';else{kk.innerHTML=indicadorCiclo(modo);kk.classList.add('kick-ic')}}el('rk-t').innerHTML=modo==='mes'?'Ranking do mês':modo==='semana'?'Ranking da semana':'Ranking da season';
  el('rk-p').textContent=(modo==='mes'?nomeCiclo('mes'):modo==='semana'?nomeCiclo('semana'):'Season '+(SEASON_N||'')+(SEASON_INI?' (desde '+diaBR(SEASON_INI)+')':''))+' - só partidas com 3+ do time - ordenado pelo '+rot2()+(Date.now()>=RT2_PERFIL?', calculado com abates, mortes, assistências, dano e KAST. Quem ainda não jogou depois da mudança aparece no 1.0 até a próxima partida.':', calculado com abates, mortes e rodadas com multikills.');
  el('rk-n').textContent='Clique num jogador para abrir o perfil.';
  el('dest-p').textContent='Quem está mandando bem em cada categoria '+jan+'.';
