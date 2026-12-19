@@ -3197,7 +3197,7 @@ function carregarAnalise(slug){
 /* ===== Visão geral por período (19/12, decisão do Juan) =====
    A base é a season; semana e mês são recortes por data das mesmas partidas do time (3+ do time juntos).
    Simples: Placar do período, Linha do tempo e Resenha. Pro: os mesmos + Performance nos rounds, Padrões e Mapa a mapa. */
-var VG_DIAS=['dom','seg','ter','qua','qui','sex','sáb'],VG_DIAS_L=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+var PT_ERRO=false,VG_DIAS=['dom','seg','ter','qua','qui','sex','sáb'],VG_DIAS_L=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 function vgPeriodo(){
  var k=typeof modo==='string'?modo:'semana';
  if(k==='mes'){var c=cicloMes();return {k:'mes',ini:c.inicio,fim:c.fim,de:'do mês',nesta:'neste mês',ant:cicloMes(c.inicio-1)}}
@@ -3350,7 +3350,7 @@ function vgMapasHTML(P,VS){
 }
 function desenharVG(){
  var box=el('visao');if(!box)return;
- if(!PT){box.innerHTML='<div class="vg-box vg-vazio">Carregando as partidas do time…</div>';return}
+ if(!PT){box.innerHTML='<div class="vg-box vg-vazio">'+(PT_ERRO?'Não consegui carregar as partidas do time agora. Atualize a página daqui a pouco.':'Carregando as partidas do time…')+'</div>';return}
  var P=vgPeriodo(),L=vgNoPeriodo(PT.L,P.ini,P.fim);
  var h='';
  if(!L.length)h='<div class="vg-bl">'+vgCab('Partidas '+P.de,'')+'<div class="vg-box vg-vazio">Ainda não teve partida do time '+P.nesta+'. Quando 3 ou mais de vocês jogarem juntos, os números aparecem aqui.</div></div>';
@@ -3367,8 +3367,8 @@ function carregarPartidasTime(slug){
  var box=el('pt-c');if(!box)return;
  chamar('GET','/cla/'+encodeURIComponent(slug)+'/partidas').then(function(r){
   box=el('pt-c');if(!box)return;
-  if(!r.ok){box.innerHTML='<div class="vazio">Não consegui carregar as partidas agora. <button type="button" class="btn-retry" data-retry>Tentar de novo</button></div>';return}
-  PT={L:r.j.partidas||[],mn:r.j.minimo||3,slug:slug};
+  if(!r.ok){PT_ERRO=true;desenharVG();box.innerHTML='<div class="vazio">Não consegui carregar as partidas agora. <button type="button" class="btn-retry" data-retry>Tentar de novo</button></div>';return}
+  PT_ERRO=false;PT={L:r.j.partidas||[],mn:r.j.minimo||3,slug:slug};
   desenharPartidasTime();desenharVG();
  });
 }
