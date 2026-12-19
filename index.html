@@ -3045,6 +3045,8 @@ function textoRegraCiclos(cs,pro){
 }
 function desenharFechamento(j){
  var box=el('fechamento');if(!box)return;
+ /* 19/12 (decisão do Juan): sem seção Fechamento separada; os destaques ficam no resumo do período ("A semana fechou", "O mês fechou" e a faixa do campeão da season). O registro continua guardado no banco. */
+ box.style.display='none';box.innerHTML='';return;
  var cs=j.ciclos;if(!cs||cs.indisponivel){box.style.display='none';return}
  var pro=proOn(),mem={};(j.membros||[]).forEach(function(m){mem[m.steam64]=m});
  var foto=function(x){var m=x&&x.steam64&&mem[x.steam64];return av({avatar:m&&m.avatar,apelido:(x&&x.nome)||'Jogador'},'xl',x===null?'':'')};
