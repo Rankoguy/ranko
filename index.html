@@ -2697,8 +2697,23 @@ function demoResp(c){
  return null;
 }
 function ehExemplo(id){return /^7656119000000000\d$/.test(String(id||''))}
+/* 19/12 (velocidade): as respostas do time ficam guardadas por 1 minuto na própria aba (navegar e voltar não espera o servidor de novo).
+   Qualquer ação que muda algo (entrar, sair, opções) limpa tudo. Pedidos iguais em andamento são reaproveitados. */
+var CACHE_GET={},CACHE_MS=60000;
+function copiaResp(r){return {ok:r.ok,status:r.status,j:JSON.parse(JSON.stringify(r.j))}}
 function chamar(m,c,corpo,auth){
  if(m==='GET'){var d=demoResp(c);if(d)return Promise.resolve({ok:true,status:200,j:JSON.parse(JSON.stringify(d))})}
+ if(m!=='GET')CACHE_GET={};
+ else if(/^\/cla\//.test(c)){
+  var k=c+'|'+(SES?SES.sid:''),x=CACHE_GET[k];
+  if(x&&Date.now()-x.t<CACHE_MS)return x.p.then(copiaResp);
+  var p=chamarRede(m,c,corpo,auth);CACHE_GET[k]={t:Date.now(),p:p};
+  p.then(function(r){if(!r.ok&&CACHE_GET[k]&&CACHE_GET[k].p===p)delete CACHE_GET[k]});
+  return p.then(copiaResp);
+ }
+ return chamarRede(m,c,corpo,auth);
+}
+function chamarRede(m,c,corpo,auth){
  var o={method:m,cache:'no-store',headers:{}};
  /* perfil, time e partidas dependem de quem está olhando: o passe de login vai em todo pedido */
  if(SES)o.headers.authorization='Bearer '+SES.token;
@@ -3079,6 +3094,8 @@ function carregarFonte(){
 var CLA_TPL=null;
 function telaCla(slug,meu){
  view('<div class="skeleton"></div>');
+ /* 19/12 (velocidade): partidas e análise já saem junto com o time, em vez de esperar o time chegar */
+ if(SES){chamar('GET','/cla/'+encodeURIComponent(slug)+'/partidas');chamar('GET','/cla/'+encodeURIComponent(slug)+'/analise',undefined,true)}
  chamar('GET','/cla/'+encodeURIComponent(slug)).then(function(r){
   if(meu!==TOK)return;
   if(r.status===404){view(pagina('<h2>Time <u>não achado</u></h2>','<p>Esse time não existe ou foi desfeito.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':loginBtn())));return}
