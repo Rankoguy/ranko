@@ -731,6 +731,20 @@ select::-ms-expand{display:none}
 .modo-t button[data-mt=pro].on .ic{color:var(--t)}
 body.modo-pro #conquistas,body.modo-pro #zoeira,body.modo-pro .spot .sp.tr,body.modo-pro .spot .sp-alas{display:none}
 body.modo-pro .spot{grid-template-columns:minmax(0,1fr)}
+.sp-top .sp-k::before{display:none}.sp-top .sp-k{font-size:14px;margin-bottom:6px}.sp-top.sp>small{margin-top:4px}
+/* 21/12 (Juan): no Pro, o título começa na altura da caixa e o indicador termina na base dela */
+@media(min-width:901px){body.modo-pro #painel.hero{align-items:stretch}body.modo-pro #painel .hero-l{display:flex;flex-direction:column;align-items:flex-start}body.modo-pro #painel .hero-l h1{margin-top:-2px}body.modo-pro #painel #kick{margin-top:auto}}
+.sp-top{cursor:default}.sp-l{list-style:none;margin:0 0 4px;padding:0}
+.sp-l li{display:grid;grid-template-columns:26px auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.sp-l li.l1{border-top:0;padding:4px 0 14px}
+.sp-n{color:var(--muted);font:700 14px var(--body)}
+.sp-i{min-width:0}.sp-i b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px/1.3 var(--body)}
+.sp .sp-i small{margin:0;padding:0;border:0;color:var(--muted);font-size:13px}
+.sp-r{font:800 18px var(--disp);font-variant-numeric:tabular-nums}
+.sp-l .l1 .sp-i b{font:800 24px/1.2 var(--disp);color:var(--t-text)}.sp-l .l1 .sp-r{font-size:30px;color:var(--t-text)}
+.sp-l .l1 .av{width:52px!important;height:52px!important;font-size:18px!important}
+@media(max-width:640px){.sp-l li{grid-template-columns:22px auto minmax(0,1fr) auto;gap:10px}.sp-l .l1 .av{width:40px!important;height:40px!important;font-size:14px!important}.sp-l .l1 .sp-i b{font-size:19px}.sp-l .l1 .sp-r{font-size:24px}}
+.per.per-off{display:none!important}body.modo-pro #lider{display:none}.tv-ana{min-height:520px;overflow:hidden}
 
 /* Ranko Analyst (v8) */
 .an-box{margin-bottom:16px}
@@ -786,7 +800,7 @@ body.modo-pro .spot{grid-template-columns:minmax(0,1fr)}
 .an-rds{display:flex;flex-wrap:wrap;gap:6px}
 .lr{margin-top:14px}
 .lr-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-.lr-lab{display:grid;grid-template-rows:30px 30px 16px;gap:4px;font-size:11.5px;color:var(--muted);align-items:center}
+.lr-lab{display:grid;grid-template-rows:30px 30px 16px;gap:4px;font-size:12px;color:var(--muted);align-items:center}
 .lr-lab span:last-child{grid-row:2}
 .lr-ts{display:grid;gap:10px}
 .lr-t{padding:10px 10px 6px;border-radius:10px;background:rgba(var(--w),.03)}
@@ -797,7 +811,7 @@ body.modo-pro .spot{grid-template-columns:minmax(0,1fr)}
 .lr-c>span:first-child{border-bottom:1px solid var(--line2);border-radius:5px 5px 0 0}.lr-c>span:nth-child(2){border-radius:0 0 5px 5px}
 .lr-b{flex:1;display:flex;align-items:center;justify-content:center;border-radius:inherit;color:#111;font:900 11px var(--body)}
 .lr-ct,.lr-b.lr-ct{background:#4aa3ff}.lr-tr,.lr-b.lr-tr{background:#f0a43a}
-.lr-c small{text-align:center;font-size:10.5px;color:var(--dim)}
+.lr-c small{text-align:center;font-size:12px;color:var(--dim)}
 .lr-ab{color:var(--red-text,var(--red))!important;font-weight:700}
 .lr-vz{cursor:default}.lr-vz>span{background:rgba(var(--w),.025);outline:0}
 .lr-fim::after{content:'';position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:10px;height:11px;background:var(--text);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11'%3E%3Cpath d='M1 0h1.4v11H1zM2.4 1h6.6L7.4 3.5 9 6H2.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11'%3E%3Cpath d='M1 0h1.4v11H1zM2.4 1h6.6L7.4 3.5 9 6H2.4z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -805,7 +819,7 @@ button.lr-c:hover>span,button.lr-c:focus-visible>span{filter:brightness(1.15)}
 button.lr-c:focus-visible{outline:2px solid var(--t);outline-offset:2px}
 button.lr-c[aria-pressed] small{color:var(--text);font-weight:800}button.lr-c[aria-pressed]>span{box-shadow:inset 0 0 0 2px rgba(var(--w),.55)}
 .lr-leg{margin-top:12px}.lr-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lr-leg b{color:var(--text)}
-@media(max-width:640px){.lr-lab{grid-template-rows:24px 24px 14px;font-size:10.5px}.lr-c{grid-template-rows:24px 24px 14px}.lr-c small{font-size:9.5px}}
+@media(max-width:640px){.lr-lab{grid-template-rows:24px 24px 14px;font-size:11.5px}.lr-c{grid-template-rows:24px 24px 14px}.lr-c small{font-size:10.5px}}
 .apx{gap:16px;padding:20px}
 .apx h4{margin:0;font:800 17px/1.2 var(--disp)}
 .apx-c{padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel2);min-width:0}
@@ -849,15 +863,15 @@ button.lr-c[aria-pressed] small{color:var(--text);font-weight:800}button.lr-c[ar
 /* cada jogador: mortes para a esquerda, abates para a direita */
 .apx-jw{margin-top:12px;overflow-x:auto}
 .apx-j{display:grid;grid-template-columns:150px minmax(110px,1fr) minmax(110px,1fr) 250px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-width:640px}
-.apx-jh{border-top:0;padding:0 0 4px;color:var(--dim);font:600 11.5px var(--body);letter-spacing:.03em}
+.apx-jh{border-top:0;padding:0 0 4px;color:var(--dim);font:600 12px var(--body);letter-spacing:.03em}
 .apx-nm{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
 .apx-b{display:flex;align-items:center;gap:8px}.apx-b i{display:block;height:14px;border-radius:4px}
 .apx-dr{justify-content:flex-end;text-align:right}
 .apx-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
-.apx-jh .apx-st span{font-size:11px}
+.apx-jh .apx-st span{font-size:12px}
 .apx-dg{margin:0 0 10px 160px;color:var(--muted);font-size:13px}
 @media(max-width:760px){.apx-j{grid-template-columns:1fr 1fr;grid-template-areas:"nm st" "dr ab";min-width:0;row-gap:8px}.apx-j>.apx-nm{grid-area:nm}.apx-j>.apx-st{grid-area:st}.apx-j>.apx-dr{grid-area:dr}.apx-j>.apx-b:not(.apx-dr){grid-area:ab}
- .apx-jh{grid-template-areas:"nm st";grid-template-rows:auto}.apx-jh>.apx-dr,.apx-jh>span:nth-child(3){display:none}.apx-st{gap:2px;font-size:13px}.apx-jh .apx-st span{font-size:10px}}
+ .apx-jh{grid-template-areas:"nm st";grid-template-rows:auto}.apx-jh>.apx-dr,.apx-jh>span:nth-child(3){display:none}.apx-st{gap:2px;font-size:13px}.apx-jh .apx-st span{font-size:12px}}
 @media(max-width:1100px){.apx-dois{grid-template-columns:1fr}}
 @media(max-width:640px){.apx-sb{grid-template-columns:1fr auto;gap:14px;padding:18px}.apx-dir{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.apx-pl{font-size:40px}.apx-pl i{font-size:28px}.apx-dg{margin-left:0}}
 .an-rd-det{margin:12px 0 0;padding:10px 12px;border:1px dashed var(--line2);border-radius:var(--r-btn);color:var(--muted);font-size:14px}
@@ -915,10 +929,10 @@ body.modo-pro .pro-sec{display:block}
 .ev-cb{display:grid;grid-template-rows:auto 48px;justify-items:center;gap:6px;min-width:0}
 .ev-col{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
 .ev-col i{display:block;width:70%;max-width:64px;border-radius:8px 8px 3px 3px}
-.ev-cs{display:grid;justify-items:center;gap:2px}.ev-cs .rt{zoom:.82}.ev-cs small{font:800 11.5px var(--body);color:var(--muted);white-space:nowrap}
+.ev-cs{display:grid;justify-items:center;gap:2px}.ev-cs .rt{zoom:.82}.ev-cs small{font:800 12px var(--body);color:var(--muted);white-space:nowrap}
 .ev-cb.ev-sem{background:rgba(var(--w),.035);border-radius:10px}.ev-d small{font:600 12.5px var(--body);color:var(--muted)}
-.ev-cb>span{display:grid;justify-items:center;font-size:11.5px;color:var(--dim);line-height:1.35;text-align:center}.ev-cb>span em{font-style:normal;color:var(--muted)}
-.ev-meta{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(var(--w),.35);pointer-events:none}.ev-meta span{position:absolute;right:0;top:-19px;font:700 11.5px var(--body);color:var(--muted)}
+.ev-cb>span{display:grid;justify-items:center;font-size:12px;color:var(--dim);line-height:1.35;text-align:center}.ev-cb>span em{font-style:normal;color:var(--muted)}
+.ev-meta{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(var(--w),.35);pointer-events:none}.ev-meta span{position:absolute;right:0;top:-19px;font:700 12px var(--body);color:var(--muted)}
 @media(max-width:640px){.ev-cw{gap:4px}.ev-cs .rt{zoom:.64}.ev-cs small{font-size:10.5px}.ev-cab{gap:12px 22px}}
 .ind-gloss{margin:14px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px;max-width:78ch}
 .ind-gloss li{margin:4px 0}
@@ -1039,7 +1053,7 @@ a.dx-j:hover span{text-decoration:underline}
  .dx-t th:nth-child(2),.dx-t td:nth-child(2),.dx-t th:nth-child(5),.dx-t td:nth-child(5),.dx-t th:nth-child(n+8),.dx-t td:nth-child(n+8){display:none}
  .dx-t th:first-child,.dx-t td:first-child{max-width:118px;padding-left:12px}
  .dx-t th,.dx-t td{padding:10px 5px;font-size:14px}
- .dx-t th{font-size:11.5px}
+ .dx-t th{font-size:12px}
  .dx-t td:last-child,.dx-t th:last-child{padding-right:12px}
  .dx-j{gap:8px}.dx-j .av,.dx-ini{width:28px;height:28px;font-size:11px}
  .dx-rkm{display:block}
@@ -1048,7 +1062,7 @@ a.dx-j:hover span{text-decoration:underline}
 .dx-j .nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .dx-j .nm>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dx-ini{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--raise);color:var(--muted);font:800 12px var(--body)}
-.dx-fora{color:var(--dim);font:500 11.5px var(--body);font-style:normal}
+.dx-fora{color:var(--dim);font:500 12px var(--body);font-style:normal}
 .dx-an{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .dx-an>h3{margin:0;padding:20px 20px 0;font:800 18px var(--disp)}
 .dx-an.trava{min-height:210px}
@@ -1199,7 +1213,7 @@ a.dx-j:hover span{text-decoration:underline}
 .ap-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .ap-seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:12px;flex:none}
 .ap-seg span{display:grid;padding:6px 14px;border-radius:9px;font:700 13px/1.2 var(--body)}
-.ap-seg span small{font:500 11.5px var(--body);opacity:.8}
+.ap-seg span small{font:500 12px var(--body);opacity:.8}
 .ap-seg .on{background:rgba(var(--t-rgb),.14);color:var(--t-text)}
 .ap-seg .off{color:var(--dim)}
 .ap{display:grid;gap:16px}
@@ -1226,14 +1240,14 @@ a.dx-j:hover span{text-decoration:underline}
 .ap-nota{margin:8px 0 0;color:var(--muted);font-size:13.5px}
 .ap-nota b{color:var(--text)}
 .ap-h{margin:0 0 4px;font:800 18px/1.2 var(--disp)}
-.ap-er{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(120px,240px) auto;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ap-er{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(120px,240px);gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .ap-er:nth-of-type(1){border-top:0}
 .ap-er b{display:block;font:800 15px var(--body)}.ap-er small{display:block;margin-top:3px;color:var(--muted);font-size:13.5px}
 .ap-num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--red-rgb),.14);color:var(--red-text);font:800 12px var(--body)}
-.ap-coach{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px dashed var(--line2);border-radius:8px;color:var(--muted);font:700 11.5px var(--body);white-space:nowrap}
+.ap-coach{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px dashed var(--line2);border-radius:8px;color:var(--muted);font:700 12px var(--body);white-space:nowrap}
 .ap-tw{overflow-x:auto}
 .ap-tb{width:100%;border-collapse:collapse;min-width:720px}
-.ap-tb th{padding:0 10px 10px;text-align:left;color:var(--dim);font:700 11.5px var(--body);letter-spacing:.04em;text-transform:uppercase}
+.ap-tb th{padding:0 10px 10px;text-align:left;color:var(--dim);font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase}
 .ap-tb th small{text-transform:none;letter-spacing:0;font-weight:500}
 .ap-tb td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:middle}
 .ap-nm{display:flex;align-items:center;gap:10px;font-weight:700}
@@ -1329,7 +1343,7 @@ a.dx-j:hover span{text-decoration:underline}
 .cq-ok{color:#34d399;border:1.5px solid #34d399;background:rgba(52,211,153,.08);box-shadow:0 0 0 1px rgba(52,211,153,.15),0 0 14px rgba(52,211,153,.35)}
 .cq-trava{color:var(--muted);background:rgba(var(--w),.06);border:1px solid transparent}
 .cq span{position:relative;cursor:help}
-.cq-n{position:absolute;top:-9px;right:-6px;min-width:24px;padding:2px 6px;border-radius:999px;background:#34d399;color:#05140d;font:800 11.5px/1.2 var(--body);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--panel)}
+.cq-n{position:absolute;top:-9px;right:-6px;min-width:24px;padding:2px 6px;border-radius:999px;background:#34d399;color:#05140d;font:800 12px/1.2 var(--body);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--panel)}
 [data-modo="claro"] .cq-n{background:#0b7a53;color:#fff}
 .cq{row-gap:16px;padding-top:6px}
 [data-modo="claro"] .cq-ok{color:#0b7a53;border-color:#0b7a53;background:rgba(11,122,83,.08);box-shadow:0 0 12px rgba(11,122,83,.25)}
@@ -1511,10 +1525,10 @@ nav>a.on{border-radius:var(--r-sm)}
  .mapas-t tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;margin:0 0 10px;padding:14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel)}
  .mapas-t td{display:block;padding:0;border:0;white-space:normal;min-width:0;text-align:left}
  .mapas-t td:first-child{grid-column:1/-1;font-size:16px}
- .mapas-t td.mono::before{content:attr(data-l);display:block;color:var(--muted);font:600 11px var(--body);margin-bottom:2px}
+ .mapas-t td.mono::before{content:attr(data-l);display:block;color:var(--muted);font:600 12px var(--body);margin-bottom:2px}
  .mapas-t td.mono{font-size:14px}
  .mapas-t td:last-child{grid-column:1/-1;min-width:0;padding-top:8px;border-top:1px solid var(--line)}
- .mapas-t td:last-child::before{content:"Posições CT";display:block;color:var(--muted);font:600 11px var(--body);margin-bottom:4px}
+ .mapas-t td:last-child::before{content:"Posições CT";display:block;color:var(--muted);font:600 12px var(--body);margin-bottom:4px}
 }
 
 /* 2) Ranking no celular (23/11, ajuste do Juan): posição, foto, nick e selo numa linha só, alinhados ao centro; selo menor; mais respiro */
@@ -1590,7 +1604,7 @@ nav>a.on{border-radius:var(--r-sm)}
 .lr-sub{display:block;margin:0 0 6px;font:600 12px var(--body);color:var(--muted)}
 .lr-sub b{color:var(--text);margin-left:4px}
 .apx-at{margin:22px 0 4px;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--red-text)}
-.pt-modo{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;margin-left:6px;border-radius:999px;border:1px solid var(--line2);font:600 11.5px var(--body);color:var(--muted);white-space:nowrap;vertical-align:middle}
+.pt-modo{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;margin-left:6px;border-radius:999px;border:1px solid var(--line2);font:600 12px var(--body);color:var(--muted);white-space:nowrap;vertical-align:middle}
 .an-modo{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted);font-size:13px}
 .an-modo .pt-modo{margin-left:0}
 .apx-vir{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:700 12.5px var(--body);white-space:nowrap}
@@ -1650,7 +1664,7 @@ nav>a.on{border-radius:var(--r-sm)}
 .at-h b{margin:0;flex:1;min-width:0}
 .at-ic{width:22px;height:22px;flex:none;color:var(--red-text)}
 .at-c{display:flex;flex-direction:column}.at-c p{flex:1}
-.at-imp{align-self:flex-start;margin-top:12px;font:600 11.5px var(--body);padding:3px 8px;border-radius:999px;background:rgba(var(--red-rgb),.12);color:var(--red-text);white-space:nowrap}
+.at-imp{align-self:flex-start;margin-top:12px;font:600 12px var(--body);padding:3px 8px;border-radius:999px;background:rgba(var(--red-rgb),.12);color:var(--red-text);white-space:nowrap}
 .rs-p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}.rs-p.rs-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .rs-p>div{padding:12px 14px;border-radius:12px;background:rgba(var(--w),.04);display:grid;gap:4px;min-width:0}
 .rs-p span{font:500 13px var(--body);color:var(--muted)}
@@ -1746,6 +1760,18 @@ nav>a.on{border-radius:var(--r-sm)}
 .cv-b{display:flex;flex-wrap:wrap;gap:8px}.cv-d .msg:empty{display:none}.cv-d .msg{margin-top:8px}
 .cv-d ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.5}.cv-d li+li{margin-top:8px}.cv-d li b{color:var(--text)}
 @media(max-width:760px){.cv-d{grid-template-columns:1fr;padding:20px 18px;margin-bottom:-44px}.cv-b .btn{width:100%;justify-content:center}}
+/* 21/12: jogadores do Analyst no celular, um bloco por pessoa, sem rolar de lado */
+@media(max-width:640px){.ap-tw{overflow:visible}.ap-tb{display:block;min-width:0;width:100%}.ap-tb tbody{display:block}.ap-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ap-tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.ap-tb tr:first-child{border-top:0}
+ .ap-tb td{display:block;padding:0;border:0;min-width:0}.ap-tb td[data-l]{grid-column:1/-1}.ap-tb td[data-l]::before{content:attr(data-l);display:block;margin-bottom:4px;color:var(--muted);font-size:12px}
+ .ap-pt::after{content:" partidas"}}
+.apx-fim{display:inline-flex;align-items:baseline;gap:10px;color:var(--muted);font:500 13px var(--body)}.apx-fim b{color:var(--text);font:800 24px/1 var(--disp);white-space:nowrap}.apx-fim b.g{color:var(--ct-text)}.apx-fim b.p{color:var(--red-text)}
+.ini-c{grid-column:1/-1;cursor:default}.ini-c h3{margin:0 0 6px;font:800 20px/1.25 var(--disp)}.ini-c ol{list-style:none;margin:0;padding:0}
+.ini-c li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px}.ini-c li:first-child{border-top:0}
+.ini-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);font:700 13px var(--body)}
+.ini-c li.ok{color:var(--muted)}.ini-c li.ok .ini-n{border-color:transparent;background:rgba(var(--t-rgb),.16);color:var(--t-text)}.ini-n .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5}
+.ini-c em{font:700 14px var(--body);font-style:normal;color:var(--t-text)}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mp-sem{display:none}@media(max-width:760px){.mapas-t tr.mp-0{display:none!important}.mp-sem{display:block;margin:12px 0 0;color:var(--muted);font-size:14px}}
 .rg-d{width:100%;margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
 .rg-d h3{margin:0 0 6px;font:700 17px/1.3 var(--disp);color:var(--text)}
 .rg-d p{margin:0;font-size:14px;line-height:1.5}
@@ -1781,8 +1807,8 @@ nav>a.on{border-radius:var(--r-sm)}
  .an-linha .tv-an{padding:16px 12px}
 }
 /* quadro "Cada jogador" no celular: nome, barras e os quatro números com o rótulo embaixo de cada um */
-@media(max-width:480px){.apx-jh{display:none}.apx-j{grid-template-areas:"nm nm" "dr ab" "st st";padding:14px 0}.apx-j .apx-st b{display:grid;gap:2px;font-size:15px}.apx-j .apx-st b::after{content:attr(data-l);color:var(--muted);font:500 11px var(--body)}.apx-dg{margin-left:0}}
-@media(max-width:480px){.an-linha .an-det{padding-left:8px;padding-right:8px}.an-linha .lr-t{padding-left:8px;padding-right:8px}.an-linha .lr-row{gap:6px}.an-linha .lr-lab{font-size:10px}.an-linha .lr-g{gap:2px}.an-linha .lr-c small{font-size:8.5px;letter-spacing:-.03em}.an-linha .pc-pl{font-size:32px;gap:6px}.an-linha .pc-t b{font-size:13px}.an-linha .apx-mom,.an-linha .rr-card{padding-left:12px;padding-right:12px}}
+@media(max-width:480px){.apx-jh{display:none}.apx-j{grid-template-areas:"nm nm" "dr ab" "st st";padding:14px 0}.apx-j .apx-st b{display:grid;gap:2px;font-size:15px}.apx-j .apx-st b::after{content:attr(data-l);color:var(--muted);font:500 12px var(--body)}.apx-dg{margin-left:0}}
+@media(max-width:480px){.an-linha .an-det{padding-left:8px;padding-right:8px}.an-linha .lr-t{padding-left:8px;padding-right:8px}.an-linha .lr-row{gap:6px}.an-linha .lr-lab{font-size:11px}.an-linha .lr-g{gap:2px}.an-linha .lr-c small{font-size:9.5px;letter-spacing:-.03em}.an-linha .pc-pl{font-size:32px;gap:6px}.an-linha .pc-t b{font-size:13px}.an-linha .apx-mom,.an-linha .rr-card{padding-left:12px;padding-right:12px}}
 /* indicador do período (17/12) */
 .semana.kick-ic{padding:8px 14px 8px 12px;gap:10px;max-width:100%}
 .semana.kick-ic::before{display:none}
@@ -1817,7 +1843,7 @@ nav>a.on{border-radius:var(--r-sm)}
 
 /* melhor da semana no topo e campeão da season (17/12) */
 .mds{display:inline-flex;align-items:center;gap:10px;margin-left:8px;padding:6px 14px 6px 6px;border:1px solid rgba(var(--t-rgb),.45);border-radius:999px;background:rgba(var(--t-rgb),.08);cursor:pointer}
-.mds small{display:block;font:600 11.5px var(--body);color:var(--t-text)}
+.mds small{display:block;font:600 12px var(--body);color:var(--t-text)}
 .mds b{display:block;font:800 15px var(--disp);color:var(--text);line-height:1.15}
 .mds:hover{background:rgba(var(--t-rgb),.14)}
 .mds-novo{animation:piscar-campeao .8s ease-in-out 3}
@@ -1848,7 +1874,7 @@ body:not(.modo-pro) #ranking{display:none}
 .vg .vg-bl{margin-bottom:44px}
 .vg .vg-bl:last-child{margin-bottom:8px}
 .vg .vg-p{color:var(--muted);margin:6px 0 0;font:500 15px var(--body)}
-.vg-tag{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--t-text);background:rgba(var(--t-rgb),.1);border:1px solid rgba(var(--t-rgb),.35);padding:4px 9px;border-radius:99px;margin-left:10px;vertical-align:middle}
+.vg-tag{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--t-text);background:rgba(var(--t-rgb),.1);border:1px solid rgba(var(--t-rgb),.35);padding:4px 9px;border-radius:99px;margin-left:10px;vertical-align:middle}
 .vg-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
 .vg-box h3{font:800 18px var(--disp);margin:0 0 14px}
 .vg-vazio{color:var(--muted);font:500 15px var(--body)}
@@ -1931,7 +1957,7 @@ body:not(.modo-pro) #ranking{display:none}
 .vg-nu span{font:600 13px var(--body);color:var(--muted)}
 .vg-dupla{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(220px,1fr);gap:14px;margin-top:14px;align-items:start}
 .vg-trow{min-height:48px}
-.vg-ult-tag{font:800 11px var(--body);font-style:normal;color:var(--t-text);background:rgba(var(--t-rgb),.12);border-radius:99px;padding:3px 8px}
+.vg-ult-tag{font:800 12px var(--body);font-style:normal;color:var(--t-text);background:rgba(var(--t-rgb),.12);border-radius:99px;padding:3px 8px}
 .vg-mapas .vg-mrow{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0}
 .vg-mapas .vg-mrow .vg-bar{grid-column:1/-1}
 .vg-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
@@ -2180,7 +2206,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div id="lider"></div>
         <p id="hist"></p>
         <div class="tbl"><table>
-          <thead><tr><th>#</th><th>Jogador</th><th title="1,00 é a média. A partir de 21/11, Rating 2.0 (abates, mortes, assistências, dano e KAST).">Rating</th><th title="Nota de 0 a 100 para pontaria. 50 é o jogador médio; perto de 100, só profissional.">Mira</th><th title="Nota de 0 a 100 para uso de granadas e flashes. 50 é o jogador médio.">Utilidade</th><th title="Nota de 0 a 100 para posição no mapa. 50 é o jogador médio.">Posicionamento</th><th title="Porcentagem de partidas ganhas.">Vitórias</th><th title="Vezes em que foi o MVP da rodada.">Estrelas</th><th title="Partidas analisadas neste período.">Partidas</th></tr></thead>
+          <thead><tr><th>#</th><th>Jogador</th><th title="1,00 é a média. Rating 2.0 (abates, mortes, assistências, dano e KAST).">Rating</th><th title="Nota de 0 a 100 para pontaria. 50 é o jogador médio; perto de 100, só profissional.">Mira</th><th title="Nota de 0 a 100 para uso de granadas e flashes. 50 é o jogador médio.">Utilidade</th><th title="Nota de 0 a 100 para posição no mapa. 50 é o jogador médio.">Posicionamento</th><th title="Porcentagem de partidas ganhas.">Vitórias</th><th title="Vezes em que foi o MVP da rodada.">Estrelas</th><th title="Partidas analisadas neste período.">Partidas</th></tr></thead>
           <tbody id="rows"><tr><td colspan="9" class="note">Carregando dados…</td></tr></tbody>
         </table></div>
         <p class="note" id="rk-n">Clique num jogador para abrir o perfil.</p>
@@ -2347,8 +2373,8 @@ function drawP(){
  var o=order(c),mx=c.g(o[0])||1;
  el('pchips').innerHTML=CATP.map(function(x,i){return '<button class="chip'+(i===pzi?' on':'')+'" aria-pressed="'+(i===pzi)+'" data-i="'+i+'">'+x.t+(x.t==='Estrelas'?' <small>(MVP de round)</small>':'')+'</button>'}).join('');
  var uu=c.k==='dano_util'?'dano de utilitária (HE + molotov) por partida, média do período':c.t==='Mira de ouro'?(modo==='geral'?'nota de mira de todas as partidas':'nota de mira só com as partidas do período'):c.u;
- var nota='<div class="zr note"><span></span>'+esc(uu)+(c.k==='estrelas'?'. Conta só as partidas lidas a partir de 22/11 (ou relidas).':'')+'</div>'+notaFora();
- if(!temDadoP(c)){el('pl').innerHTML='<div class="vazio z-vazio"><b>Ainda sem dado.</b> Essa contagem começou em 21/11 e vai aparecendo conforme as partidas novas forem lidas.</div>'+nota;return}
+ var nota='<div class="zr note"><span></span>'+esc(uu)+'</div>'+notaFora();
+ if(!temDadoP(c)){el('pl').innerHTML='<div class="vazio z-vazio"><b>Ainda sem dado.</b> Ela aparece conforme as partidas novas forem lidas.</div>'+nota;return}
  if(!c.g(o[0])){el('pl').innerHTML='<div class="vazio z-vazio"><b>Ninguém neste período.</b></div>'+nota;return}
  el('pl').innerHTML=o.map(function(p,pos){
   return '<div class="zr" data-p="'+p.steam64+'" style="cursor:pointer">'+av(p)+'<div><div class="zn">'+(o.filter(function(y){return c.g(y)>c.g(p)}).length+1)+'º '+esc(p.apelido)+(c.g(p)>0&&c.g(p)===c.g(o[0])?' <span class="pill">'+c.ti+'</span>':'')+'</div><div class="zb"><i style="width:'+Math.round(c.g(p)/mx*100)+'%"></i></div></div><div class="zv">'+fPod(c.g(p),c.d)+'</div></div>'}).join('')+nota;
@@ -2418,7 +2444,7 @@ function notaFora(){return FORA.length&&modo!=='geral'?'<div class="zr note"><sp
 function drawZ(){
  var c=CAT[zi],o=order(c),mx=c.g(o[0])||1;
  el('chips').innerHTML=CAT.map(function(x,i){return '<button class="chip'+(i===zi?' on':'')+'" aria-pressed="'+(i===zi)+'" data-i="'+i+'">'+x.t+'</button>'}).join('');
- if(!temDado(c)){el('zl').innerHTML='<div class="vazio z-vazio"><b>Ainda sem dado.</b> Essa contagem começou em 14/11 e vai aparecendo conforme as partidas novas forem lidas.</div><div class="zr note"><span></span>'+c.u+'</div>';return}
+ if(!temDado(c)){el('zl').innerHTML='<div class="vazio z-vazio"><b>Ainda sem dado.</b> Ela aparece conforme as partidas novas forem lidas.</div><div class="zr note"><span></span>'+c.u+'</div>';return}
  if(!c.g(o[0])){el('zl').innerHTML='<div class="vazio z-vazio"><b>Ninguém neste período.</b> Ponto para o time.</div><div class="zr note"><span></span>'+c.u+'</div>';return}
  el('zl').innerHTML=o.map(function(p,pos){
   return '<div class="zr" data-p="'+p.steam64+'" style="cursor:pointer">'+av(p)+'<div><div class="zn">'+(o.filter(function(y){return c.g(y)>c.g(p)}).length+1)+'º '+esc(p.apelido)+(c.g(p)>0&&c.g(p)===c.g(o[0])?' <span class="pill">'+c.ti+'</span>':'')+'</div><div class="zb"><i style="width:'+Math.round(c.g(p)/mx*100)+'%"></i></div></div><div class="zv">'+f(c.g(p),c.d)+'</div></div>'}).join('')
@@ -2443,17 +2469,22 @@ function spotlight(){
  var tr=Q.reduce(function(m,p){return pts[p.steam64]>pts[m.steam64]?p:m},Q[0]);
  var lt=lid[tr.steam64]||[];
  var rot='';
+ /* 21/12 (Juan): no Pro, o quadro mostra quem lidera e, embaixo, o 2º e o 3º, no mesmo critério do ranking */
+ if(PRO){var top=Q.slice().sort(function(a,b){return (b.hltv||0)-(a.hltv||0)}).slice(0,3),nP=function(p){var n=p.partidas_analisadas||0;return n+(n===1?' partida':' partidas')};
+  el('spot').innerHTML='<div class="sp mv sp-top"><div class="sp-k">'+svg('Líder do ranking')+'Melhor rating</div><ol class="sp-l">'
+   +top.map(function(p,i){return '<li class="'+(i?'':'l1')+'" data-p="'+p.steam64+'"><span class="sp-n">'+(i+1)+'º</span>'+av(p,i?'m':'xl',i?'':'ring-ct')+'<span class="sp-i"><b title="'+esc(p.apelido)+'">'+esc(p.apelido)+'</b><small>'+nP(p)+'</small></span><span class="sp-r">'+f(p.hltv,2)+'</span></li>'}).join('')
+   +'</ol><small>'+fb+'</small></div>';return}
  el('spot').innerHTML=
   '<div class="sp mv" data-p="'+mv.steam64+'"><div class="sp-k">'+svg('Líder do ranking')+(PRO?'Melhor rating':'Carregando o time')+'</div><div class="sp-b">'+av(mv,'xl','ring-ct')+'<div><b title="'+esc(mv.apelido)+'">'+esc(mv.apelido)+'</b><span>'+(PRO?'Rating '+f(mv.hltv,2)+' em '+(mv.partidas_analisadas||0)+' partida'+((mv.partidas_analisadas||0)===1?'':'s'):ppo.pts[mv.steam64]+' pontos de pódio'+(lmv.length?' - lidera em '+esc(lmv.join(', ')):''))+'</span></div></div><small>'+(sem?'Destaque positivo '+rot:fb)+'</small></div>'
   +(pts[tr.steam64]?'<div class="sp tr" data-p="'+tr.steam64+'"><div class="sp-k">'+svg('Fogo amigo')+'Quem mais alastrou</div><div class="sp-b">'+av(tr,'xl','ring-red')+'<div><b title="'+esc(tr.apelido)+'">'+esc(tr.apelido)+'</b><span>'+(lt.length?'Lidera em '+esc(lt.join(', ')):pts[tr.steam64]+' pontos de alastro')+'</span></div></div><small>'+(sem?'Destaque negativo '+rot:fb)+'</small></div>'
-   :'<div class="sp tr"><div class="sp-k">'+svg('Fogo amigo')+'Quem mais alastrou</div><div class="sp-b"><div><b>Ninguém ainda</b><span>As contagens do alastro começaram em 14/11.</span></div></div><small>'+(sem?'Destaque negativo '+rot:fb)+'</small></div>');
+   :'<div class="sp tr"><div class="sp-k">'+svg('Fogo amigo')+'Quem mais alastrou</div><div class="sp-b"><div><b>Ninguém ainda</b><span>O alastro aparece conforme as partidas do time forem lidas.</span></div></div><small>'+(sem?'Destaque negativo '+rot:fb)+'</small></div>');
 }
 function drawL(d){
  var per=d.periodo||{},h=d.historico||{};
  var mi=per.mes_id?(+per.mes_id.split('-')[1]-1):new Date(d.atualizado_em).getMonth();
  var cand=P.filter(function(p){return p.partidas_analisadas>=(modo==='mes'?3:1)}).slice(0,3);
  var box=el('lider');
- if(!cand.length){box.innerHTML=''}else{
+ if(!cand.length||proOn()){box.innerHTML=''}else{ /* 21/12: no Pro, os 3 primeiros já estão no resumo; aqui fica só a tabela */
   var ord=cand.length>=3?[1,0,2]:cand.length===2?[1,0]:[0];
   box.innerHTML='<p class="lid-k">'+(modo==='mes'?'Pódio do mês ('+nomeCiclo('mes')+')':modo==='semana'?'Pódio da semana ('+nomeCiclo('semana')+')':'Pódio')+'</p><div class="podio">'
    +ord.map(function(i){var p=cand[i],r=i+1;
@@ -2571,7 +2602,7 @@ var CONQ=[
  {id:'posicao',t:'Bem posicionado',ic:'Posicionamento',d:'Partida em que você sobreviveu a metade dos rounds ou mais.'},
  {id:'superior',t:'Cabeça a cabeça',ic:'Mira de ouro',d:'Partida em que você ganhou dos inimigos com folga: 10 abates ou mais e 1,5 abate para cada morte.'},
  {id:'dano',t:'Dano pesado',ic:'Estrelinha',d:'Partida com 100 de dano por round (ADR) ou mais.'},
- {id:'entry',t:'Abre caminho',ic:'Líder do ranking',d:'Partida em que você venceu 4 primeiros duelos de round ou mais.'},
+ {id:'entry',t:'Abre caminho',ic:'Líder do ranking',d:'Partida em que você fez 4 first kills ou mais.'},
  {id:'epica',t:'Rodada épica',ic:'Estrelinha',d:'Partida com um round de 4 abates ou mais (4K ou ace).'}
 ];
 function conquistasSolo(p){
@@ -2584,21 +2615,21 @@ function conquistasSolo(p){
   +L.map(function(x){var dica=x.c.d+(x.n?' Você conseguiu '+x.n+(x.n===1?' vez.':' vezes.'):' Você ainda não conseguiu.');
     return x.n?'<span class="cq-ok ii-h" tabindex="0" data-tip="'+esc(dica)+'">'+svg(x.c.ic)+esc(x.c.t)+'<em class="cq-n" aria-label="'+x.n+' vezes">x'+x.n+'</em></span>'
      :'<span class="cq-trava ii-h" tabindex="0" data-tip="'+esc(dica)+'">'+cad+esc(x.c.t)+'</span>'}).join('')
-  +'</div><p class="note" style="margin:12px 0 0">'+(tot?'Cada partida que bate a meta soma uma vez. Passe o mouse para ver o que vale cada uma.':'Nenhuma conquista ainda. Cada partida que bate a meta soma uma vez; passe o mouse para ver as metas.')+'</p></div>';
+  +'</div><p class="note" style="margin:12px 0 0">'+(tot?'Cada partida que bate a meta soma uma vez. Toque em cada uma para ver a meta.':'Nenhuma conquista ainda. Cada partida que bate a meta soma uma vez; toque em cada uma para ver a meta.')+'</p></div>';
 }
 /* pontos fortes e pontos a melhorar comparando a pessoa com ela mesma (notas de 0 a 100) */
 var DICA={
  'Mira':'Faça 10 a 15 minutos de aquecimento antes de jogar (deathmatch ou mapa de mira), pare o boneco antes de atirar (contra-strafe) e atire em rajadas curtas, mirando na altura da cabeça.',
  'Utilidade':'Aprenda 2 smokes e 1 flash certeiras nos mapas que você mais joga, e evite morrer com granada sobrando, a não ser que seja um round de guardar dinheiro.',
  'Posição':'Jogue perto de alguém que possa trocar a sua morte e cheque um ângulo por vez, sem se expor a dois de uma vez.',
- 'KAST':'Participe de mais rounds: jogue perto do time para trocar ou ser trocado, ajude com flash para render assistência e evite morrer sozinho sem levar ninguém.',
- 'Vitórias':'Combine as compras com o time, evite forçar a compra sozinho e fale as informações cedo na rodada.'
+ 'KAST':'Participe de mais rounds: jogue perto do time para trocar ou ser trocado, ajude com flash para render assistência e evite morrer sozinho sem levar ninguém.'
 };
+/* 21/12 (Juan): Vitórias não entra aqui: vencer depende dos cinco, não é ponto forte nem fraco de uma pessoa */
 function forcasSolo(p){
- var A=eixos(p).filter(function(a,i){return [p.mira,p.utilidade,p.posicionamento,p.kast,p.vitorias_pct][i]!=null}).map(function(a){return {t:a[0],v:Math.round(a[1])}});
+ var A=eixos(p).filter(function(a,i){return [p.mira,p.utilidade,p.posicionamento,p.kast,null][i]!=null}).map(function(a){return {t:a[0],v:Math.round(a[1])}});
  if(A.length<3)return '';
  A.sort(function(a,b){return b.v-a.v});
- var F=A.slice(0,2),W=A.slice(-2).reverse();
+ var F=A.slice(0,2),W=A.slice(Math.max(2,A.length-2)).reverse(); /* com 3 notas, 1 a melhorar: a mesma nota nunca aparece dos dois lados */
  function li(x,dica){return '<li><div class="pf-l"><span>'+x.t+'</span><b>'+x.v+'</b></div><i class="pf-bar" style="--w:'+x.v+'%"></i>'+(dica?'<p class="pf-d">'+DICA[x.t]+'</p>':'')+'</li>'}
  return '<div class="dr-sec wide"><h4>Pontos fortes e pontos a melhorar</h4><p class="pf-r">O seu ponto mais forte é <b>'+F[0].t+'</b>. Onde vale investir agora: <b>'+W[0].t+'</b>.</p><div class="pf pf-solo">'
   +'<div class="f"><h5>Pontos fortes</h5><ul>'+F.map(function(x){return li(x,0)}).join('')+'</ul></div>'
@@ -2666,6 +2697,12 @@ var FX_ALASTRO={
  corte:'<span class="fx fx-corte" aria-hidden="true"><i></i><i></i></span>',
  vidro:'<svg class="fx fx-vidro" viewBox="0 0 160 160" aria-hidden="true"><g><path d="M118 40 132 30 146 12 152 0M118 40 138 44 160 40M118 40 130 58 148 72 160 88M118 40 116 62 124 90 118 120 126 160M118 40 100 54 88 76 70 96M118 40 98 36 76 40 52 32M118 40 110 22 104 0"/><path d="M106 30 124 27 133 39 128 53 111 56 104 44zM98 36 101 24M139 44 146 33M130 58 122 68M100 54 93 46M116 62 105 64"/></g></svg>'
 };
+function timeSemPartida(){return ((CLA_ATUAL&&CLA_ATUAL.membros)||[]).every(function(m){var d=m.dados||{};return !(d.partidas_analisadas>0)&&!(d.mes&&d.mes.partidas>0)&&!(d.semana&&d.semana.partidas>0)})}
+function cartaoInicio(){
+ var M=(CLA_ATUAL&&CLA_ATUAL.membros)||[],n=M.length,lig=M.filter(function(m){return m.dados&&m.dados.partidas_pessoais>0}).length;
+ var ok='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ var L=[[n>=3,'Ter 3 pessoas no time',n>=3?'':n+' de 3'],[lig>=3,'Ligar a leitura das partidas de pelo menos 3',lig>=3?'':lig+' de 3'],[false,'Jogar uma partida com 3 ou mais do time juntos','']];
+ return '<div class="sp ini-c"><h3>Falta pouco para os números do time</h3><ol>'+L.map(function(x,i){return '<li class="'+(x[0]?'ok':'')+'"><span class="ini-n">'+(x[0]?ok:i+1)+'</span><span>'+x[1]+(x[0]?'<span class="so-leitor"> (feito)</span>':'')+'</span>'+(x[2]?'<em>'+x[2]+'</em>':'')+'</li>'}).join('')+'</ol><small>Depois da partida, os números chegam em poucos minutos.</small></div>'}
 function periodoVazio(t){
  var c=t==='mes'?cicloMes():cicloSemana(),nome=t==='mes'?'mês':'semana',na=t==='mes'?'neste mês':'nesta semana';
  /* 17/12: depois do reset, até a primeira partida: "fechou, aguardando nova partida" e quem carregou o período que fechou, com brilho passando */
@@ -2685,9 +2722,12 @@ function periodoVazio(t){
  P=[];NB=0;if(el('nb'))el('nb').textContent=0;
  var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=t==='mes'?'do mês':'da semana';var hp=h1e.parentNode.nextElementSibling;if(hp){hp.setAttribute('data-per',na);hp.textContent=proOn()?'Quem está carregando o time '+na+'.':'Quem está carregando o time e quem mais alastrou '+na+'.'}}
  var kk=el('kick');if(kk){kk.innerHTML=indicadorCiclo(t);kk.classList.add('kick-ic')}
- if(!camp&&!(cs&&cs.apurando))camp='<div class="sp sp-camp"><div class="sp-k">Carregou '+em+'</div><div class="sp-b"><div><b>Ninguém</b><span>Ninguém jogou com o time '+(t==='mes'?'no mês que fechou':'na semana que fechou')+'.</span></div></div></div>';
+ /* 21/12 (Juan): time que nunca jogou junto não vê "A semana fechou: Ninguém"; vê o que falta para os números aparecerem */
+ var inicio=!camp&&!(cs&&cs.apurando)&&timeSemPartida();
+ if(inicio)msg='Os números aparecem depois da primeira partida do time.';
+ if(!inicio&&!camp&&!(cs&&cs.apurando))camp='<div class="sp sp-camp"><div class="sp-k">Carregou '+em+'</div><div class="sp-b"><div><b>Ninguém</b><span>Ninguém jogou com o time '+(t==='mes'?'no mês que fechou':'na semana que fechou')+'.</span></div></div></div>';
  var temDest=camp.indexOf('sp-camp brilho')>-1;
- el('spot').innerHTML='<div class="sp-fh"><b>'+fem+(temDest?'. Veja os destaques:':'')+'</b></div>'+camp+alas+'<div class="sp-pe">Os novos destaques começam a contar na próxima partida.</div>';
+ el('spot').innerHTML=inicio?cartaoInicio():'<div class="sp-fh"><b>'+fem+(temDest?'. Veja os destaques:':'')+'</b></div>'+camp+alas+'<div class="sp-pe">Os novos destaques começam a contar na próxima partida.</div>';
  el('rk-p').textContent=textoCiclo(t)+'.';if(el('rk-t'))el('rk-t').textContent=t==='mes'?'Ranking do mês':'Ranking da semana'; /* 19/12: o título não era trocado quando o período estava vazio */
  el('rows').innerHTML='<tr><td colspan="9" class="note">'+esc(msg)+'</td></tr>';
  ['cards','cards2','zl','lider','pl','pchips','chips'].forEach(function(k){if(el(k))el(k).innerHTML=''});
@@ -2742,7 +2782,7 @@ function init(d){
  var pts=ptsDe(P,'a').pts;
  var t=P.reduce(function(m,p){return pts[p.steam64]>pts[m.steam64]?p:m},P[0]);
  el('troll').setAttribute('data-p',t.steam64);
- if(!pts[t.steam64]){el('troll').removeAttribute('data-p');el('troll').innerHTML='<div class="k">Quem mais alastrou</div><b class="big">Ninguém ainda</b><p>As contagens do alastro começaram em 14/11 e vão aparecendo conforme as partidas novas forem lidas.</p>'}
+ if(!pts[t.steam64]){el('troll').removeAttribute('data-p');el('troll').innerHTML='<div class="k">Quem mais alastrou</div><b class="big">Ninguém ainda</b><p>O alastro aparece conforme as partidas do time forem lidas.</p>'}
  else el('troll').innerHTML=av(t,'xl','ring-red')+'<div class="k">'+(modo==='mes'?'Quem mais alastrou no mês':modo==='semana'?'Quem mais alastrou na semana':'Quem mais alastrou na season')+'</div><b class="big">'+esc(t.apelido)+'</b><p>'+pts[t.steam64]+(porEtapas()?' pontos de alastro na season, somando os meses.':' pontos de alastro somando as categorias que já têm dado.')+'</p>'+miniRank(P,pts,'Do 2º ao 5º no Alastro');
  setDica('zoeira',explicaPontos('alastro',P.length,CAT.filter(function(c){return !c.fora&&temDado(c,P)}).length));
  if(!el('chips').getAttribute('data-ok')){el('chips').setAttribute('data-ok','1');el('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){zi=+b.getAttribute('data-i');drawZ();posDraw()}})}
@@ -2783,7 +2823,7 @@ var PER=null,DISP={semana:false,mes:false,geral:true},LASTD=null,IC0=[NAV[0],NAV
 
 
 /* ----- política de privacidade e cookies (#/privacidade) ----- */
-var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='14 de novembro de 2026';
+var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='21 de dezembro de 2026';
 function telaPrivacidade(){
  fecharGate();setCtx('Privacidade');document.title='Privacidade e cookies — Ranko';
  var L=function(itens){return '<ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
@@ -2804,6 +2844,7 @@ function telaPrivacidade(){
  +linha(['Código de autenticação e código de partida da Steam','Achar as suas partidas novas. O código de autenticação fica <b>cifrado</b> no banco','Seu consentimento (art. 7º, I), dado na caixa de autorização'])
  +linha(['Números das partidas: abates, mortes, dano, granadas, mapa, placar, data','Calcular o seu desempenho, o ranking do time e as análises','Seu consentimento (art. 7º, I)'])
  +linha(['Rating Premier por dia','Mostrar a sua evolução','Seu consentimento (art. 7º, I)'])
+ +linha(['Conquistas, destaques e pontos do time','Mostrar as suas conquistas e quem se destacou em cada semana, mês e season','Seu consentimento (art. 7º, I)'])
  +linha(['Minhas funções e plano individual','O que você mesmo preenche, para montar a sua rotina','Execução do serviço (art. 7º, V)'])
  +linha(['Time: nome, imagem, membros e convite','Funcionar o time','Execução do serviço (art. 7º, V)'])
  +linha(['Apelido de jogo e números de quem jogou com você, mas não usa o Ranko','Mostrar o placar completo da partida para quem jogou. Guardamos só o apelido, <b>sem o Steam ID</b>','Legítimo interesse (art. 7º, IX). Peça a retirada pelo contato acima'])
@@ -2821,11 +2862,13 @@ function telaPrivacidade(){
    '<b>Valve / Steam</b>: faz o login, fornece as partidas e as fotos de perfil. As fotos são carregadas direto dos servidores da Steam, que recebem o seu endereço IP ao exibi-las.'])
  +'<p>Não vendemos nem alugamos dados para ninguém.</p></section>'
  +'<section id="pol-tempo"><h2>Por quanto tempo</h2>'+L([
-   'Números de cada partida: <b>90 dias</b>. Depois disso, viram um resumo por mês, que fica enquanto a sua conta existir.',
-   'Placar completo da partida (os 10 jogadores): <b>90 dias</b>.',
-   'Análises das partidas: <b>60 dias</b>.',
+   'Números de cada partida: <b>240 dias</b> (cerca de uma season). Depois disso, viram um resumo por mês, que fica enquanto a sua conta existir.',
+   'Placar completo da partida (os 10 jogadores) e análise da partida: <b>240 dias</b>.',
    'Rating Premier por dia: <b>400 dias</b>.',
-   'Códigos da Steam: até você desligar a leitura.',
+   'Código de autenticação da Steam: até você desligar a leitura.',
+   'Código de cada partida lida: <b>90 dias</b>, o tempo em que a Valve ainda guarda a partida.',
+   'Conquistas: até você desligar a leitura ou apagar a conta.',
+   'Destaques e pontos do time em semanas, meses e seasons que já fecharam: enquanto o time existir. Se você apagar a conta, o seu nome e o seu Steam ID saem deles.',
    'Conta, funções e plano: até você apagar a conta.'])+'<p>Desligar a leitura apaga as estatísticas. Apagar a conta apaga tudo; nas telas de partida dos amigos você passa a aparecer só como “Jogador”.</p></section>'
  +'<section id="pol-seguranca"><h2>Segurança</h2><p>Não existe senha no Ranko: o login é feito na própria Steam. O código de autenticação fica cifrado no banco, as conexões usam HTTPS e cada pedido é conferido no servidor (ninguém de fora vê o perfil fechado de outra pessoa, mesmo mexendo no endereço). Se acontecer um incidente de segurança que possa trazer risco a você, avisaremos você e a ANPD dentro dos prazos da lei.</p></section>'
  +'<section id="pol-direitos"><h2>Seus direitos</h2><p>Pela LGPD (art. 18) você pode, a qualquer momento:</p>'+L([
@@ -2845,6 +2888,7 @@ function telaPrivacidade(){
  +linha(['painel_tema','Lembrar a cor de destaque que você escolheu','Até você limpar os dados do navegador'])
  +linha(['painel_fonte','Lembrar a cor do texto sobre a cor de destaque','Até você limpar os dados do navegador'])
  +linha(['painel_menu_fixo','Lembrar se você fixou o menu lateral aberto','Até você limpar os dados do navegador'])
+ +linha(['ranko_visto_…','Lembrar que você já viu o destaque de uma semana','Até você limpar os dados do navegador'])
  +linha(['painel_modo_time','Lembrar se o time está no modo Simples ou Pro','Até você limpar os dados do navegador'])
  +'</tbody></table></div><p>Como tudo isso é necessário ou é uma preferência sua, não há banner de cookies. As fontes de texto vêm do próprio site, sem passar pelo Google. Na página de login da Steam valem os cookies e as regras da própria Steam.</p></section>'
  +'<section id="pol-mudancas"><h2>Mudanças nesta política</h2><p>Se algo mudar no jeito de tratar os seus dados, atualizamos esta página e a data lá em cima.</p><p class="note">Este texto explica a prática do Ranko e foi escrito para ser entendido por qualquer pessoa. Ele não substitui a lei: em caso de dúvida, vale a LGPD (Lei nº 13.709/2018).</p></section>'
@@ -3125,7 +3169,7 @@ var ABA_CLA={geral:['painel','fechamento','visao','ranking','conquistas','steam'
 function abasCla(){return proOn()?[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['pro','Analyst',7,1]]:[['geral','Visão geral',1],['partidas','Partidas',6],['podio','Pódio',3],['alastro','Alastro',3]]} /* 21/12 (Juan): Mapas e funções passou para o Pro */
 function navAbas(id,base,lista){return '<nav class="abas fichas" id="'+id+'" aria-label="Seções">'+lista.map(function(a){return '<a href="'+base+'/'+a[0]+'" data-aba="'+a[0]+'"'+(a[3]?' class="f-pro"':'')+'>'+(a[3]?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>':'')+(ABA_CURTA[a[1]]?'<span class="ab-l">'+esc(a[1])+'</span><span class="ab-c" aria-hidden="true">'+esc(ABA_CURTA[a[1]])+'</span>':esc(a[1]))+'</a>'}).join('')+'</nav>'}
 /* 19/12: no celular, nomes curtos para as abas caberem sem cortar o "Alastro" */
-var ABA_CURTA={'Visão geral':'Geral'}; /* 21/12 (Juan): Coach passa a fazer parte do Analyst; a aba se chama só Analyst */
+var ABA_CURTA={'Visão geral':'Geral','Meu desempenho':'Desempenho','Minhas funções':'Funções','Plano individual':'Plano'}; /* 21/12 (Juan): Coach passa a fazer parte do Analyst; a aba se chama só Analyst */
 function mostrarAba(aba){
  var nav=el(ROTA.t==='cla'?'cla-abas':'me-abas');if(!nav)return;
  var links=[].slice.call(nav.querySelectorAll('a[data-aba]')),ids=links.map(function(a){return a.getAttribute('data-aba')});
@@ -3136,6 +3180,9 @@ function mostrarAba(aba){
  }else{
   [].forEach.call(document.querySelectorAll('.aba-p'),function(e){e.classList.toggle('aba-off',e.getAttribute('data-aba')!==aba)});
  }
+ /* 21/12: Mapas é sempre a season inteira (na semana quase não há partida por mapa), então o filtro some ali */
+ var pr=el('per');if(pr)pr.classList.toggle('per-off',ROTA.t==='cla'&&aba==='mapas');
+ if(nav.scrollWidth>nav.clientWidth){var at=nav.querySelector('a.on');if(at)nav.scrollLeft=at.offsetLeft-nav.offsetLeft-24}
  ABA_ATUAL=aba;setActive(aba);if(el('nav'))el('nav').innerHTML=navLateral();
  var topo=nav.getBoundingClientRect().top;if(topo<0)nav.scrollIntoView({block:'start'});
 }
@@ -3363,11 +3410,9 @@ function desenharFechamento(j){
  box.innerHTML='<div class="sh"><div><h2>Fechamento</h2><p>'+textoRegraCiclos(cs,pro)+'</p></div></div>'
   +'<div class="fc-grid">'+bloco('semana')+bloco('mes')+'</div>';
 }
-var PRO_HTML='<section id="pro" class="pro-sec"><div class="sh menor ap-top"><div><h2>Análise do time <span class="pro-b">PRO</span></h2><p id="ap-sub">O Analyst lê as partidas e mostra onde o time perde rounds. O Coach transforma cada problema em treino.</p></div>'
- +'<div class="ap-seg" role="group" aria-label="Ferramentas do Pro"><span class="on" title="Lê os rounds de cada partida em que 3 ou mais do time jogaram">Analyst <small>o que aconteceu</small></span><span class="off" title="Para cada problema do Analyst, um exercício e uma mudança de comportamento">Coach <small>o que treinar - em breve</small></span></div></div>'
- +'<div id="an-box" class="an-box"><div class="vazio">Carregando a análise do time…</div></div>'
- +'<p class="note">O modo Simples continua igual. O Pro só acrescenta estas ferramentas.</p></section>';
-function coachCel(e){return '<div class="ac-cel"><span class="ac-k">Coach - em breve</span><b>Treino para '+esc(e.titulo.charAt(0).toLowerCase()+e.titulo.slice(1))+'</b></div>'}
+/* 21/12 (Juan): sem Coach; é só o Ranko Analyst, e ele segue Semana, Mês e Season */
+var PRO_HTML='<section id="pro" class="pro-sec"><div class="sh menor"><div><h2>Análise do time <span class="pro-b">PRO</span></h2><p id="ap-sub">O Ranko Analyst lê as partidas do time e mostra onde vocês perdem rounds no período escolhido.</p></div></div>'
+ +'<div id="an-box" class="an-box"><div class="vazio">Carregando a análise do time…</div></div></section>';
 function aplicarModoTime(){
  var pro=proOn();
  var na=el('cla-abas');if(na&&CLA_ATUAL){na.outerHTML=navAbas('cla-abas','#/cla/'+encodeURIComponent(CLA_ATUAL.cla.slug),abasCla());if(PAG&&PAG.t==='cla')setTimeout(function(){mostrarAba(ABA_ATUAL);desenharMenus()},0)}
@@ -3545,9 +3590,9 @@ function vgPadroesHTML(P,VS){
  var fk=X.fk.n?vgPct(X.fk.g,X.fk.n):null,fa=X.fka.n?vgPct(X.fka.g,X.fka.n):null;
  return '<div class="vg-g2 vg-eq"><div class="vg-box"><h3>Pontos de atenção que mais se repetiram</h3>'+(at||'<p class="vg-sub">Nenhum ponto de atenção se repetiu. Bom sinal.</p>')
   +(X.at.length>3?'<button type="button" class="vg-mais" data-acao="vg-at">'+(VG_AT_ABERTO?'Mostrar menos':'Ver mais '+(X.at.length-3))+'</button>':'')+'</div>'
-  +'<div class="vg-box"><h3>Primeiro abate do round</h3>'
-  +'<div class="vg-fk"><b>'+(fk!=null?fk+'%':'–')+'</b><span>'+(fk!=null?'dos rounds em que o seu time matou primeiro viraram vitória ('+X.fk.g+' de '+X.fk.n+')':'Sem primeiro abate registrado.')+'</span></div>'
-  +'<div class="vg-fk vg-fk2"><b>'+(fa!=null?fa+'%':'–')+'</b><span>'+(fa!=null?'dos rounds em que o adversário matou primeiro o seu time ainda venceu ('+X.fka.g+' de '+X.fka.n+')':'')+'</span></div></div></div>';
+  +'<div class="vg-box"><h3>First kill</h3>'
+  +'<div class="vg-fk"><b>'+(fk!=null?fk+'%':'–')+'</b><span>'+(fk!=null?'dos rounds em que o seu time fez a first kill viraram vitória ('+X.fk.g+' de '+X.fk.n+')':'Nenhuma first kill registrada.')+'</span></div>'
+  +'<div class="vg-fk vg-fk2"><b>'+(fa!=null?fa+'%':'–')+'</b><span>'+(fa!=null?'dos rounds em que a first kill foi do adversário o seu time ainda venceu ('+X.fka.g+' de '+X.fka.n+')':'')+'</span></div></div></div>';
 }
 var VG_AT_ABERTO=false;
 function vgMapasHTML(P,VS){
@@ -3573,7 +3618,9 @@ function desenharVG(){
  var P=vgPeriodo(),L=vgNoPeriodo(PT.L,P.ini,P.fim);
  var h='';
  if(!L.length)h='<div class="vg-bl">'+vgCab('Partidas '+P.de,'')+'<div class="vg-box vg-vazio">Ainda não teve partida do time '+P.nesta+'. Quando 3 ou mais de vocês jogarem juntos, os números aparecem aqui.</div></div>';
- else h='<div class="vg-bl">'+vgResenhaHTML(P,L)+'</div><div class="vg-bl">'+vgPartidasHTML(P,L)+'</div>';
+ else h=(proOn()?'':'<div class="vg-bl">'+vgResenhaHTML(P,L)+'</div>')+'<div class="vg-bl">'+vgPartidasHTML(P,L)+'</div>';
+ /* 21/12 (Juan): no Pro o principal é o desempenho do time: a análise vem primeiro, sem a Resenha */
+ var partidasH=h;if(proOn())h='';
  if(proOn()){
   if(ANL&&ANL.pro&&ANL.partidas){var VS=vgNoPeriodo(ANL.partidas,P.ini,P.fim),VA=P.ant?vgNoPeriodo(ANL.partidas,P.ant.inicio,P.ant.fim):null;
    /* 21/12 (Juan): na season, a análise usa as 20 partidas analisadas mais recentes e a seta compara com as 20 anteriores */
@@ -3582,6 +3629,7 @@ function desenharVG(){
    else h+='<div class="vg-bl">'+vgProHTML(P,VS,VA&&VA.length?VA:null)+'</div>'}
   else if(ANL&&ANL.pro===false)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="vg-box vg-vazio">A análise do período faz parte do Ranko Time.</div></div>';
  }
+ if(proOn())h+=partidasH;
  box.innerHTML=h;
 }
 function carregarPartidasTime(slug){
@@ -3620,7 +3668,7 @@ function desenharPartidasTime(){
    return '<tr'+abre+'><td>'+dt+'</td><td>'+esc(nomeMapa(m.mapa))+seloModo(m)+(m.p?' <span class="pt-seta" aria-hidden="true">'+ic('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</td><td>'+res+'</td><td class="qj">'+q+'</td>'+cel+'</tr>'+det}).join('')
   +'</tbody></table></div>'
   +(LT.length>L.length?'<button type="button" class="vg-mais pt-mais" data-acao="pt-mais">Mostrar mais partidas ('+(LT.length-L.length)+' restantes)</button>':'')
-  +'<p class="pj-n">Partidas em que '+mn+' ou mais do time jogaram juntos. "Complete" é quem jogou com vocês sem ser do time. Clique numa partida para ver os 10 jogadores (só nas partidas lidas a partir de 12/11).'+(temAn&&ANL.pro?' A análise só existe para partidas lidas depois que o Analyst foi ligado.':'')+'</p>';
+  +'<p class="pj-n">Partidas em que '+mn+' ou mais do time jogaram juntos. "Complete" é quem jogou com vocês sem ser do time. Abra uma partida para ver os 10 jogadores.'+'</p>';
  [].forEach.call(box.querySelectorAll('tr.pt-lk'),function(tr){
   var ir=function(){location.hash=tr.getAttribute('data-ir')};
   tr.addEventListener('click',function(e){if(e.target.closest('button,a,.ii'))return;ir()}); /* 21/12: o "i" do modo abre a explicação, não a partida */
@@ -3646,7 +3694,7 @@ function chipRound(r,j){
  var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:'?'};
  var t=['Round '+r.n+' ('+(r.l.nos==='T'?'TR':'CT')+')',r.v==='nos'?'vitória':r.v==='eles'?'derrota':'sem resultado'];
  if(ehPistol(r))t.push('pistol');else t.push('compra '+r.c.nos+' contra '+r.c.eles);
- if(r.ab)t.push(r.ab.por==='nos'?'primeiro duelo ganho':'primeiro duelo perdido');
+ if(r.ab)t.push(r.ab.por==='nos'?'first kill do seu time':'first kill do adversário');
  if(r.dp==='nos')t.push('vantagem numérica desperdiçada');
  r.cl.forEach(function(c){t.push('clutch 1x'+c.vs+' de '+nm(c.s)+(c.ganhou?' (venceu)':' (perdeu)'))});
  if(r.semTrade.length)t.push('sem trade: '+r.semTrade.map(nm).join(', '));
@@ -3666,7 +3714,7 @@ function detRound(r,j){
  var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:'?'};
  var t=['Round '+r.n+' ('+(r.l.nos==='T'?'TR':'CT')+')',r.v==='nos'?'vitória':r.v==='eles'?'derrota':'sem resultado'];
  if(ehPistol(r))t.push('pistol');else t.push('compra '+r.c.nos+' contra '+r.c.eles);
- if(r.ab)t.push(r.ab.por==='nos'?'primeiro duelo ganho':'primeiro duelo perdido');
+ if(r.ab)t.push(r.ab.por==='nos'?'first kill do seu time':'first kill do adversário');
  if(r.dp==='nos')t.push('vantagem numérica desperdiçada');
  r.cl.forEach(function(c){t.push('clutch 1x'+c.vs+' de '+nm(c.s)+(c.ganhou?' (venceu)':' (perdeu)'))});
  if(r.semTrade.length)t.push('sem trade: '+r.semTrade.map(nm).join(', '));
@@ -3919,10 +3967,12 @@ function placarNoCard(v){
   +'<div class="pc-t pc-dir pc-'+lado(le)+'"><b>Adversário</b><span>Começou de '+nomeLado(le)+'</span></div></div>';
 }
 // placar do card: 'nenhum' (versão 1), 'limpo' (versão 2) ou 'titulo' (versão 3)
-var ALT_PLACAR='limpo';
+var ALT_PLACAR='nenhum'; /* 21/12 (Juan): o placar já está na faixa de cima */
 var SEM_TITULO_PLACAR=false; // true: tira o título "Como o placar andou" (teste de 16/12)
 function placarLimpo(v){var vi=viradaDe(v),g=v.venceu;
  return '<div class="pl2">'+(vi&&vi.tipo==='fez'?'<span class="apx-virada pl2-vir">Virada</span>':'')+'<span class="pl2-n pl2-e">Seu time</span><b class="'+(g===false?'pl2-m':'')+'">'+v.placar.nos+'</b><i>:</i><b class="'+(g===true?'pl2-m':'')+'">'+v.placar.eles+'</b><span class="pl2-n">Adversário</span></div>'}
+/* 21/12 (Juan): na tela da partida o placar grande fica longe, lá em cima; aqui vai uma linha com o final, para ninguém precisar somar os tempos */
+function placarFinal(v){return '<span class="apx-fim"><span>Placar final</span><b class="'+(v.venceu===true?'g':v.venceu===false?'p':'')+'">'+v.placar.nos+' : '+v.placar.eles+'</b></span>'}
 function placarTitulo(v){var g=v.venceu;return '<span class="pl3"><b class="'+(g===false?'pl2-m':'')+'">'+v.placar.nos+'</b><i>:</i><b class="'+(g===true?'pl2-m':'')+'">'+v.placar.eles+'</b></span>'}
 function htmlAnalisePartida(v,o){
  o=o||{};
@@ -3931,7 +3981,7 @@ function htmlAnalisePartida(v,o){
  var nomeTime=o.nome||(ME&&ME.cla&&ME.cla.nome)||'';
  var vi0=viradaDe(v),placar=o.semPlacar?'':cabPartida({k:nomeTime?'Seu time':'',nome:nomeTime||'Seu time',nos:v.placar.nos,eles:v.placar.eles,res:res,rounds:R.length,mapa:v.mapa}).replace(/<\/div>$/,(vi0&&vi0.tipo==='fez'?tagVirada():'')+'</div>');
  var leg='Como ler\nAzul: round vencido como CT\nLaranja: round vencido como TR\nP: pistol (1º round do 1º e do 2º tempo)\nEstrela: clutch vencido\nNúmero em vermelho: first kill do adversário\nBandeira: último round da partida\n\nToque em um round para ver o que aconteceu nele.';
- var mom='<div class="apx-c apx-mom"><div class="apx-h'+(SEM_TITULO_PLACAR?' apx-h-sem':'')+'">'+(SEM_TITULO_PLACAR?'<span class="apx-dica apx-h4i">'+info(leg)+'Toque em um round para saber mais</span>':'<h4 class="apx-h4i">Round a round '+info(leg)+'</h4>'+(ALT_PLACAR==='titulo'?placarTitulo(v):'<span class="apx-dica">Toque em um round para saber mais</span>'))+'</div>'+(ALT_PLACAR==='limpo'?placarLimpo(v):'')+linhaRounds(v)+resumoPartida(v,true)+'</div>';
+ var mom='<div class="apx-c apx-mom"><div class="apx-h'+(SEM_TITULO_PLACAR?' apx-h-sem':'')+'">'+(SEM_TITULO_PLACAR?'<span class="apx-dica apx-h4i">'+info(leg)+'Toque em um round para saber mais</span>':(o.semPlacar?'<div><h4 class="apx-h4i">Round a round '+info(leg)+'</h4><span class="apx-dica">Toque em um round para saber mais</span></div>':'<h4 class="apx-h4i">Round a round '+info(leg)+'</h4>')+(o.semPlacar?placarFinal(v):'<span class="apx-dica">Toque em um round para saber mais</span>'))+'</div>'+(ALT_PLACAR==='limpo'?placarLimpo(v):'')+linhaRounds(v)+resumoPartida(v,true)+'</div>';
  var M=momentosDe(v);
  var mc='<div class="apx-c apx-mc"><h4>Momentos-chave</h4>'+M.map(function(t){return '<div class="mc-t"><div class="mc-h"><span>'+esc(t.tit)+'</span><b>'+t.pl[0]+' : '+t.pl[1]+'</b></div><ul>'+t.L.map(function(x){return '<li class="'+(x.ok?'ok':'no')+'"><span class="mc-n">'+x.n+'</span><span class="mc-tx">'+esc(x.t)+'</span><span class="mc-r">'+(x.ok?'Venceu':'Perdeu')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
  var cards=cartoesPorque(v),at=pontosAtencao(v);
@@ -3973,13 +4023,35 @@ function desenharAnalise(){
  if(ANL.pro===null||ANL.pro===undefined){
   box.innerHTML=h+'<h3>Análise do time</h3><p>Entre com a sua conta Steam e participe do time para ver a análise.</p></article>';return}
  if(!ANL.pro){
-  box.innerHTML='<article class="pro-c an-c"><h3>O que o time ganha com o Pro</h3><div class="ac-dois"><div><span class="ac-k">Ranko Analyst</span><ul><li>Panorama geral do time</li><li>Análise partida a partida, na aba Partidas</li><li>Erros que mais se repetem</li><li>Diagnóstico individual</li></ul></div><div><span class="ac-k">Ranko Coach - em breve</span><ul><li>Os 3 maiores problemas do time</li><li>Um treino para cada erro</li><li>Comparação entre partidas</li><li>Mudanças de comportamento</li></ul></div></div>'
-   +'<p class="an-pre">'+(ANL.disponiveis?'Já há <b>'+ANL.disponiveis+(ANL.disponiveis===1?' partida':' partidas')+' do time analisadas</b>, esperando o plano Pro do time.':'Assim que o time jogar junto, as partidas são analisadas.')+' A assinatura ainda não está aberta: nada é cobrado hoje.</p></article>';return}
- var P=ANL.panorama;
- if(!P){box.innerHTML=h+'<h3>Panorama do time</h3><p>Ainda não há partidas analisadas. O robô analisa as próximas partidas em que 3 ou mais do time jogarem juntos.</p></article>';return}
- var c=P.coletivo,nAb=c.aberturas_positivas+c.aberturas_negativas;
- box.innerHTML=painelAnalyst(P,(ANL.partidas||[]).slice(0,20)); /* 19/12: a lista agora traz até 60 (blocos do Pro); o painel do Analyst segue com as 20 mais recentes */
+  box.innerHTML='<div class="tv-sec tv-ana"><div class="tv-borrado" aria-hidden="true">'+painelAnalyst(panoramaDe(amostraAnalyst()),amostraAnalyst(),'')+'</div>'
+   +cartaoTrava('O Ranko Analyst faz parte do Ranko Time',['Onde o time perde rounds, do maior problema para o menor','Rounds vencidos de TR e de CT, partida a partida','First kills, trades e vantagens desperdiçadas','O que cada jogador está trazendo para o time'],'Time','R$ 20/mês')+'</div>';return}
+ var per=vgPeriodo(),VS=vgNoPeriodo(ANL.partidas,per.ini,per.fim).sort(function(a,b){return b.t-a.t});
+ if(per.k==='season')VS=VS.slice(0,20); /* na season, as 20 mais recentes: a mesma base da Visão geral */
+ if(!VS.length){box.innerHTML='<div class="vazio">Nenhuma partida do time analisada '+per.nesta+' ainda. A análise aparece a partir da primeira partida com 3 ou mais do time juntos.</div>';return}
+ box.innerHTML=painelAnalyst(panoramaDe(VS),VS,per.k==='season'?(VS.length===1?'A partida mais recente ':'As '+VS.length+' partidas mais recentes ')+per.de:VS.length+(VS.length===1?' partida ':' partidas ')+per.de);
 }
+/* soma das análises do período: a mesma conta do worker (panorama e errosColetivos), feita aqui para seguir o filtro */
+function panoramaDe(vs){
+ var K=['aberturas_positivas','aberturas_negativas','venceu_apos_abertura_positiva','venceu_apos_abertura_negativa','mortes_tradaveis','mortes_sem_trade','mortes_trocadas','vantagens_desperdicadas','clutches','clutches_ganhos'];
+ var N=['abates','mortes','aberturas_ganhas','aberturas_perdidas','mortes_tradaveis','mortes_sem_trade','trades_feitos','clutches','clutches_ganhos'];
+ var c={},J={},L=[],lados={T:{g:0,n:0},CT:{g:0,n:0}};
+ K.forEach(function(k){c[k]=vs.reduce(function(t,v){return t+(v.coletivo.nos[k]||0)},0)});
+ vs.forEach(function(v){['T','CT'].forEach(function(k){lados[k].g+=v.lados[k].g||0;lados[k].n+=v.lados[k].n||0});
+  (v.jogadores||[]).forEach(function(p){var x=J[p.steam64];if(!x){x=J[p.steam64]={steam64:p.steam64,nome:p.nome,avatar:p.avatar,partidas:0};N.forEach(function(k){x[k]=0});L.push(x)}x.partidas++;N.forEach(function(k){x[k]+=p[k]||0})})});
+ L.sort(function(a,b){return b.partidas-a.partidas||b.abates-a.abates});
+ return {partidas:vs.length,vitorias:vs.filter(function(v){return v.venceu===true}).length,derrotas:vs.filter(function(v){return v.venceu===false}).length,lados:lados,coletivo:c,erros:errosDe(c),jogadores:L};
+}
+function errosDe(c){
+ var L=[],lim=function(x){return Math.max(0,Math.min(1,x))},P=function(x){return Math.round(x*100)+'%'};
+ var s=c.mortes_tradaveis?c.mortes_sem_trade/c.mortes_tradaveis:null;
+ if(s!=null&&c.mortes_tradaveis>=6)L.push({titulo:'Falta de trade',peso:lim((s-.5)/.5),texto:c.mortes_sem_trade+' de '+c.mortes_tradaveis+' mortes ficaram sem troca ('+P(s)+'). Trade = um colega mata quem te matou em até 5 segundos.'});
+ var n=c.aberturas_positivas+c.aberturas_negativas,g=n?c.aberturas_negativas/n:null;
+ if(g!=null&&n>=6)L.push({titulo:'First kill do adversário',peso:lim((g-.4)/.6),texto:'O adversário fez a first kill em '+c.aberturas_negativas+' de '+n+' rounds ('+P(g)+'). Nesses rounds, o time venceu '+c.venceu_apos_abertura_negativa+' de '+c.aberturas_negativas+'; quando a first kill foi de vocês, venceu '+c.venceu_apos_abertura_positiva+' de '+c.aberturas_positivas+'.'});
+ if(c.vantagens_desperdicadas>0)L.push({titulo:'Vantagem desperdiçada',peso:Math.min(1,c.vantagens_desperdicadas/3),texto:c.vantagens_desperdicadas+(c.vantagens_desperdicadas===1?' round perdido':' rounds perdidos')+' depois de ficar com 2 ou mais jogadores vivos a mais que o adversário.'});
+ return L.sort(function(a,b){return b.peso-a.peso});
+}
+/* prévia de quem não assina: sempre a partida de exemplo, nunca a do time */
+function amostraAnalyst(){return [0,1,2,3,4,5].map(function(i){var v=JSON.parse(JSON.stringify(AMOSTRA_AN));v.t-=i*864e5;return v})}
 /* ---------- Analyst no modelo "painel de comando" (16/11) ---------- */
 function apDonut(p,cor,txt){var t=76,e=9,r=(t-e)/2,cf=2*Math.PI*r,o=cf*(1-Math.max(0,Math.min(1,p||0)));
  return '<svg class="ap-dn" width="'+t+'" height="'+t+'" viewBox="0 0 '+t+' '+t+'" aria-hidden="true"><circle cx="38" cy="38" r="'+r+'" fill="none" stroke="rgba(var(--w),.08)" stroke-width="'+e+'"/><circle cx="38" cy="38" r="'+r+'" fill="none" style="stroke:'+cor+'" stroke-width="'+e+'" stroke-linecap="round" stroke-dasharray="'+cf.toFixed(2)+'" stroke-dashoffset="'+o.toFixed(2)+'" transform="rotate(-90 38 38)"/><text x="38" y="40" text-anchor="middle" dominant-baseline="middle" class="ap-dn-t">'+txt+'</text></svg>'}
@@ -3993,14 +4065,14 @@ function apLinha(v){ /* % de rounds vencidos em cada partida, da mais antiga par
   +'<path d="'+d+' L'+W+' '+H+' L0 '+H+'Z" class="ap-ln-a"/><path d="'+d+'" class="ap-ln-l"/>'
   +pts.map(function(q,i){return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4" style="fill:'+(v[i]>=50?'var(--ct)':'var(--red)')+'"><title>'+Math.round(v[i])+'% dos rounds</title></circle>'}).join('')
   +'<text x="0" y="'+(H+26)+'" class="ap-ln-t">'+v.length+' partidas atrás</text><text x="'+W+'" y="'+(H+26)+'" text-anchor="end" class="ap-ln-t">última</text></svg>'}
-function painelAnalyst(P,ps){
+function painelAnalyst(P,ps,sub){
  var c=P.coletivo,nAb=c.aberturas_positivas+c.aberturas_negativas,emp=Math.max(0,P.partidas-P.vitorias-P.derrotas);
  var pAb=nAb?c.aberturas_positivas/nAb:0,pTr=c.mortes_tradaveis?c.mortes_trocadas/c.mortes_tradaveis:0;
  var kp='<div class="ap-kpis">'
   +'<div class="ap-c ap-kpi"><div><span class="ap-k">Partidas analisadas</span><b class="ap-v">'+P.partidas+'</b>'
    +'<div class="ap-vde" aria-hidden="true"><i style="flex:'+P.vitorias+';background:var(--ct)"></i><i style="flex:'+emp+';background:var(--dim)"></i><i style="flex:'+P.derrotas+';background:var(--red)"></i></div>'
    +'<small>'+P.vitorias+' V'+(emp?' - '+emp+' E':'')+' - '+P.derrotas+' D</small></div></div>'
-  +'<div class="ap-c ap-kpi">'+apDonut(pAb,'var(--ct)',pc(c.aberturas_positivas,nAb))+'<div><span class="ap-k">Primeiro duelo ganho</span><small>'+c.aberturas_positivas+' de '+nAb+' rounds</small></div></div>'
+  +'<div class="ap-c ap-kpi">'+apDonut(pAb,'var(--ct)',pc(c.aberturas_positivas,nAb))+'<div><span class="ap-k">First kill do time</span><small>'+c.aberturas_positivas+' de '+nAb+' rounds</small></div></div>'
   +'<div class="ap-c ap-kpi">'+apDonut(pTr,'var(--red)',pc(c.mortes_trocadas,c.mortes_tradaveis))+'<div><span class="ap-k">Mortes trocadas</span><small>'+c.mortes_trocadas+' de '+c.mortes_tradaveis+' mortes</small></div></div>'
   +'<div class="ap-c ap-kpi"><div><span class="ap-k">Vantagem desperdiçada</span><b class="ap-v'+(c.vantagens_desperdicadas?' ap-neg':'')+'">'+c.vantagens_desperdicadas+'</b><small>'+(c.vantagens_desperdicadas===1?'round perdido':'rounds perdidos')+' com mais gente viva</small></div></div></div>';
  var serie=ps.slice().sort(function(a,b){return (a.t||0)-(b.t||0)}).filter(function(v){return v.n}).map(function(v){return 100*((v.lados.T.g||0)+(v.lados.CT.g||0))/v.n});
@@ -4010,21 +4082,21 @@ function painelAnalyst(P,ps){
  var vpos=c.aberturas_positivas?pc(c.venceu_apos_abertura_positiva,c.aberturas_positivas):'–',vneg=c.aberturas_negativas?pc(c.venceu_apos_abertura_negativa,c.aberturas_negativas):'–';
  var meio='<div class="ap-dois"><div class="ap-c"><span class="ap-k">Rounds vencidos em cada partida</span>'+apLinha(serie)+'</div>'
   +'<div class="ap-c"><span class="ap-k">Rounds vencidos por lado</span><div class="ap-lados">'+lado+'</div>'+(conclusao?'<p class="ap-nota">'+conclusao+'</p>':'')
-  +(typeof c.venceu_apos_abertura_positiva==='number'&&nAb?'<p class="ap-nota">Depois de ganhar o primeiro duelo, o time vence <b>'+vpos+'</b> dos rounds. Depois de perder, <b>'+vneg+'</b>.</p>':'')+'</div></div>';
+  +(typeof c.venceu_apos_abertura_positiva==='number'&&nAb?'<p class="ap-nota">Quando o time faz a first kill, vence <b>'+vpos+'</b> dos rounds. Quando sofre, <b>'+vneg+'</b>.</p>':'')+'</div></div>';
  var er=P.erros.filter(function(e){return e.peso>0.05}).slice(0,3);
  var ers='<div class="ap-c ap-sec"><h3 class="ap-h">Onde o time perde rounds</h3><p class="ap-nota" style="margin:0 0 6px">'+(er.length?'Os problemas que mais custaram rounds, do maior para o menor.':'Nenhum problema coletivo se destacou nas últimas partidas. Bom sinal.')+'</p>'
-  +er.map(function(e,i){return '<div class="ap-er"><span class="ap-num">'+(i+1)+'</span><div><b>'+esc(e.titulo)+'</b><small>'+esc(e.texto)+'</small></div>'+apBarra(e.peso,'var(--red)',10)+'<span class="ap-coach">Coach - treino em breve</span></div>'}).join('')+'</div>';
+  +er.map(function(e,i){return '<div class="ap-er"><span class="ap-num">'+(i+1)+'</span><div><b>'+esc(e.titulo)+'</b><small>'+esc(e.texto)+'</small></div>'+apBarra(e.peso,'var(--red)',10)+'</div>'}).join('')+'</div>';
  var mx=Math.max(1,Math.max.apply(null,P.jogadores.map(function(p){return Math.max(p.aberturas_ganhas,p.aberturas_perdidas)})));
  var mt=Math.max(1,Math.max.apply(null,P.jogadores.map(function(p){return p.trades_feitos})));
  var jg='<div class="ap-c ap-sec"><h3 class="ap-h">Jogadores</h3><p class="ap-nota" style="margin:0 0 12px">O diagnóstico pessoal de cada um aparece só para a própria pessoa, na análise individual.</p>'
-  +'<div class="ap-tw"><table class="ap-tb"><thead><tr><th>Jogador</th><th>Partidas</th><th>Primeiro duelo <small>ganhos - perdidos</small></th><th>Trades feitos</th><th>Mortes sem trade</th></tr></thead><tbody>'
+  +'<div class="ap-tw"><table class="ap-tb"><thead><tr><th>Jogador</th><th>Partidas</th><th>First kill <small>feitas - sofridas</small></th><th>Trades feitos</th><th>Mortes sem trade</th></tr></thead><tbody>'
   +P.jogadores.map(function(p){var o={steam64:p.steam64,apelido:p.nome,avatar:p.avatar},ms=p.mortes_tradaveis?p.mortes_sem_trade/p.mortes_tradaveis:0;
-   return '<tr><td><span class="ap-nm">'+av(o,'sm')+esc(p.nome)+'</span></td><td class="ap-mu">'+p.partidas+'</td>'
-    +'<td><div class="ap-dv"><b>'+p.aberturas_ganhas+'</b><span class="ap-dv-l"><i style="width:'+(p.aberturas_ganhas/mx*100).toFixed(1)+'%"></i></span><span class="ap-dv-r"><i style="width:'+(p.aberturas_perdidas/mx*100).toFixed(1)+'%"></i></span><b class="ap-mu">'+p.aberturas_perdidas+'</b></div></td>'
-    +'<td><div class="ap-nb">'+apBarra(p.trades_feitos/mt,'var(--ct)')+'<b>'+p.trades_feitos+'</b></div></td>'
-    +'<td><div class="ap-nb">'+apBarra(ms,'var(--red)')+'<b>'+pc(p.mortes_sem_trade,p.mortes_tradaveis)+'</b></div></td></tr>'}).join('')
+   return '<tr><td><span class="ap-nm">'+av(o,'sm')+esc(p.nome)+'</span></td><td class="ap-mu ap-pt">'+p.partidas+'</td>'
+    +'<td data-l="First kill (feitas - sofridas)"><div class="ap-dv"><b>'+p.aberturas_ganhas+'</b><span class="ap-dv-l"><i style="width:'+(p.aberturas_ganhas/mx*100).toFixed(1)+'%"></i></span><span class="ap-dv-r"><i style="width:'+(p.aberturas_perdidas/mx*100).toFixed(1)+'%"></i></span><b class="ap-mu">'+p.aberturas_perdidas+'</b></div></td>'
+    +'<td data-l="Trades feitos"><div class="ap-nb">'+apBarra(p.trades_feitos/mt,'var(--ct)')+'<b>'+p.trades_feitos+'</b></div></td>'
+    +'<td data-l="Mortes sem trade"><div class="ap-nb">'+apBarra(ms,'var(--red)')+'<b>'+pc(p.mortes_sem_trade,p.mortes_tradaveis)+'</b></div></td></tr>'}).join('')
   +'</tbody></table></div></div>';
- return '<div class="ap">'+'<p class="ap-sub">Últimas '+P.partidas+(P.partidas===1?' partida':' partidas')+' - rounds em que 3 ou mais do time jogaram</p>'+kp+meio+ers+jg
+ return '<div class="ap">'+(sub?'<p class="ap-sub">'+sub+', com 3 ou mais do time juntos.</p>':'')+kp+meio+ers+jg
   +'<p class="note">A análise de cada partida está na aba Partidas, no botão “Ver análise”.</p></div>';
 }
 function montarCla(j){
@@ -4036,7 +4108,7 @@ function montarCla(j){
 }
 function posInit(){
  try{init(LASTD)}catch(e){erro('Erro ao montar a página: '+e.message)}
- try{desenharVG()}catch(e){} /* 19/12: blocos da visão geral seguem o período escolhido */
+ try{desenharVG();desenharAnalise()}catch(e){} /* 19/12: blocos da visão geral seguem o período escolhido */
  renderPer();
  var g=el('gloss');if(g)g.innerHTML=glossario();
  posDraw();
@@ -4052,7 +4124,7 @@ function renderPer(){
 }
 function glossario(){
  return '<details class="gloss"><summary>Como ler os números</summary><dl>'
-  +'<dt>Rating 2.0</dt><dd>Fórmula usada pela HLTV e pelo CS Stats: junta abates, mortes, assistências, dano por rodada e KAST. 1,00 é a média. Vale nas partidas lidas a partir de 19/11 e, no perfil e nos rankings, a partir de 21/11.</dd>'
+  +'<dt>Rating 2.0</dt><dd>Fórmula usada pela HLTV e pelo CS Stats: junta abates, mortes, assistências, dano por rodada e KAST. 1,00 é a média.</dd>'
   +'<dt>Rating HLTV (1.0)</dt><dd>Usado nas partidas antigas (marcadas com 1.0). Nota na fórmula do HLTV 1.0, calculada pelo painel com abates, mortes e rodadas com multikills. 1,00 é a média; acima disso o jogador rende mais que o normal.</dd>'
   +'<dt>Como funcionam as notas de 0 a 100</dt><dd>Cada número seu é comparado com o de um jogador médio. Na média, a nota é 50. Acima da média ela sobe, abaixo ela desce, e quanto mais longe da média, mais ela anda. Ficar bem acima da média em tudo dá por volta de 85; só nível profissional chega perto de 100. Com poucas partidas a nota fica mais perto de 50, para um jogo bom ou ruim não decidir sozinho.</dd>'
   +'<dt>KAST (no gráfico do perfil)</dt><dd>Em quantos por cento dos rounds você fez algo útil: abateu (K), deu assistência (A), sobreviveu (S) ou foi trocado (T). Conta só as partidas em que o painel leu o quadro completo.</dd>'
@@ -4061,8 +4133,8 @@ function glossario(){
   +'<dt>Utilidade</dt><dd>Junta, com o mesmo peso: flashes que viraram assistência, HEs com 50 ou mais de dano e molotovs com 30 ou mais de dano (tudo por round), e inimigos cegados por flash lançada.</dd>'
   +'<dt>Posicionamento</dt><dd>70% pela sobrevivência (quantos rounds você sai vivo) e 30% pelos rounds em que você faz 2 abates ou mais e sai vivo, comparados com o jogador médio.</dd>'
   +'<dt>Estrelas (Estrelinha)</dt><dd>Quantas vezes o jogador foi o MVP da rodada.</dd>'
-  +'<dt>Abertura de rodada</dt><dd>Porcentagem dos primeiros duelos da rodada que você ganhou. Clutch ainda não é calculado.</dd>'
-  +'<dt>Alastro</dt><dd>Contagens do período escolhido (semana, mês ou geral): tiros que tiraram 15 ou mais de vida de um colega (fogo amigo), flashes que estouraram de frente para um colega e o cegaram por 3 s ou mais (flash nas costas ou de lado não conta, nem a que virou assistência ou em que o colega matou no estouro; vale desde 21/11), colegas atingidos por HE com 10 ou mais de dano (uma HE que pega dois colegas conta 2), mortes com 3 granadas ou mais na mão (comprou à toa) e mortes por rodada.</dd>'
+  +'<dt>First kill</dt><dd>O primeiro abate do round. A porcentagem mostra, dos rounds em que você entrou nesse duelo, em quantos o abate foi seu.</dd>'
+  +'<dt>Alastro</dt><dd>Contagens do período escolhido (semana, mês ou geral): tiros que tiraram 15 ou mais de vida de um colega (fogo amigo), flashes que estouraram de frente para um colega e o cegaram por 3 s ou mais (flash nas costas ou de lado não conta, nem a que virou assistência ou em que o colega matou no estouro), colegas atingidos por HE com 10 ou mais de dano (uma HE que pega dois colegas conta 2), mortes com 3 granadas ou mais na mão (comprou à toa) e mortes por rodada.</dd>'
   +'<dt>Pontos de alastro</dt><dd>Em cada categoria do alastro, o pior da galera ganha mais pontos. Quem soma mais é quem mais alastrou.</dd><dt>De onde vêm os dados</dt><dd>O painel lê as suas próprias partidas de Premier e competitivo direto do CS2. Para aparecer no ranking, ligue a leitura no seu perfil (“Ligar minhas partidas”). Já puxa as últimas partidas que a Steam ainda guarda (até 8, dos últimos 30 dias) e depois lê cada partida nova sozinho.</dd></dl></details>';
 }
 
@@ -4189,7 +4261,7 @@ function carregarHist(id){
  chamar('GET','/jogador/'+id+'/partidas').then(function(r){
   var box=el('hist-sec');if(!box||!r.ok)return;
   var L=(r.j&&r.j.partidas)||[],H=(r.j&&r.j.hist)||[],ev=el('evo-sec');
-  var evh=evoRating(H,null,L);if(ev&&evh){ev.innerHTML='<h4>Evolução do rating'+info('Uma coluna por dia jogado: o rating no fim do dia e quanto ele rendeu. Em cima, o resumo da semana (sábado a sábado). Partida a partida está na aba Partidas.')+'</h4>'+evh;ev.style.display=''}
+  var evh=evoRating(H,null,L);if(ev&&evh){ev.innerHTML='<h4>Evolução do rating'+info('Uma coluna por dia jogado: o rating no fim do dia e quanto ele rendeu. Em cima, o resumo desta semana. Partida a partida está na aba Partidas.')+'</h4>'+evh;ev.style.display=''}
   if(!L.length){box.style.display='none';return}
   HX={L:L,f:'todas',n:15,id:id};desenharHist();
  });
@@ -4229,7 +4301,7 @@ function analiseDoTimeNaPartida(box,cla,pa,meu){
   if(!r.ok){box.innerHTML=h+'<p class="note">'+esc((r.j&&r.j.erro)||'Não consegui carregar a análise agora.')+'</p>';return}
   if(r.j.pro===false){
    box.className='dx-an trava';
-   box.innerHTML=h+'<div class="bl">O que decidiu a partida, round a round. Os primeiros duelos, as mortes sem troca, os clutches e a vantagem que escapou.</div>'
+   box.innerHTML=h+'<div class="bl">O que decidiu a partida, round a round. As first kills, as mortes sem troca, os clutches e a vantagem que escapou.</div>'
     +'<div class="dx-lock"><b>Análise com o Ranko Time</b><span>Veja por que o time ganhou ou perdeu, round a round.</span><a class="btn y sm" href="#/cla/'+encodeURIComponent(cla)+'">Ver o Time Pro</a></div>';
    return;
   }
@@ -4265,11 +4337,11 @@ function linhaJog(p,focoId){
  var z=function(n){return n?n:'<span class="z">0</span>'};
  var kd=p.d?p.k/p.d:p.k;
  return '<tr'+(SES&&p.steam64&&p.steam64===SES.sid?' class="eu"':'')+'><td>'+nome+'</td><td class="c">'+seloRank(p.rk)+'</td>'+(function(){var novo=DX_T>=RT2_PARTIDA,r2=novo?rating2(p.k,p.d,p.a||0,p.adr,p.kast,DX_R):null,rt=r2!=null?r2:ratingJog(p,DX_R);
-   return '<td class="dx-rt '+(rt==null?'':rt>=1?'p':'n')+'"'+(r2==null&&rt!=null?' title="Calculado no Rating 1.0: esta partida é de antes da migração para o Rating 2.0 (19/11)."':'')+'>'+(rt==null?'–':f(rt,2))+(r2==null&&rt!=null?'<sup class="dx-v1">1.0</sup>':'')+'</td>'})()+'<td>'+p.k+'</td><td>'+p.a+'</td><td>'+p.d+'</td><td class="'+(kd>=1?'p':'n')+'">'+kdTxt(p.k,p.d)+'</td>'
+   return '<td class="dx-rt '+(rt==null?'':rt>=1?'p':'n')+'"'+(r2==null&&rt!=null?' title="Calculado no Rating 1.0: esta partida é antiga e não tem os dados do Rating 2.0."':'')+'>'+(rt==null?'–':f(rt,2))+(r2==null&&rt!=null?'<sup class="dx-v1">1.0</sup>':'')+'</td>'})()+'<td>'+p.k+'</td><td>'+p.a+'</td><td>'+p.d+'</td><td class="'+(kd>=1?'p':'n')+'">'+kdTxt(p.k,p.d)+'</td>'
   +'<td>'+(p.adr==null?'–':f(p.adr,0))+'</td><td>'+(p.kast==null?'–':f(p.kast*100,0)+'%')+'</td><td>'+z(p.m2)+'</td><td>'+z(p.m3)+'</td><td>'+z(p.m4)+'</td><td>'+z(p.m5)+'</td></tr>';
 }
 function tabEquipe(rotulo,pl,venceu,lista,focoId){
- return '<div class="dx-t"><div class="dx-eq"><b>'+esc(rotulo)+'</b>'+(pl==null?'':'<span class="'+(venceu?'w':'')+'">'+pl+' rounds</span>')+'</div><table><colgroup><col><col style="width:104px"><col style="width:68px"><col span="4" style="width:58px"><col span="2" style="width:56px"><col span="4" style="width:38px"></colgroup><thead><tr><th>Jogador</th><th class="c">Rank</th><th title="Rating nesta partida. 1,00 é a média. A partir de 19/11 é o Rating 2.0 (abates, mortes, assistências, dano e KAST); antes, o Rating 1.0.">Rating</th><th>Abates</th><th>Assist.</th><th>Mortes</th><th>K/D</th><th>ADR</th><th>KAST</th><th>2K</th><th>3K</th><th>4K</th><th>5K</th></tr></thead><tbody>'
+ return '<div class="dx-t"><div class="dx-eq"><b>'+esc(rotulo)+'</b>'+(pl==null?'':'<span class="'+(venceu?'w':'')+'">'+pl+' rounds</span>')+'</div><table><colgroup><col><col style="width:104px"><col style="width:68px"><col span="4" style="width:58px"><col span="2" style="width:56px"><col span="4" style="width:38px"></colgroup><thead><tr><th>Jogador</th><th class="c">Rank</th><th title="Rating 2.0 nesta partida (abates, mortes, assistências, dano e KAST). 1,00 é a média. Partidas antigas usam o Rating 1.0.">Rating</th><th>Abates</th><th>Assist.</th><th>Mortes</th><th>K/D</th><th>ADR</th><th>KAST</th><th>2K</th><th>3K</th><th>4K</th><th>5K</th></tr></thead><tbody>'
   +lista.map(function(p){return linhaJog(p,focoId)}).join('')+'</tbody></table></div>';
 }
 function desenharPartida(j,volta,meu,cla){
@@ -4297,11 +4369,11 @@ function desenharPartida(j,volta,meu,cla){
   if(!r.ok){box.innerHTML='<h3>Análise da partida</h3><p class="note">'+esc(r.j.erro||'Não consegui carregar a análise agora.')+'</p>';return}
   if(r.j.pro===false){
    box.className='dx-an trava';
-   box.innerHTML='<h3>Análise da partida</h3><div class="bl">O que decidiu a partida, round a round. Os primeiros duelos ganhos e perdidos, as mortes sem troca, os clutches e a vantagem que escapou. Tudo explicado para você saber o que treinar antes da próxima.</div>'
+   box.innerHTML='<h3>Análise da partida</h3><div class="bl">O que decidiu a partida, round a round. As first kills feitas e sofridas, as mortes sem troca, os clutches e a vantagem que escapou. Tudo explicado para você saber o que treinar antes da próxima.</div>'
     +'<div class="dx-lock"><b>Análise com o plano individual</b><span>Veja por que a partida foi ganha ou perdida, round a round. O plano ainda está em teste e é liberado manualmente.</span><a class="btn y sm" href="#/jogador/'+SES.sid+'/plano">Ver o plano individual</a></div>';
    return;
   }
-  if(r.j.indisponivel||!r.j.analise){box.innerHTML='<h3>Análise da partida</h3><p class="note">A análise dessa partida não está disponível. Ela é guardada por 60 dias e só existe para partidas lidas depois que a função foi ligada.</p>';return}
+  if(r.j.indisponivel||!r.j.analise){box.innerHTML='<h3>Análise da partida</h3><p class="note">A análise dessa partida não está disponível. Ela é guardada por 240 dias e só existe para partidas lidas depois que a função foi ligada.</p>';return}
   ladosNoCab(r.j.analise);box.innerHTML='<h3>Análise da partida</h3>'+htmlAnalisePartida(r.j.analise,{semPlacar:true});
  });
 }
@@ -4705,8 +4777,8 @@ function numerosRobo(jg){
  var pp=function(x,r,d){return x!=null?f(x,d):r!=null?f(r*22,d):'–'}; /* partidas antigas só têm "por round": estimativa com 22 rounds */
  var em10=jg.aberturas_por_rodada==null?'–':Math.max(0,Math.round(jg.aberturas_por_rodada*10))+' em 10';
  return '<div class="jg">'
-  +c(em10,'rounds em que você é o primeiro a duelar','Entry: quantas vezes, a cada 10 rounds, você é quem entra primeiro no duelo. Quem joga de entry costuma ficar perto de 3 em 10.')
-  +c(jg.abertura_vence_pct==null?'–':f(jg.abertura_vence_pct,0)+'%','dos primeiros duelos que você vence','De todos os primeiros duelos de round em que você entrou, quantos você ganhou. Acima de 50% quer dizer que o seu entry está funcionando.')
+  +c(em10,'rounds em que você disputa a first kill','Entry: quantas vezes, a cada 10 rounds, você está no duelo da first kill. Quem joga de entry costuma ficar perto de 3 em 10.')
+  +c(jg.abertura_vence_pct==null?'–':f(jg.abertura_vence_pct,0)+'%','das first kills são suas quando você entra','De todos os duelos pela first kill em que você entrou, em quantos o abate foi seu. Acima de 50% quer dizer que o seu entry está funcionando.')
   +c(jg.awp_pct==null?'–':f(jg.awp_pct,0)+'%','dos seus abates são de AWP','Parte dos seus abates feitos com a AWP. Quem é o AWP do time costuma passar de 30%.')
   +c(pp(jg.cegos_por_partida,jg.cegos_por_rodada,0),'inimigos cegados por partida','Quantos inimigos as suas flashes cegam, em média, em cada partida.')
   +c(pp(jg.dano_granada_por_partida,jg.dano_granada_por_rodada,0),'de dano com granadas por partida','Dano que as suas granadas (HE e molotov) causam nos inimigos, em média, em cada partida.')
@@ -4842,7 +4914,7 @@ function montarIndividual(){
   IND.dados=r.j;IND.edit=false;indDesenhar();marcarAbaPlano();
  });
 }
-function indAmostra(){return '<div class="tv-ind-am"><div><small>Meta</small><b>28.000</b><span>até o fim da season</span></div><div><small>Hoje</small><b>45 min</b><span>de treino</span></div>'
+function indAmostra(){return '<div class="tv-ind-am"><div><small>Meta</small><b>28.000</b><span>de rating</span></div><div><small>Hoje</small><b>45 min</b><span>de treino</span></div>'
  +'<ol><li><b>Aquecimento</b> 10 min de deathmatch</li><li><b>Mira</b> 10 min de mapa de spray</li><li><b>Utilitária</b> 15 min de smokes e flashes da Mirage</li><li><b>Jogar</b> 1 partida de Premier com foco em trade</li></ol></div>'}
 /* 21/12: a aba Plano individual fica apagada para quem não assina */
 function marcarAbaPlano(){var a=document.querySelector('#me-abas a[data-aba="plano"]');if(!a||a._tv)return;a._tv=1;
@@ -4850,7 +4922,7 @@ function marcarAbaPlano(){var a=document.querySelector('#me-abas a[data-aba="pla
  if(IND.dados)f(IND.dados);else chamar('GET','/eu/individual',undefined,true).then(function(r){if(r.ok){IND.dados=IND.dados||r.j;f(r.j)}})}
 function indDesenhar(){
  var box=el('ind-sec'),d=IND.dados;if(!box||!d)return;
- if(!d.pro){box.innerHTML='<h4>Plano individual</h4><div class="tv-sec tv-ind"><div class="tv-borrado" aria-hidden="true">'+indAmostra()+'</div>'+cartaoTrava('Assine o Ranko Up para ter a sua meta e a sua rotina de treino',['Uma meta de rating com prazo, do seu rating de hoje até onde você quer chegar','Uma rotina montada pelo seu tempo livre de cada dia','Treinos escolhidos pelos pontos fracos das suas partidas','A rotina se atualiza sozinha a cada partida nova'],'Up','R$ 15/mês')+'</div>';return} /* 21/12: aba bloqueada com prévia */
+ if(!d.pro){box.innerHTML='<h4>Plano individual</h4><div class="tv-sec tv-ind"><div class="tv-borrado" aria-hidden="true">'+indAmostra()+'</div>'+cartaoTrava('Assine o Ranko Up para ter a sua meta e a sua rotina de treino',['Uma meta de rating, do seu rating de hoje até onde você quer chegar','Uma rotina montada pelo seu tempo livre de cada dia','Treinos escolhidos pelos pontos fracos das suas partidas','A rotina se atualiza sozinha a cada partida nova'],'Up','R$ 15/mês')+'</div>';return} /* 21/12: aba bloqueada com prévia */
  if(d.perfil&&d.rotina&&!IND.edit)box.innerHTML=indResumo(d);
  else{box.innerHTML=indForm(d);indAtualizar()}
 }
@@ -4943,7 +5015,7 @@ function indAcao(ac,b){
 // h: [{d:'AAAA-MM-DD', r}] (uma leitura por dia); alvo: meta (opcional); L: partidas (para contar quantas por semana)
 // por sessão (dia, horário de Brasília), escolhido em 19/11: a coluna é o rating no fim do dia; embaixo, quanto o dia rendeu e as partidas.
 // O rating de cada partida vem da demo (coleta v9+): rk0 = antes, rk = depois. Sem isso, usa a leitura do perfil daquele dia.
-function inicioSemanaBR(){var n=Date.now()-3*3600e3,d=new Date(n),dd=(d.getUTCDay()+1)%7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-dd)+3*3600e3}
+function inicioSemanaBR(){return cicloSemana().inicio} /* 21/12 (Juan): a mesma semana do resto do site */
 function diaBRde(t){return new Date(t-3*3600e3).toISOString().slice(0,10)}
 function evoDias(L,alvo){
  var P=L.filter(function(p){return p.rk>0}).sort(function(a,b){return a.t-b.t});
@@ -5062,6 +5134,8 @@ function montarMapas(j){
    if((fn.evit||[]).indexOf(k)>-1)evit++;
    var cv=ctFn(fn,k);if(cv&&pos[cv])pos[cv].push(foto(m));
   });
+  /* 21/12 (Juan): com o worker novo, só as partidas do time (3+ juntos) na season */
+  if(real&&j.mapas){var tm=j.mapas[k];for(var q in S)S[q]=tm?tm[q]||0:0;jogs=tm?tm.partidas:0}
   var temDados=jogs>=3,rt=temDados?ratingSomas(S):null,ap=S.wn?S.w1/S.wn:null;
   var decl=tot?(conf-evit)/tot:0;
   var score=(rt!=null?rt-1:0)+0.25*decl;
@@ -5071,10 +5145,12 @@ function montarMapas(j){
  var ord=comInfo.slice().sort(function(a,b){return b.score-a.score});
  var picar={},risco={};
  if(ord.length>=4){ord.slice(0,2).forEach(function(x){if(x.score>0)picar[x.k]=1});ord.slice(-2).forEach(function(x){if(x.score<0)risco[x.k]=1})}
+ /* 21/12 (Juan): no celular, mapas sem partida do time viram uma linha só */
+ var temJogo=linhas.some(function(x){return x.jogs}),semJ=temJogo?linhas.filter(function(x){return !x.jogs}):[];
  var corpo=linhas.map(function(x){
   var selo=picar[x.k]?'<span class="selo p" title="Bom mapa para escolher: o time vai bem e se sente confortável nele">Picar</span>':risco[x.k]?'<span class="selo r" title="Mapa arriscado: o time vai mal ou evita">Risco</span>':'';
   var cts=ctPos(x.k).filter(function(p){return x.pos[p].length}).map(function(p){return '<span class="ct-g"><b>'+esc(ctRot(p))+'</b><span class="fotos">'+x.pos[p].join('')+'</span></span>'}).join('');
-  return '<tr><td data-l="Mapa"><b>'+esc(x.nome)+'</b> '+selo+'</td><td class="mono" data-l="Partidas">'+(x.jogs||'–')+'</td>'
+  return '<tr'+(x.jogs||!temJogo?'':' class="mp-0"')+'><td data-l="Mapa"><b>'+esc(x.nome)+'</b> '+selo+'</td><td class="mono" data-l="Partidas">'+(x.jogs||'–')+'</td>'
    +'<td class="mono" data-l="Vitórias">'+(x.ap==null?'–':f(x.ap*100,0)+'%')+'</td><td class="mono" data-l="Rating">'+(x.rt==null?'–':f(x.rt,2))+'</td>'
    +'<td class="mono" data-l="Conforto">'+(x.conf||'–')+'</td><td class="mono" data-l="Evitam">'+(x.evit||'–')+'</td><td data-l="CT">'+(cts||'–')+'</td></tr>';
  }).join('');
@@ -5093,8 +5169,9 @@ function montarMapas(j){
   return '<div class="comp-c'+(l.length?'':' vz')+'"><small>'+TR_F[k][0]+'</small>'+(l.length?'<div class="fps">'+l.map(function(m){var sb=m.funcao.sub&&TR_F[k][1][m.funcao.sub]?TR_F[k][1][m.funcao.sub]:'';return '<span class="fp">'+foto(m)+(sb?'<em>'+esc(sb)+'</em>':'')+'</span>'}).join('')+'</div>':'<b>–</b>')+'</div>';
  }).join('');
  setTimeout(travarMapas,0);
- box.innerHTML='<div class="sh menor"><div><h2>Mapas e funções</h2><p>Quais mapas picar e como o time se organiza.</p></div></div>'
+ box.innerHTML='<div class="sh menor"><div><h2>Mapas e funções</h2><p>Quais mapas picar e como o time se organiza. Conta as partidas do time '+(SEASON_N?'na Season '+SEASON_N:'na season')+'.</p></div></div>'
   +'<div class="dr-sec wide" style="padding:0"><div class="hist-w"><table class="hist mapas-t"><thead><tr><th>Mapa</th><th>Partidas</th><th>Vitórias</th><th>Rating</th><th>Conforto</th><th>Evitam</th><th>CT</th></tr></thead><tbody>'+corpo+'</tbody></table></div>'
+  +(semJ.length?'<p class="mp-sem">Sem partidas do time nesta season: '+semJ.map(function(x){return esc(x.nome)}).join(', ')+'.</p>':'')
   +(ord.length<4?'<p class="note" style="margin:10px 0 0">Ainda faltam dados e marcações para sugerir mapas.</p>':'')+'</div>'
   +'<div class="dr-sec wide" style="padding:18px 0 0"><h4>Composição no lado TR</h4><div class="comp">'+comp+'</div>'
   +(sem.length&&sem.length<tot?'<div class="sem-f"><span>Sem função marcada:</span><span class="fotos">'+sem.map(foto).join('')+'</span></div>':'')
