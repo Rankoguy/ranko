@@ -815,9 +815,7 @@ button.lr-c[aria-pressed] small{color:var(--text);font-weight:800}button.lr-c[ar
 /* placar de transmissão */
 .dx>.apx-sb{margin-bottom:14px}
 .apx-sb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(90deg,rgba(74,163,255,.10),rgba(var(--w),.02) 45%,rgba(240,164,58,.09))}
-.apx-tm{display:block;margin:2px 0 8px;font:800 19px/1.2 var(--disp)}
-.apx-lados{display:flex;gap:6px;flex-wrap:wrap}
-.apx-lado{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:7px;font:800 12px var(--body);letter-spacing:.03em}
+.apx-tm{display:block;margin:2px 0 0;font:800 19px/1.2 var(--disp)}
 .apx-ct{background:rgba(74,163,255,.16);color:#4aa3ff}.apx-tr{background:rgba(240,164,58,.16);color:#f0a43a}
 [data-modo=claro] .apx-ct{color:#1f6fc0}[data-modo=claro] .apx-tr{color:#a8640b}
 .apx-pl{display:flex;align-items:center;gap:14px;font:900 56px/1 var(--disp);letter-spacing:-.02em}
@@ -1740,6 +1738,51 @@ nav>a.on{border-radius:var(--r-sm)}
 #me-abas a.aba-trava .ic{width:14px;height:14px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2}
 .an-bt.trav{opacity:.6}
 .an-bt.trav .ic{width:13px;height:13px;margin-right:5px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2}
+.cv-d{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 40px;margin:0 0 -64px;padding:26px 28px;border:1px solid rgba(var(--t-rgb),.45);border-radius:var(--r-lg);background:var(--panel)}
+.cv-d h3{margin:0 0 6px;font:800 22px/1.25 var(--disp)}
+.cv-d h4{margin:4px 0 10px;font:700 15px/1.3 var(--disp)}
+.cv-d p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.cv-d input{width:100%;min-height:44px;margin:14px 0 10px;padding:0 14px;border:1px solid var(--line2);border-radius:var(--r-btn);background:var(--bg,transparent);color:var(--text);font:500 14px var(--body);text-overflow:ellipsis}
+.cv-b{display:flex;flex-wrap:wrap;gap:8px}.cv-d .msg:empty{display:none}.cv-d .msg{margin-top:8px}
+.cv-d ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.5}.cv-d li+li{margin-top:8px}.cv-d li b{color:var(--text)}
+@media(max-width:760px){.cv-d{grid-template-columns:1fr;padding:20px 18px;margin-bottom:-44px}.cv-b .btn{width:100%;justify-content:center}}
+.rg-d{width:100%;margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
+.rg-d h3{margin:0 0 6px;font:700 17px/1.3 var(--disp);color:var(--text)}
+.rg-d p{margin:0;font-size:14px;line-height:1.5}
+.rg-d dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+.rg-d dl>div{padding:0 0 0 16px;border-left:1px solid var(--line2)}
+.rg-d dl>div:first-child{padding-left:0;border-left:0}
+.rg-d dt{color:var(--muted);font-size:13px}
+.rg-d dd{margin:2px 0 0;color:var(--text);font-size:14px}
+.rg-d dd b{font:800 26px/1.1 var(--disp);margin-right:2px}
+.rg-d .rg-n{color:var(--muted);font-size:13px}
+@media(max-width:480px){.rg-d dl>div{padding-left:12px}.rg-d dd b{display:block;margin:0}}
+/* 21/12: no celular a análise aberta na lista fica na largura da tela, mesmo com a tabela rolando de lado */
+@media(max-width:760px){.hist-w{container-type:inline-size}.an-linha>td>*{position:sticky;left:0;width:100cqw;max-width:100cqw;box-sizing:border-box}}
+/* 21/12 (Juan): no celular cada partida do time vira um bloco: mapa e resultado em cima, uma linha por jogador e o botão embaixo; nada rola de lado */
+@media(max-width:760px){
+ #partidas .hist-w:has(.hist-t){padding:0;overflow:visible}
+ .hist-t{display:block;min-width:0}.hist-t tbody{display:block}
+ .hist-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .hist-t tr:not(.an-linha){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:16px;border-bottom:1px solid var(--line)}
+ .hist-t tbody>tr:not(.an-linha):last-of-type{border-bottom:0}
+ #partidas .hist-t tr:not(.an-linha)>td{display:block;padding:0;border:0;min-width:0;white-space:normal}
+ .hist-t tr>td:nth-child(2){order:1;font:800 17px/1.3 var(--disp)}
+ .hist-t tr>td:nth-child(3){order:2;align-self:center}
+ .hist-t tr:not(.an-linha)>td:nth-child(1){order:3;grid-column:1/-1;color:var(--muted);font-weight:500;font-size:13px}
+ .hist-t tr>td.qj{order:4;grid-column:1/-1;display:grid!important;margin-top:12px}
+ .hist-t td.qj::before{content:"Abates / mortes";justify-self:end;margin-bottom:2px;color:var(--muted);font-size:12px}
+ .hist-t .pj{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:5px 0;border:0;border-radius:0;background:none;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+ .hist-t .pj b{margin-left:auto;padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .hist-t .pt-comp{justify-self:start;margin-top:6px}
+ .hist-t tr:not(.an-linha)>td:nth-child(5){order:5;grid-column:1/-1;margin-top:12px}
+ .hist-t .an-bt{width:100%;height:42px;justify-content:center}
+ .hist-t .an-linha:not([hidden]),.hist-t .an-linha>td{display:block}
+ .an-linha .tv-an{padding:16px 12px}
+}
+/* quadro "Cada jogador" no celular: nome, barras e os quatro números com o rótulo embaixo de cada um */
+@media(max-width:480px){.apx-jh{display:none}.apx-j{grid-template-areas:"nm nm" "dr ab" "st st";padding:14px 0}.apx-j .apx-st b{display:grid;gap:2px;font-size:15px}.apx-j .apx-st b::after{content:attr(data-l);color:var(--muted);font:500 11px var(--body)}.apx-dg{margin-left:0}}
+@media(max-width:480px){.an-linha .an-det{padding-left:8px;padding-right:8px}.an-linha .lr-t{padding-left:8px;padding-right:8px}.an-linha .lr-row{gap:6px}.an-linha .lr-lab{font-size:10px}.an-linha .lr-g{gap:2px}.an-linha .lr-c small{font-size:8.5px;letter-spacing:-.03em}.an-linha .pc-pl{font-size:32px;gap:6px}.an-linha .pc-t b{font-size:13px}.an-linha .apx-mom,.an-linha .rr-card{padding-left:12px;padding-right:12px}}
 /* indicador do período (17/12) */
 .semana.kick-ic{padding:8px 14px 8px 12px;gap:10px;max-width:100%}
 .semana.kick-ic::before{display:none}
@@ -2961,7 +3004,8 @@ function linkMenu(x,curto){
 }
 function desenharPromo(){
  var p=el('promo'),dono=ME&&ME.cla&&ME.cla.eu_sou_dono;
- if(dono&&ROTA.t==='cla'&&ME&&ME.cla&&ME.cla.slug===ROTA.id){
+ /* 21/12 (Juan): com menos de 3 pessoas o convite fica no topo da página do time; a partir de 3, só aqui na barra */
+ if(dono&&ROTA.t==='cla'&&ME&&ME.cla&&ME.cla.slug===ROTA.id&&!(ME.cla.total<3)){
   p.style.display='';
   p.innerHTML='<b>Chame mais amigos</b><p>Copie o link de convite do seu time e mande para a galera.</p><button class="btn y w" type="button" data-acao="abrir-opcoes" data-aba="convite">Link de convite</button>';
  }else{p.style.display='none';p.innerHTML=''}
@@ -3247,7 +3291,7 @@ function telaCla(slug,meu){
   var eu1=SES&&(r.j.membros||[]).filter(function(m){return m.steam64===SES.sid})[0];
   var dEu=eu1?membroDados(eu1):null,avisoLigar=(eu1&&!(((dEu.partidas_pessoais!=null)?dEu.partidas_pessoais:dEu.partidas_analisadas)>0))?'<div class="aviso-ligar"><div><b>Os seus números ainda não aparecem aqui.</b><p>Ligue a leitura das suas partidas: leva 2 minutos, uma vez só, e já puxamos as últimas partidas que a Steam ainda guarda (até 8).</p></div><button class="btn y sm" type="button" data-acao="abrir-conta">Ligar minhas partidas</button></div>':'';
   if(slug===CLA_PADRAO)avisoLigar='<div class="aviso-ligar aviso-ex"><div><b>Time de exemplo.</b><p>Pessoas e números inventados, só para você ver como o Ranko funciona. Os times de verdade só aparecem para quem é do time. Clique em alguém do ranking para ver um perfil de exemplo.</p></div>'+(SES?'':loginBtn('Entrar e criar o meu'))+'</div>';
-  view(avisoLigar+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
+  view(avisoLigar+cartaoConvite(c,dono)+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
   var psec=el('partidas');if(psec)psec.insertAdjacentHTML('beforebegin','<section id="mapas"></section>');
   var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML);pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section><section id="visao" class="vg"></section>');var fcs=faixaCampeaoSeason(r.j);if(fcs)pnl.insertAdjacentHTML('beforebegin',fcs)}
   aplicarModoTime();
@@ -3556,7 +3600,7 @@ function desenharPartidasTime(){
  L=L.slice(0,PT_MOSTRA);
   if(!L.length){box.innerHTML='<div class="vazio">Nenhuma partida do time ainda. Quando '+mn+' ou mais de vocês jogarem a mesma partida, ela aparece aqui sozinha.</div>';return}
  var temAn=ANL&&ANL.pro!==null&&ANL.pro!==undefined;
- box.innerHTML='<div class="hist-w"><table class="hist"><thead><tr><th>Data</th><th>Mapa</th><th>Resultado</th><th>Quem jogou (abates / mortes)</th>'+(temAn?'<th>Analyst</th>':'')+'</tr></thead><tbody>'
+ box.innerHTML='<div class="hist-w"><table class="hist hist-t"><thead><tr><th>Data</th><th>Mapa</th><th>Resultado</th><th>Quem jogou (abates / mortes)</th>'+(temAn?'<th>Analyst</th>':'')+'</tr></thead><tbody>'
   +L.map(function(m,ix){var d=new Date(m.t);
    var dt=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);
    var res=m.w==null?'<span class="res">–</span>':m.w?'<span class="res v">Vitória</span>':'<span class="res d">Derrota</span>';
@@ -3618,7 +3662,6 @@ function faixaRounds(v){
 // o: {time:true} = análise vista pelo time (sem diagnóstico pessoal); {semPlacar:true} = o placar já está na tela
 // layout de 16/11: placar de transmissão + "como o placar andou" + por que perdeu/ganhou + jogadores (abates x mortes)
 var COR_LADO={CT:'#4aa3ff',T:'#f0a43a'};
-function chipLado(l){return '<span class="apx-lado apx-'+(l==='T'?'tr':'ct')+'">'+(l==='T'?'TR - ataque':'CT - defesa')+'</span>'}
 function detRound(r,j){
  var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:'?'};
  var t=['Round '+r.n+' ('+(r.l.nos==='T'?'TR':'CT')+')',r.v==='nos'?'vitória':r.v==='eles'?'derrota':'sem resultado'];
@@ -3810,12 +3853,12 @@ function pizzaRounds(fat){var t=fat.reduce(function(a,b){return a+b[0]},0);if(!t
   if(f[0]===t)return '<circle cx="48" cy="48" r="44" style="fill:'+f[1]+'"/>';
   return '<path d="M'+c+' '+c+' L'+(c+R2*Math.sin(a0)).toFixed(2)+' '+(c-R2*Math.cos(a0)).toFixed(2)+' A'+R2+' '+R2+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+(c+R2*Math.sin(a1)).toFixed(2)+' '+(c-R2*Math.cos(a1)).toFixed(2)+'Z" style="fill:'+f[1]+'"/>'}).join('')+'</svg>'}
 // cabeçalho da partida (placar de transmissão): usado na tela da partida e dentro da análise
-// c: {k:'Seu time', nome, nos, eles, res:'v'|'d'|'e'|'', lados:['CT','T'], rounds, mapa, data, id}
-function ladosDe(v){var l=[];(v.rounds||[]).forEach(function(r){if(r.l&&l.indexOf(r.l.nos)<0)l.push(r.l.nos)});return l}
-function ladosNoCab(v){var c=el('dx-cab'),l=c&&c.querySelector('.apx-lados');if(l)l.innerHTML=ladosDe(v).map(chipLado).join('');viradaNoCab(v)}
+// c: {k:'Seu time', nome, nos, eles, res:'v'|'d'|'e'|'', rounds, mapa, data, id}
+/* 21/12 (Juan): sem "TR - ataque / CT - defesa" aqui: todo time joga dos dois lados, então não dizia nada */
+function ladosNoCab(v){viradaNoCab(v)}
 function cabPartida(c){
  var res=c.res||'';
- return '<div class="apx-sb apx-'+(res||'e')+'"'+(c.id?' id="'+c.id+'"':'')+'><div>'+(c.k?'<span class="apx-k">'+esc(c.k)+'</span>':'')+'<b class="apx-tm">'+esc(c.nome)+'</b><div class="apx-lados">'+(c.lados||[]).map(chipLado).join('')+'</div></div>'
+ return '<div class="apx-sb apx-'+(res||'e')+'"'+(c.id?' id="'+c.id+'"':'')+'><div>'+(c.k?'<span class="apx-k">'+esc(c.k)+'</span>':'')+'<b class="apx-tm">'+esc(c.nome)+'</b></div>'
   +'<div class="apx-pl"><span class="apx-nos">'+c.nos+'</span><i>:</i><span>'+c.eles+'</span></div>'
   +'<div class="apx-dir"><span class="apx-k">Resultado</span><b class="apx-res">'+(res==='v'?'Vitória':res==='d'?'Derrota':res==='e'?'Empate':'Partida')+'</b><span class="apx-k">'+c.rounds+' rounds'+(c.mapa?' - '+esc(nomeMapa(c.mapa)):'')+(c.data?' - '+c.data:'')+'</span></div></div>';
 }
@@ -3886,7 +3929,7 @@ function htmlAnalisePartida(v,o){
  var R=v.rounds,res=v.venceu===true?'v':v.venceu===false?'d':'e';
  var lados=[];R.forEach(function(r){if(lados[lados.length-1]!==r.l.nos)lados.push(r.l.nos)});lados=lados.filter(function(l,i){return lados.indexOf(l)===i});
  var nomeTime=o.nome||(ME&&ME.cla&&ME.cla.nome)||'';
- var vi0=viradaDe(v),placar=o.semPlacar?'':cabPartida({k:nomeTime?'Seu time':'',nome:nomeTime||'Seu time',nos:v.placar.nos,eles:v.placar.eles,res:res,lados:ladosDe(v),rounds:R.length,mapa:v.mapa}).replace(/<\/div>$/,(vi0&&vi0.tipo==='fez'?tagVirada():'')+'</div>');
+ var vi0=viradaDe(v),placar=o.semPlacar?'':cabPartida({k:nomeTime?'Seu time':'',nome:nomeTime||'Seu time',nos:v.placar.nos,eles:v.placar.eles,res:res,rounds:R.length,mapa:v.mapa}).replace(/<\/div>$/,(vi0&&vi0.tipo==='fez'?tagVirada():'')+'</div>');
  var leg='Como ler\nAzul: round vencido como CT\nLaranja: round vencido como TR\nP: pistol (1º round do 1º e do 2º tempo)\nEstrela: clutch vencido\nNúmero em vermelho: first kill do adversário\nBandeira: último round da partida\n\nToque em um round para ver o que aconteceu nele.';
  var mom='<div class="apx-c apx-mom"><div class="apx-h'+(SEM_TITULO_PLACAR?' apx-h-sem':'')+'">'+(SEM_TITULO_PLACAR?'<span class="apx-dica apx-h4i">'+info(leg)+'Toque em um round para saber mais</span>':'<h4 class="apx-h4i">Round a round '+info(leg)+'</h4>'+(ALT_PLACAR==='titulo'?placarTitulo(v):'<span class="apx-dica">Toque em um round para saber mais</span>'))+'</div>'+(ALT_PLACAR==='limpo'?placarLimpo(v):'')+linhaRounds(v)+resumoPartida(v,true)+'</div>';
  var M=momentosDe(v);
@@ -3902,7 +3945,7 @@ function htmlAnalisePartida(v,o){
   +'<div class="apx-jw"><div class="apx-j apx-jh"><span></span><span class="apx-dr">mortes</span><span>abates</span><span class="apx-st"><span>first kill</span><span>trades</span><span>sem trade</span><span>clutches</span></span></div>'
   +J.map(function(p){var o2={steam64:p.steam64,apelido:p.nome,avatar:p.avatar};
    return '<div class="apx-j"><span class="apx-nm">'+av(o2,'sm')+esc(p.nome)+'</span><span class="apx-b apx-dr"><b>'+p.mortes+'</b><i style="width:'+(p.mortes/mx*100).toFixed(1)+'%;background:var(--red)"></i></span><span class="apx-b"><i style="width:'+(p.abates/mx*100).toFixed(1)+'%;background:var(--ct)"></i><b>'+p.abates+'</b></span>'
-    +'<span class="apx-st"><b>'+p.aberturas_ganhas+'/'+p.aberturas_perdidas+'</b><b>'+p.trades_feitos+'</b><b>'+p.mortes_sem_trade+'/'+p.mortes_tradaveis+'</b><b>'+p.clutches_ganhos+'/'+p.clutches+'</b></span></div>'
+    +'<span class="apx-st"><b data-l="first kill">'+p.aberturas_ganhas+'/'+p.aberturas_perdidas+'</b><b data-l="trades">'+p.trades_feitos+'</b><b data-l="sem trade">'+p.mortes_sem_trade+'/'+p.mortes_tradaveis+'</b><b data-l="clutches">'+p.clutches_ganhos+'/'+p.clutches+'</b></span></div>'
     +(!o.time&&p.diagnostico&&p.diagnostico.length?'<p class="apx-dg">'+p.diagnostico.map(function(t){return esc(String(t).replace(/^Ganha o primeiro duelo/,'Faz a first kill').replace(/^Perde o primeiro duelo/,'Sofre a first kill').replace(/Abrir round sozinho/,'Entrar sozinho'))}).join(' ')+'</p>':'')}).join('')+'</div></div>';
  return '<div class="an-det apx">'+placar+'<div class="apx-dois apx-dois2">'+mom+mc+'</div>'+porque+aten+jg+'</div>';
 }
@@ -4024,8 +4067,17 @@ function glossario(){
 }
 
 
+/* 21/12 (Juan): time com menos de 3 pessoas ainda não conta partida; o dono vê o link de convite e o que cada amigo faz */
+function cartaoConvite(c,dono){
+ var cod=ME&&ME.cla&&ME.cla.slug===c.slug&&ME.cla.convite;if(!dono||!cod||c.total>=3)return '';
+ return '<section class="cv-d" aria-labelledby="cv-d-t"><div><h3 id="cv-d-t">Agora chame a galera</h3>'
+  +'<p>As partidas começam a contar quando 3 ou mais do time jogam juntos. Mande o link para os seus amigos:</p>'
+  +'<input id="cv-link" type="text" readonly value="'+esc(SITE+'#/convite/'+cod)+'" aria-label="Link de convite">'
+  +'<div class="cv-b"><button class="btn y sm" type="button" data-acao="cv-msg">Copiar mensagem pronta</button><button class="btn g sm" type="button" data-acao="cv-link">Copiar só o link</button></div><p class="msg" id="msg-cv" role="status"></p></div>'
+  +'<div><h4>O que cada amigo faz</h4><ol><li><b>Abre o link</b> e entra com a Steam.</li><li><b>Liga as partidas</b> no próprio perfil, com dois códigos da Steam. O perfil mostra onde pegar.</li><li><b>Aceita o Ranko como amigo</b> na Steam, para o rating Premier aparecer.</li></ol></div></section>';
+}
 function mensagemConvite(c){
- return 'Entra no painel de CS2 da nossa galera ('+c.nome+')!\n\n1) Abra o link e entre com a Steam:\n'+SITE+'#/convite/'+(c.convite||'')+'\n\n2) No seu perfil, em "Ligar minhas partidas", cole os dois códigos que a Steam mostra (o próprio perfil explica onde pegar). Leva 2 minutos e já puxa as suas últimas partidas (até 8, dos últimos 30 dias).\n\nA senha da Steam nunca passa pelo painel.';
+ return 'Entra no painel de CS2 da nossa galera ('+c.nome+')!\n\n1) Abra o link e entre com a Steam:\n'+SITE+'#/convite/'+(c.convite||'')+'\n\n2) No seu perfil, em "Ligar minhas partidas", cole os dois códigos que a Steam mostra (o próprio perfil explica onde pegar). Leva 2 minutos e já puxa as suas últimas partidas (até 8, dos últimos 30 dias).\n\n3) Aceite o convite de amizade do Ranko na Steam, para o seu rating Premier aparecer.\n\nA senha da Steam nunca passa pelo painel.';
 }
 
 
@@ -4272,11 +4324,18 @@ function telaConvite(cod,meu){
 }
 
 /* ----- criar time ----- */
+/* 21/12 (Juan): quem cria o time já sabe quantas partidas valem para ser destaque (mesmos mínimos do worker) */
+function regraDestaque(){
+ return '<section class="rg-d" aria-labelledby="rg-d-t"><h3 id="rg-d-t">Como alguém vira destaque do time</h3>'
+  +'<p>Só contam as partidas com 3 ou mais do time juntos. Para concorrer, cada um precisa jogar:</p>'
+  +'<dl><div><dt>Semana</dt><dd><b>2</b> partidas</dd></div><div><dt>Mês</dt><dd><b>5</b> partidas</dd></div><div><dt>Season</dt><dd><b>5</b> partidas</dd></div></dl>'
+  +'<p class="rg-n">Se ninguém chegou ao mínimo da semana ou do mês, vale quem já jogou pelo menos 1.</p></section>';
+}
 function telaCriar(){
  setCtx('Criar time');
  if(!SES){view(pagina('<h2>Criar <u>time</u></h2>','<p>Entre com a Steam para criar o seu time.</p>'+loginBtn()));return}
  if(ME&&ME.cla){view(pagina('<h2>Você já tem <u>time</u></h2>','<p>Cada jogador fica em um time só. Para criar outro, saia do time <b>'+esc(ME.cla.nome)+'</b> primeiro, no seu perfil.</p><a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>'));return}
- view(pagina('<h2>Criar <u>time</u></h2>','<p>Escolha um nome. Depois você pode trocar o nome, colocar uma imagem e gerar o link de convite (até 30 membros).</p><div class="campo"><label for="novo-nome">Nome do time</label><input id="novo-nome" type="text" maxlength="30" placeholder="Ex.: Galera do CS" autocomplete="off"></div><button class="btn y" type="button" data-acao="criar">Criar time</button><p class="msg" id="msg-criar"></p>'));
+ view(pagina('<h2>Criar <u>time</u></h2>','<p>Escolha um nome. Depois você pode trocar o nome, colocar uma imagem e gerar o link de convite (até 30 membros).</p><div class="campo"><label for="novo-nome">Nome do time</label><input id="novo-nome" type="text" maxlength="30" placeholder="Ex.: Galera do CS" autocomplete="off"></div><button class="btn y" type="button" data-acao="criar">Criar time</button><p class="msg" id="msg-criar"></p>'+regraDestaque()));
  var i=el('novo-nome');if(i)i.focus();
 }
 
@@ -4415,6 +4474,7 @@ document.addEventListener('click',function(e){
  if(ac==='abrir-opcoes'){abrirOpcoes(b.getAttribute('data-aba')||'geral');return}
  if(ac==='aba'){OPC.aba=b.getAttribute('data-aba');OPC.msg=null;renderOpc();return}
  if(ac==='entrar-codigo'){irParaConvite((el('cod')||{}).value);return}
+ if(ac==='cv-link'||ac==='cv-msg'){var ci=el('cv-link');copiar(ac==='cv-link'?ci.value:mensagemConvite(ME.cla),ci).then(function(){dizer('msg-cv',ac==='cv-link'?'Link copiado.':'Mensagem copiada. Cole no WhatsApp.',true)});return}
  if(ac==='copiar-msg'){var m=el('o-msg');copiar(m.value,m).then(function(){dizer('msg-opc','Mensagem copiada. Cole no WhatsApp.',true)});return}
  if(ac==='copiar'){var i=el('o-link');copiar(i.value,i).then(function(){dizer('msg-opc','Link copiado.',true)});return}
  if(ac==='criar'){
