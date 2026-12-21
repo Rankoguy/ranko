@@ -2818,7 +2818,7 @@ function membroDados(m){
 }
 /* ciclos do time (iguais aos do Worker).
    Até 31/12/2026: semana de sábado 0h a sexta 23h59 e mês do dia 14 ao dia 13, cortados na virada do ano.
-   A partir de 1/1/2027 (17/12): mês do calendário; semanas 1-7, 8-14, 15-21, 22-28 e, se o mês tiver mais de 28 dias, a 5ª do 29 até o fim; a abertura da season corta a semana e o mês. */
+   A partir de 1/1/2027: ver a regra de 21/12 logo abaixo (domingo a sábado). */
 var OFF_BR=3*3600*1000,DIA_MS=86400000,T_CALENDARIO=Date.UTC(2027,0,1,3);
 /* 21/12 (decisão do Juan): a partir de 1/1/2027, semana de domingo a sábado dentro do mês; dia sozinho entra na semana vizinha; a season não corta nada */
 function semanasDoMesBR(y,m){var n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),L=[],s=1;for(var d=1;d<=n;d++)if(new Date(Date.UTC(y,m,d)).getUTCDay()===6||d===n){L.push([s,d]);s=d+1}
@@ -3217,7 +3217,7 @@ function chipMelhorSemana(j){
 function marcarMelhorSemanaVisto(j){var cs=j&&j.ciclos,ult=cs&&cs.semana&&(cs.semana.anteriores||[])[0];if(ult&&ult.carregou)marcarVisto(chaveVisto('semana',j.cla.slug,ult.inicio))}
 /* nos dias sem season: faixa com o campeão da season que fechou */
 function faixaCampeaoSeason(j){
- var cs=j&&j.ciclos;if(!SEASON_FIM||!cs)return '';
+ var cs=j&&j.ciclos;if(!SEASON_FIM||!cs||Date.now()<SEASON_FIM)return ''; /* 21/12: a faixa só aparece depois que a season fecha de verdade */
  if(cs.season_apurando)return '<section class="cs-faixa"><div><small>Season '+(SEASON_N||'')+' encerrada</small><b>Apurando o campeão da season…</b><p>O resultado sai em até 1 hora depois do fechamento.</p></div></section>';
  var s=cs.season;if(!s||s.n!==SEASON_N)return '';
  var x=s.carregou,m=null;if(x)(j.membros||[]).forEach(function(y){if(y.steam64===x.steam64)m=y});
@@ -3228,7 +3228,7 @@ function faixaCampeaoSeason(j){
 }
 function textoRegraCiclos(cs,pro){
  var novo=Date.now()>=T_CALENDARIO;
- return (novo?'O mês segue o calendário e é dividido em 4 ou 5 semanas: do dia 1 ao 7, do 8 ao 14, do 15 ao 21, do 22 ao 28 e do 29 até o fim do mês. O mês sempre fecha junto com uma semana.':'Até 31/12, a semana vai de sábado 0h até sexta 23h59 e o mês vai do dia 14 até 31/12. A partir de 1º de janeiro, o mês segue o calendário, dividido em 4 ou 5 semanas.')
+ return (novo?'O mês segue o calendário, do dia 1 ao último dia. A semana vai de domingo a sábado, sempre dentro do mês. O mês sempre fecha junto com uma semana.':'Até 31/12, a semana vai de sábado 0h até sexta 23h59 e o mês vai do dia 14 até 31/12. A partir de 1º de janeiro, o mês segue o calendário, dividido em 4 ou 5 semanas.')
   +' Quando fecham, ficam como destaques quem liderava o Pódio (carregou)'+(pro?'':' e o Alastro (alastrou)')+' naquele momento, contando só partidas do time: na semana, com 2 partidas ou mais; no mês, com 5 ou mais. Se ninguém chegou a esse número, vale quem jogou.';
 }
 function desenharFechamento(j){
