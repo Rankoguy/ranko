@@ -1700,6 +1700,46 @@ nav>a.on{border-radius:var(--r-sm)}
 .pl2-vir{top:-16px}
 .pl2-n{white-space:nowrap}
 @media(max-width:640px){.pl2{gap:8px;padding-top:22px}.pl2 b{font-size:38px}.pl2-n{font-size:13px;min-width:0}.pl2 .apx-virada{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:12px}}
+/* 21/12 (Juan): blocos dos planos pagos aparecem borrados para quem não assina */
+.tv-sec{position:relative}
+.tv-sec>:not(.tv-card){filter:blur(7px) grayscale(.5);opacity:.5;pointer-events:none;user-select:none}
+.tv-borrado{max-height:560px;overflow:hidden;filter:blur(7px) grayscale(.5);opacity:.5;pointer-events:none;user-select:none}
+.tv-card{position:absolute;left:50%;top:clamp(150px,50%,300px);transform:translate(-50%,-50%);z-index:3;width:min(460px,calc(100% - 32px));padding:22px 24px;border-radius:var(--r-lg);background:var(--panel);border:1px solid rgba(var(--t-rgb),.55);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.tv-card .tv-k{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);color:var(--t-text);margin-bottom:8px}
+.tv-card .tv-k .ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.tv-card>b{display:block;font:800 18px/1.25 var(--disp);margin-bottom:10px}
+.tv-card ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.tv-card li+li{margin-top:5px}
+.tv-card li b{color:var(--text)}
+.tv-bt[disabled]{opacity:.7;cursor:not-allowed}
+.tv-an{display:grid;gap:12px}
+.tv-pl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.tv-pl .tv-placar{font:800 22px var(--disp)}
+.tv-pl small{color:var(--muted)}
+.tv-rr{display:grid;gap:8px}
+.tv-rr-k{font:700 13px var(--body);color:var(--muted)}
+.tv-rr-l{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tv-r{width:26px;height:26px;display:inline-grid;place-items:center;border-radius:6px;font:700 11px var(--body)}
+.tv-r.g{background:rgba(var(--ct-rgb),.22);color:var(--ct-text)}
+.tv-r.p{background:rgba(var(--red-rgb),.2);color:var(--red-text)}
+.tv-r.x{background:rgba(var(--w),.08);color:var(--muted)}
+.tv-rr-meio{width:2px;height:22px;margin:0 6px;background:var(--line2)}
+.tv-cxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tv-cx{padding:12px 14px;border-radius:var(--r-md,12px);border:1px solid var(--line2);background:rgba(var(--w),.03)}
+.tv-cx small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.tv-cx b .ic{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2}
+.tv-msg:not([hidden]){display:block;margin-top:10px;color:var(--muted);font-size:12.5px}
+@media(max-width:640px){.tv-cxs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tv-an-b{min-height:460px;border-radius:var(--r-lg);overflow:hidden}
+.tv-ind{min-height:380px;margin-top:10px}
+.tv-ind-am{display:grid;gap:14px;padding:6px 0}
+.tv-ind-am>div{display:flex;gap:10px;align-items:baseline}
+.tv-ind-am b{font:800 28px var(--disp)}
+.tv-ind-am ol{margin:0;padding-left:20px;line-height:1.9}
+#me-abas a.aba-trava{opacity:.55}
+#me-abas a.aba-trava .ic{width:14px;height:14px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2}
+.an-bt.trav{opacity:.6}
+.an-bt.trav .ic{width:13px;height:13px;margin-right:5px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2}
 /* indicador do período (17/12) */
 .semana.kick-ic{padding:8px 14px 8px 12px;gap:10px;max-width:100%}
 .semana.kick-ic::before{display:none}
@@ -1914,7 +1954,7 @@ body:not(.modo-pro) #ranking{display:none}
 .sp-alas{--c:var(--red);position:relative;overflow:hidden;border-color:rgba(var(--red-rgb),.6)!important}
 .sp-camp{--c:var(--t)}
 .sp-alas .sp-k,.sp-alas .sp-b{position:relative;z-index:1}
-.fx{position:absolute;pointer-events:none;z-index:0}
+.sp-alas .fx{position:absolute;pointer-events:none;z-index:0} /* 21/12: só as animações do Alastrou; .fx sozinho quebrava a seção Minhas funções */
 /* ideia 1: raio que pisca */
 .fx-raio{right:-6px;top:-10px;width:110px;height:180px;fill:rgba(var(--red-rgb),.22);filter:drop-shadow(0 0 10px rgba(var(--red-rgb),.6));animation:raio-pisca 4s steps(1) infinite}
 @keyframes raio-pisca{0%,86%,92%,100%{opacity:.55}88%,94%{opacity:1;fill:rgba(var(--red-rgb),.45)}}
@@ -3038,7 +3078,7 @@ function rotear(manter){
 /* ----- abas do perfil e do time (troca o conteúdo em vez de rolar a página) ----- */
 var PAG=null;
 var ABA_CLA={geral:['painel','fechamento','visao','ranking','conquistas','steam'],partidas:['partidas'],mapas:['mapas'],alastro:['zoeira'],podio:['podio'],pro:['pro']};
-function abasCla(){return proOn()?[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['pro','Analyst',7,1]]:[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['podio','Pódio',3],['alastro','Alastro',3]]}
+function abasCla(){return proOn()?[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['pro','Analyst',7,1]]:[['geral','Visão geral',1],['partidas','Partidas',6],['podio','Pódio',3],['alastro','Alastro',3]]} /* 21/12 (Juan): Mapas e funções passou para o Pro */
 function navAbas(id,base,lista){return '<nav class="abas fichas" id="'+id+'" aria-label="Seções">'+lista.map(function(a){return '<a href="'+base+'/'+a[0]+'" data-aba="'+a[0]+'"'+(a[3]?' class="f-pro"':'')+'>'+(a[3]?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>':'')+(ABA_CURTA[a[1]]?'<span class="ab-l">'+esc(a[1])+'</span><span class="ab-c" aria-hidden="true">'+esc(ABA_CURTA[a[1]])+'</span>':esc(a[1]))+'</a>'}).join('')+'</nav>'}
 /* 19/12: no celular, nomes curtos para as abas caberem sem cortar o "Alastro" */
 var ABA_CURTA={'Visão geral':'Geral'}; /* 21/12 (Juan): Coach passa a fazer parte do Analyst; a aba se chama só Analyst */
@@ -3304,7 +3344,7 @@ function carregarAnalise(slug){
  ANL=null;
  chamar('GET','/cla/'+encodeURIComponent(slug)+'/analise',undefined,true).then(function(r){
   ANL=r.ok?r.j:{pro:null};
-  desenharAnalise();desenharPartidasTime();desenharVG();
+  desenharAnalise();desenharPartidasTime();desenharVG();travarMapas();
  });
 }
 /* ===== Visão geral por período (19/12, decisão do Juan) =====
@@ -3496,7 +3536,7 @@ function desenharVG(){
    if(P.k==='season'){var SS=VS.slice().sort(function(a,b){return b.t-a.t});VS=SS.slice(0,20);VA=SS.length>20?SS.slice(20,40):null}
    if(!VS.length)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="vg-box vg-vazio">Nenhuma partida analisada '+P.nesta+' ainda. A análise aparece a partir da primeira partida do time analisada no período.</div></div>';
    else h+='<div class="vg-bl">'+vgProHTML(P,VS,VA&&VA.length?VA:null)+'</div>'}
-  else if(ANL&&ANL.pro===false)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="vg-box vg-vazio">A análise de cada partida faz parte do Time Pro.</div></div>';
+  else if(ANL&&ANL.pro===false)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="vg-box vg-vazio">A análise do período faz parte do Ranko Time.</div></div>';
  }
  box.innerHTML=h;
 }
@@ -3517,7 +3557,7 @@ function desenharPartidasTime(){
   if(!L.length){box.innerHTML='<div class="vazio">Nenhuma partida do time ainda. Quando '+mn+' ou mais de vocês jogarem a mesma partida, ela aparece aqui sozinha.</div>';return}
  var temAn=ANL&&ANL.pro!==null&&ANL.pro!==undefined;
  box.innerHTML='<div class="hist-w"><table class="hist"><thead><tr><th>Data</th><th>Mapa</th><th>Resultado</th><th>Quem jogou (abates / mortes)</th>'+(temAn?'<th>Analyst</th>':'')+'</tr></thead><tbody>'
-  +L.map(function(m){var d=new Date(m.t);
+  +L.map(function(m,ix){var d=new Date(m.t);
    var dt=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);
    var res=m.w==null?'<span class="res">–</span>':m.w?'<span class="res v">Vitória</span>':'<span class="res d">Derrota</span>';
    var q=(m.jogadores||[]).slice().sort(function(a,b){return (b.k||0)-(a.k||0)}).map(function(x){var o={steam64:x.steam64,apelido:x.nome||'?',avatar:x.avatar};return '<span class="pj">'+av(o,'sm')+esc(x.nome||'?')+' <b>'+(x.k==null?'–':x.k)+' / '+(x.d==null?'–':x.d)+'</b></span>'}).join('');
@@ -3528,7 +3568,7 @@ function desenharPartidasTime(){
    var abre=m.p?' class="pt-lk" data-ir="#/partida/'+m.p+'/'+foco+(PT.slug?'/cla/'+encodeURIComponent(PT.slug):'')+'" tabindex="0" title="Ver a partida"':'';
    var an=analiseDe(m.t),cel='',det='';
    if(temAn){
-    if(!ANL.pro)cel='<td><button type="button" class="an-bt trav" data-acao="an-travado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg>Pro</button></td>';
+    if(!ANL.pro){cel='<td><button type="button" class="an-bt trav" data-acao="an-travado" data-i="'+ix+'" aria-expanded="false">'+CADEADO+'Ver análise</button></td>';det='<tr class="an-linha" id="an-t'+ix+'" hidden><td colspan="5">'+analiseTravada(m)+'</td></tr>'}
     else if(an)cel='<td><button type="button" class="an-bt" data-acao="an-abrir" data-i="'+an.i+'" aria-expanded="false">Ver análise</button></td>';
     else cel='<td class="an-sem">sem análise</td>';
     if(an)det='<tr class="an-linha" id="an-d'+an.i+'" hidden><td colspan="5">'+(m.md==='c'?'<p class="an-modo"><span class="pt-modo">Competitivo '+info(textoModoComp())+'</span> Esta partida não é do Premier.</p>':'')+htmlAnalisePartida(an.v,{time:true})+'</td></tr>';
@@ -3536,7 +3576,6 @@ function desenharPartidasTime(){
    return '<tr'+abre+'><td>'+dt+'</td><td>'+esc(nomeMapa(m.mapa))+seloModo(m)+(m.p?' <span class="pt-seta" aria-hidden="true">'+ic('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</td><td>'+res+'</td><td class="qj">'+q+'</td>'+cel+'</tr>'+det}).join('')
   +'</tbody></table></div>'
   +(LT.length>L.length?'<button type="button" class="vg-mais pt-mais" data-acao="pt-mais">Mostrar mais partidas ('+(LT.length-L.length)+' restantes)</button>':'')
-  +(temAn&&!ANL.pro?'<div class="an-aviso" id="an-aviso" hidden><b>A análise de cada partida faz parte do Time Pro.</b> Ela mostra round a round por que o time ganhou ou perdeu. <button type="button" class="btn g sm" data-mt="pro">Conhecer o Time Pro</button></div>':'')
   +'<p class="pj-n">Partidas em que '+mn+' ou mais do time jogaram juntos. "Complete" é quem jogou com vocês sem ser do time. Clique numa partida para ver os 10 jogadores (só nas partidas lidas a partir de 12/11).'+(temAn&&ANL.pro?' A análise só existe para partidas lidas depois que o Analyst foi ligado.':'')+'</p>';
  [].forEach.call(box.querySelectorAll('tr.pt-lk'),function(tr){
   var ir=function(){location.hash=tr.getAttribute('data-ir')};
@@ -3547,6 +3586,18 @@ function desenharPartidasTime(){
 /* 21/12 (decisão do Juan): só o Premier pontua; o competitivo com o time fica visível, com a análise, mas não conta */
 function textoModoComp(){return 'Partida do modo Competitivo. Partidas de patente com o time ficam visíveis aqui, com a análise, porque fazem parte da história do time. '+(PT&&PT.sp?'Elas não contam pontos':'A partir da Season 6, elas não vão contar pontos')+' no Pódio, no Alastro nem nos rankings, porque no Competitivo o adversário costuma ser mais fácil que no Premier.'}
 function seloModo(m){if(!m||m.md!=='c')return '';return ' <span class="pt-modo">Competitivo '+info(textoModoComp())+'</span>'}
+function analiseTravada(m){
+ var pl=m.pl?m.pl[0]+' a '+m.pl[1]:'',res=m.w==null?'':m.w?'Vitória':'Derrota',meio=m.meio?' · 1º tempo '+m.meio[0]+' a '+m.meio[1]:'';
+ /* round a round real (vem do servidor mesmo sem o plano): 1 = o time venceu, 0 = perdeu */
+ var rr=null;((ANL&&ANL.rr)||[]).forEach(function(x){if(Math.abs(x.t-m.t)<120000)rr=x.r});
+ var tira=rr?'<div class="tv-rr"><span class="tv-rr-k">Round a round</span><div class="tv-rr-l">'+rr.split('').map(function(c,i){return (i===12?'<i class="tv-rr-meio" aria-hidden="true"></i>':'')+'<span class="tv-r '+(c==='1'?'g':c==='0'?'p':'x')+'" title="Round '+(i+1)+(c==='1'?': venceram':c==='0'?': perderam':'')+'">'+(i+1)+'</span>'}).join('')+'</div></div>':'';
+ var cx=['Pistols vencidos','Armados vencidos','Forçados vencidos','Anti-eco vencidos'].map(function(t){return '<div class="tv-cx"><small>'+t+'</small><b>'+CADEADO+'</b></div>'}).join('');
+ var amostra='';try{amostra=htmlAnalisePartida(AMOSTRA_AN,{time:true})}catch(e){amostra=''}
+ return '<div class="tv-an"><div class="tv-pl"><b>'+esc(nomeMapa(m.mapa))+'</b> '+(res?'<span class="res '+(m.w?'v':'d')+'">'+res+'</span> ':'')+'<span class="tv-placar">'+pl+'</span><small>'+meio+'</small></div>'
+  +tira+'<div class="tv-cxs">'+cx+'</div>'
+  +'<div class="tv-sec tv-an-b"><div class="tv-borrado" aria-hidden="true">'+amostra+'</div>'
+  +cartaoTrava('Na análise desta partida, o time veria:',['<b>Momentos-chave:</b> pistols vencidos (TR e CT), anti-eco, primeiro armado, o forçado do adversário que vocês seguraram e em que round','<b>Por que o time ganhou ou perdeu</b>, em poucas frases','<b>Pontos de atenção:</b> falta de trade, first kills sofridas, pouco impacto com as granadas','<b>A compra de cada round</b> e o desempenho de cada jogador'],'Time','R$ 20/mês')+'</div></div>';
+}
 function chipRound(r,j){
  var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:'?'};
  var t=['Round '+r.n+' ('+(r.l.nos==='T'?'TR':'CT')+')',r.v==='nos'?'vitória':r.v==='eles'?'derrota':'sem resultado'];
@@ -4127,7 +4178,7 @@ function analiseDoTimeNaPartida(box,cla,pa,meu){
   if(r.j.pro===false){
    box.className='dx-an trava';
    box.innerHTML=h+'<div class="bl">O que decidiu a partida, round a round. Os primeiros duelos, as mortes sem troca, os clutches e a vantagem que escapou.</div>'
-    +'<div class="dx-lock"><b>Análise com o Time Pro</b><span>Veja por que o time ganhou ou perdeu, round a round.</span><a class="btn y sm" href="#/cla/'+encodeURIComponent(cla)+'">Ver o Time Pro</a></div>';
+    +'<div class="dx-lock"><b>Análise com o Ranko Time</b><span>Veja por que o time ganhou ou perdeu, round a round.</span><a class="btn y sm" href="#/cla/'+encodeURIComponent(cla)+'">Ver o Time Pro</a></div>';
    return;
   }
   var v=null;(r.j.partidas||[]).forEach(function(x){if(!v&&Math.abs(x.t-pa.t)<120000)v=x});
@@ -4354,7 +4405,8 @@ document.addEventListener('click',function(e){
  var b=e.target.closest('[data-acao]');if(!b)return;
  var ac=b.getAttribute('data-acao');
  if(ac==='an-abrir'){var di=el('an-d'+b.getAttribute('data-i'));if(di){var ab=di.hasAttribute('hidden');if(ab)di.removeAttribute('hidden');else di.setAttribute('hidden','');b.setAttribute('aria-expanded',String(ab));b.textContent=ab?'Fechar análise':'Ver análise'}return}
- if(ac==='an-travado'){var av2=el('an-aviso');if(av2){av2.removeAttribute('hidden');av2.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+ if(ac==='assinar'){var ms=b.parentNode.querySelector('.tv-msg');if(ms)ms.removeAttribute('hidden');return} /* 21/12: enquanto a cobrança não existe */
+ if(ac==='an-travado'){var dt=el('an-t'+b.getAttribute('data-i'));if(dt){var ab2=dt.hasAttribute('hidden');if(ab2)dt.removeAttribute('hidden');else dt.setAttribute('hidden','');b.setAttribute('aria-expanded',String(ab2))}return} /* 21/12: abre a prévia borrada da análise */
  if(ac==='periodo'){PER=b.getAttribute('data-v');posInit();return}
  if(ac==='vg-linha'){VG_LINHA_ABERTA=!VG_LINHA_ABERTA;desenharVG();return}
  if(ac==='pt-mais'){PT_MOSTRA+=30;desenharPartidasTime();return}
@@ -4727,12 +4779,18 @@ function montarIndividual(){
  chamar('GET','/eu/individual',undefined,true).then(function(r){
   if(el('ind-sec')!==box)return;
   if(!r.ok){box.innerHTML='<h4>Plano individual</h4><p class="note" style="margin:0">'+esc(r.j.erro||'Não consegui carregar agora.')+' <button type="button" class="btn-retry" data-retry>Tentar de novo</button></p>';return}
-  IND.dados=r.j;IND.edit=false;indDesenhar();
+  IND.dados=r.j;IND.edit=false;indDesenhar();marcarAbaPlano();
  });
 }
+function indAmostra(){return '<div class="tv-ind-am"><div><small>Meta</small><b>28.000</b><span>até o fim da season</span></div><div><small>Hoje</small><b>45 min</b><span>de treino</span></div>'
+ +'<ol><li><b>Aquecimento</b> 10 min de deathmatch</li><li><b>Mira</b> 10 min de mapa de spray</li><li><b>Utilitária</b> 15 min de smokes e flashes da Mirage</li><li><b>Jogar</b> 1 partida de Premier com foco em trade</li></ol></div>'}
+/* 21/12: a aba Plano individual fica apagada para quem não assina */
+function marcarAbaPlano(){var a=document.querySelector('#me-abas a[data-aba="plano"]');if(!a||a._tv)return;a._tv=1;
+ var f=function(d){if(d&&!d.pro){a.classList.add('aba-trava');a.insertAdjacentHTML('afterbegin',CADEADO)}};
+ if(IND.dados)f(IND.dados);else chamar('GET','/eu/individual',undefined,true).then(function(r){if(r.ok){IND.dados=IND.dados||r.j;f(r.j)}})}
 function indDesenhar(){
  var box=el('ind-sec'),d=IND.dados;if(!box||!d)return;
- if(!d.pro){box.innerHTML='<h4>Plano individual</h4><p class="note" style="margin:0 0 6px">Uma rotina de treino montada com o seu objetivo, o seu tempo livre e os pontos fracos das suas partidas.</p><p class="note" style="margin:0">Ainda está em teste e é liberado manualmente, conta por conta.</p>';return}
+ if(!d.pro){box.innerHTML='<h4>Plano individual</h4><div class="tv-sec tv-ind"><div class="tv-borrado" aria-hidden="true">'+indAmostra()+'</div>'+cartaoTrava('Assine o Ranko Up para ter a sua meta e a sua rotina de treino',['Uma meta de rating com prazo, do seu rating de hoje até onde você quer chegar','Uma rotina montada pelo seu tempo livre de cada dia','Treinos escolhidos pelos pontos fracos das suas partidas','A rotina se atualiza sozinha a cada partida nova'],'Up','R$ 15/mês')+'</div>';return} /* 21/12: aba bloqueada com prévia */
  if(d.perfil&&d.rotina&&!IND.edit)box.innerHTML=indResumo(d);
  else{box.innerHTML=indForm(d);indAtualizar()}
 }
@@ -4902,8 +4960,35 @@ function ratingSomas(m){
  var R=m.r;if(!R)return null;
  return (m.k/R/0.679+0.7*((R-m.d)/R/0.317)+(m.m1+4*m.m2+9*m.m3+16*m.m4+25*m.m5)/R/1.277)/2.7;
 }
+/* 21/12 (Juan): o que é do Ranko Time aparece borrado para quem não assina, com o que ele ganharia */
+var AMOSTRA_AN={"t":1798005600000,"mapa":"de_anubis","n":19,"placar":{"nos":13,"eles":6},"venceu":true,"coletivo":{"nos":{"aberturas_positivas":11,"aberturas_negativas":8,"venceu_apos_abertura_positiva":0,"venceu_apos_abertura_negativa":0,"mortes_tradaveis":53,"mortes_sem_trade":38,"mortes_trocadas":15,"vantagens_desperdicadas":0,"clutches":2,"clutches_ganhos":1},"eles":{"aberturas_positivas":8,"aberturas_negativas":11,"mortes_tradaveis":53,"mortes_trocadas":16,"mortes_sem_trade":38}},"lados":{"T":{"g":8,"n":12},"CT":{"g":5,"n":7}},"pistolas":{"g":1,"n":2},"jogadores":[],"rounds":[{"n":1,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"pistola","eles":"pistola"},"pi":true,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":2,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":3,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"forcado"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":4,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"meia","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":5,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"eco","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":6,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"eco","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":7,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":8,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"forcado"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":9,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":10,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":11,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":12,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"heroi"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":13,"v":"eles","l":{"nos":"CT","eles":"T"},"c":{"nos":"pistola","eles":"pistola"},"pi":true,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":14,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"forcado","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":15,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":16,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"full","eles":"meia"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":17,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"meia","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":18,"v":"eles","l":{"nos":"CT","eles":"T"},"c":{"nos":"meia","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":19,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"eco","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]}],"erros":[{"id":"trade","titulo":"Falta de trade","peso":0.4339622641509433,"texto":"38 de 53 mortes ficaram sem troca."}],"relatorio":[]};
+var CADEADO='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg>';
+/* 21/12 (Juan): planos Ranko Up (individual, R$ 15), Ranko Time (R$ 20) e Ranko Full (os dois, R$ 25) */
+function cartaoTrava(tit,itens,plano,preco){return '<div class="tv-card"><span class="tv-k">'+CADEADO+'<span>Ranko '+plano+'&nbsp;·&nbsp;'+preco+'</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button" class="btn y sm tv-bt" data-acao="assinar">Assinar</button><small class="tv-msg" hidden>A assinatura abre junto com os planos. Avisamos por aqui.</small></div>'}
+/* 21/12 (Juan): sem o Ranko Time, Mapas e funções mostra jogadores e números de exemplo, nunca os do time.
+   Assim, tirar o borrado pelo navegador não revela nada: os dados reais só aparecem quando o worker confirma o plano. */
+var MAPAS_J=null;
+function amostraMapas(){
+ var fs=[['entry','primeiro'],['suporte','flasher'],['lurker','paciente'],['awp','passivo'],['igl','']];
+ return fs.map(function(f,i){
+  var mp={};MAPAS.forEach(function(x,k){var n=4+((i*3+k*5)%9),r=n*21,a=(i+k)%4;
+   mp[x[0]]={n:n,r:r,k:Math.round(r*(0.62+a*0.04)),d:Math.round(r*(0.66-a*0.02)),dmg:r*(70+a*6),w1:Math.round(n*1.4),wn:n*3,m1:Math.round(r*0.14),m2:Math.round(r*0.05),m3:Math.round(r*0.015),m4:0,m5:0}});
+  return {nome:'Jogador '+(i+1),avatar:'',dados:{mapas:mp},funcao:{tr:f[0],sub:f[1],conf:[MAPAS[i%7][0]],evit:[MAPAS[(i+3)%7][0]]}};
+ });
+}
+function travarMapas(){
+ var box=el('mapas');if(!box)return;
+ var real=!!(ANL&&ANL.pro===true);
+ if(MAPAS_J&&box.getAttribute('data-real')!==String(real)){montarMapas(MAPAS_J);return}
+ var trava=!real;
+ box.classList.toggle('tv-sec',!!trava);
+ var c=box.querySelector(':scope>.tv-card');if(c)c.remove();
+ if(trava)box.insertAdjacentHTML('beforeend',cartaoTrava('Mapas e funções fazem parte do Ranko Time',['Quais mapas o time deve picar e quais evitar','O desempenho de cada um em cada mapa','Como o time se organiza: funções de TR e posições de CT por mapa'],'Time','R$ 20/mês'));
+}
 function montarMapas(j){
  var box=el('mapas');if(!box)return;
+ MAPAS_J=j;var real=!!(ANL&&ANL.pro===true);box.setAttribute('data-real',String(real));
+ if(!real)j={membros:amostraMapas()};
  var ms=j.membros||[],tot=ms.length;
  var nome=function(m){return esc((m.nome||'Jogador').slice(0,14))};
  var foto=function(m){var n=(m.nome||'Jogador');return '<span class="fa" role="img" aria-label="'+esc(n)+'" title="'+esc(n)+'">'+av({avatar:m.avatar,apelido:n},'m')+'</span>'};
@@ -4947,6 +5032,7 @@ function montarMapas(j){
   var l=porF[k]||[];
   return '<div class="comp-c'+(l.length?'':' vz')+'"><small>'+TR_F[k][0]+'</small>'+(l.length?'<div class="fps">'+l.map(function(m){var sb=m.funcao.sub&&TR_F[k][1][m.funcao.sub]?TR_F[k][1][m.funcao.sub]:'';return '<span class="fp">'+foto(m)+(sb?'<em>'+esc(sb)+'</em>':'')+'</span>'}).join('')+'</div>':'<b>–</b>')+'</div>';
  }).join('');
+ setTimeout(travarMapas,0);
  box.innerHTML='<div class="sh menor"><div><h2>Mapas e funções</h2><p>Quais mapas picar e como o time se organiza.</p></div></div>'
   +'<div class="dr-sec wide" style="padding:0"><div class="hist-w"><table class="hist mapas-t"><thead><tr><th>Mapa</th><th>Partidas</th><th>Vitórias</th><th>Rating</th><th>Conforto</th><th>Evitam</th><th>CT</th></tr></thead><tbody>'+corpo+'</tbody></table></div>'
   +(ord.length<4?'<p class="note" style="margin:10px 0 0">Ainda faltam dados e marcações para sugerir mapas.</p>':'')+'</div>'
@@ -4976,88 +5062,6 @@ function montarMapas(j){
 
 document.addEventListener('click',function(e){if(e.target.closest('[data-retry]')){e.preventDefault();location.reload()}if(e.target.closest('[data-pular]')){var m=el('inicio');if(m){m.setAttribute('tabindex','-1');m.focus()}}});
 </script>
-<script>
-/* =====================================================================
-   SIMULADOR DE PLANOS (21/12, pedido do Juan): só liga com ?planos na URL.
-   Usa os dados reais da sessão; não muda nada para quem não usa o parâmetro.
-   Cada bloco recebe um plano mínimo; a vista escolhida trava o que não está incluído.
-   ===================================================================== */
-(function(){
- if(!/[?&]planos\b/.test(location.search))return;
- var PL={g:{n:'Grátis',p:'R$ 0'},i:{n:'Individual',p:'R$ 15'},t:{n:'Time',p:'R$ 20'},it:{n:'Individual + Time',p:'R$ 25'}};
- function sec(txt){return function(){return [].filter.call(document.querySelectorAll('.pagina-perfil .dr-sec'),function(s){var h=s.querySelector('h4');return h&&h.textContent.trim().indexOf(txt)===0})}}
- function abaPerfil(txt){return function(){var a=document.querySelector('#me-abas a.on');if(!a||a.textContent.trim()!==txt)return [];return [].slice.call(document.querySelectorAll('.pagina-perfil .aba-p'))}}
- function vg(txt){return function(){return [].filter.call(document.querySelectorAll('#visao .vg-bl'),function(b){var h=b.querySelector('h2,h3,.vg-h');return h&&h.textContent.trim().indexOf(txt)===0})}}
- function q(s){return function(){return [].slice.call(document.querySelectorAll(s))}}
- var F=[
-  ['Perfil','pf-jogo','Perfil de jogo (gráfico)','g',sec('Perfil de jogo')],
-  ['Perfil','pf-num','Números (rating, K/D, ADR…)','g',sec('Números')],
-  ['Perfil','pf-pontos','Pontos fortes e a melhorar (com dicas)','g',sec('Pontos fortes')],
-  ['Perfil','pf-conq','Conquistas','g',sec('Conquistas')],
-  ['Perfil','pf-evo','Evolução do rating','g',sec('Evolução do rating')],
-  ['Perfil','pf-mira','Como a sua Mira é calculada','i',sec('Como a sua Mira')],
-  ['Perfil','pf-ver','O que já é possível ver no seu jogo','i',sec('O que já é possível ver')],
-  ['Perfil','pf-part','Aba Partidas (histórico pessoal)','g',abaPerfil('Partidas')],
-  ['Perfil','pf-func','Aba Minhas funções','g',abaPerfil('Minhas funções')],
-  ['Perfil','pf-plano','Aba Plano individual (rotina de treino)','i',abaPerfil('Plano individual')],
-  ['Time','tm-dest','Destaques do período (carregou, alastrou, fechamento)','g',q('#painel')],
-  ['Time','tm-res','Visão geral: Resenha','g',vg('Resenha')],
-  ['Time','tm-vgp','Visão geral: Partidas e mapas','g',vg('Partidas')],
-  ['Time','tm-ana','Visão geral: Análise (rounds por compra, padrões, mapa a mapa)','t',vg('Análise')],
-  ['Time','tm-rank','Ranking por rating','t',q('#ranking')],
-  ['Time','tm-hist','Aba Partidas (histórico do time)','g',q('#partidas')],
-  ['Time','tm-anp','Análise de cada partida (botão Ver análise)','t',q('#partidas .an-bt, #partidas .an-linha')],
-  ['Time','tm-mapas','Aba Mapas e funções','g',q('#mapas')],
-  ['Time','tm-podio','Aba Pódio','g',q('#podio')],
-  ['Time','tm-alas','Aba Alastro','g',q('#zoeira')],
-  ['Time','tm-analyst','Aba Analyst (panorama do time)','t',q('#pro')]
- ];
- var CH='ranko_sim_planos';
- var D={};try{D=JSON.parse(localStorage.getItem(CH)||'{}')}catch(e){}
- var VISTA=D.__vista||'g',AJ=false;
- function nivel(id,pad){return D[id]||pad}
- function salvar(){D.__vista=VISTA;try{localStorage.setItem(CH,JSON.stringify(D))}catch(e){}}
- function inclui(vista,n){return n==='g'||vista===n||vista==='it'&&(n==='i'||n==='t')}
- var css=document.createElement('style');
- css.textContent='.sim-trava{position:relative!important}.sim-trava>*{filter:blur(6px) grayscale(.6);opacity:.45;pointer-events:none;user-select:none}'
- +'.sim-trava::after{content:attr(data-sim);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:var(--panel,#1b1c20);color:var(--text,#eee);border:1px solid var(--t,#f5c518);border-radius:999px;padding:8px 16px;font:700 13px var(--body,sans-serif);white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.4)}'
- +'#sim-p{position:fixed;right:16px;bottom:16px;z-index:9999;width:340px;max-height:78vh;display:flex;flex-direction:column;background:var(--panel,#16171b);color:var(--text,#eee);border:1px solid var(--line2,#333);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.5);font:13px var(--body,sans-serif)}'
- +'#sim-p.min .sim-corpo{display:none}#sim-p header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line,#2a2a2a)}#sim-p header b{font-size:14px}'
- +'#sim-p .sim-vistas{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 14px}#sim-p .sim-vistas button{border:1px solid var(--line2,#333);background:transparent;color:inherit;border-radius:10px;padding:8px;font:600 12.5px var(--body,sans-serif);cursor:pointer;text-align:left}#sim-p .sim-vistas button.on{background:var(--t,#f5c518);color:var(--t-on,#111);border-color:var(--t,#f5c518)}#sim-p .sim-vistas small{display:block;font-weight:500;opacity:.8}'
- +'#sim-p .sim-lista{overflow:auto;padding:0 14px 8px}#sim-p .sim-aj{margin:0 14px 10px;border:1px dashed var(--line2,#444);background:transparent;color:inherit;border-radius:10px;padding:8px;cursor:pointer;font:600 12.5px var(--body,sans-serif)}#sim-p .sim-g{margin:10px 0 4px;font-weight:700;opacity:.7}#sim-p .sim-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line,#262626)}#sim-p .sim-l span{flex:1}'
- +'#sim-p select{background:var(--bg,#0e0f12);color:inherit;border:1px solid var(--line2,#333);border-radius:8px;padding:4px 6px;font:12px var(--body,sans-serif)}#sim-p footer{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line,#2a2a2a)}#sim-p footer button{flex:1;border:1px solid var(--line2,#333);background:transparent;color:inherit;border-radius:10px;padding:8px;cursor:pointer;font:600 12.5px var(--body,sans-serif)}';
- document.head.appendChild(css);
- function painel(){
-  var p=document.getElementById('sim-p');if(!p){p=document.createElement('div');p.id='sim-p';document.body.appendChild(p)}
-  var g='';
-  p.innerHTML='<header><b>Simulador de planos</b><button type="button" data-sim="min" style="background:none;border:0;color:inherit;cursor:pointer;font-size:16px" aria-label="Recolher">▾</button></header><div class="sim-corpo">'
-   +'<div class="sim-vistas">'+['g','i','t','it'].map(function(k){return '<button type="button" data-sim="vista" data-k="'+k+'" class="'+(k===VISTA?'on':'')+'">'+PL[k].n+'<small>'+PL[k].p+'</small></button>'}).join('')+'</div>'
-   +'<button type="button" data-sim="ajustar" class="sim-aj">'+(AJ?'Esconder a lista de blocos':'Ajustar o que entra em cada plano')+'</button><div class="sim-lista"'+(AJ?'':' hidden')+'>'+F.map(function(f){var s=(f[0]!==g?'<div class="sim-g">'+f[0]+'</div>':'');g=f[0];var n=nivel(f[1],f[3]);
-     return s+'<div class="sim-l"><span>'+f[2]+'</span><select data-sim="nivel" data-id="'+f[1]+'">'+['g','i','t'].map(function(k){return '<option value="'+k+'"'+(k===n?' selected':'')+'>'+(k==='g'?'Grátis':k==='i'?'Individual':'Time')+'</option>'}).join('')+'</select></div>'}).join('')+'</div>'
-   +'<footer><button type="button" data-sim="copiar">Copiar decisões</button><button type="button" data-sim="zerar">Voltar ao padrão</button></footer></div>';
- }
- var tm=null;
- function aplicar(){
-  F.forEach(function(f){
-   var n=nivel(f[1],f[3]),trava=!inclui(VISTA,n);
-   var els=[];try{els=f[4]()}catch(e){}
-   els.forEach(function(e){if(trava){e.classList.add('sim-trava');var w=e.offsetWidth||0;e.setAttribute('data-sim',w<260?'🔒 '+(n==='i'?'R$ 15':'R$ 20'):'🔒 Plano '+(n==='i'?'Individual · R$ 15':'Time · R$ 20')+(w>560?' (ou Individual + Time · R$ 25)':''))}else{e.classList.remove('sim-trava');e.removeAttribute('data-sim')}});
-  });
- }
- function depois(){clearTimeout(tm);tm=setTimeout(aplicar,120)}
- document.addEventListener('click',function(e){
-  var b=e.target.closest('#sim-p [data-sim]');if(!b)return;var a=b.getAttribute('data-sim');
-  if(a==='vista'){VISTA=b.getAttribute('data-k');salvar();painel();aplicar()}
-  else if(a==='min'){document.getElementById('sim-p').classList.toggle('min')}
-  else if(a==='ajustar'){AJ=!AJ;painel()}
-  else if(a==='zerar'){D={};salvar();painel();aplicar()}
-  else if(a==='copiar'){var t='Decisões dos planos (Ranko):\n'+F.map(function(f){var n=nivel(f[1],f[3]);return '- '+f[0]+' | '+f[2]+': '+(n==='g'?'Grátis':n==='i'?'Individual (R$ 15)':'Time (R$ 20)')}).join('\n');
-   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar decisões'},1500)}).catch(function(){prompt('Copie o texto:',t)})}
- });
- document.addEventListener('change',function(e){var s=e.target.closest('#sim-p select[data-sim="nivel"]');if(!s)return;D[s.getAttribute('data-id')]=s.value;salvar();aplicar()});
- function iniciar(){painel();aplicar();var v=document.getElementById('view')||document.body;new MutationObserver(depois).observe(v,{childList:true,subtree:true});window.addEventListener('hashchange',depois)}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
-})();
-</script>
+
 </body>
 </html>
