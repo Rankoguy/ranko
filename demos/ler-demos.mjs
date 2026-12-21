@@ -202,6 +202,19 @@ function acharUrlDemo(obj, vistos = new Set()) {
   }
   return null;
 }
+// modo da partida pelo tipo de ranking (11 = Premier, 6 = competitivo, 7 = Wingman), somando o que a demo e a Valve informam.
+// Empate ou nenhum tipo conhecido: sem modo (a partida conta como antes). Sem tipo e com 4 jogadores ou menos: Wingman.
+const MODO_POR_TIPO = { 11: 'p', 6: 'c', 7: 'w' };
+const NOME_MODO = { p: 'Premier', c: 'competitivo', w: 'Wingman' };
+function modoDaPartida(tipos, rkGC, linhas) {
+  const conta = {};
+  for (const [k, v] of Object.entries(tipos || {})) { const m = MODO_POR_TIPO[Number(k)]; if (m) conta[m] = (conta[m] || 0) + (Number(v) || 0); }
+  if (rkGC && typeof rkGC.values === 'function') for (const g of rkGC.values()) { const m = MODO_POR_TIPO[Number(g && g.rank_type_id)]; if (m) conta[m] = (conta[m] || 0) + 1; }
+  const L = Object.entries(conta).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  if (!L.length) return Number(linhas) > 0 && Number(linhas) <= 4 ? 'w' : null;
+  if (L.length > 1 && L[0][1] === L[1][1]) return null;
+  return L[0][0];
+}
 // rating de cada jogador que a Valve informa junto com a partida (reserva do servidor): conta Steam -> ranking
 function rankingsDaPartida(m) {
   const out = new Map();
@@ -726,6 +739,15 @@ for (const pt of porPartida.values()) {
       throw e;
       }
     }
+    // modo da partida (21/12, decisão do Juan): Premier (p), competitivo (c) ou Wingman (w), anotado em cada registro.
+    // Só anota: nada muda no que conta hoje. Sem certeza, a partida fica sem modo e conta como sempre contou.
+    let modo = null;
+    try { modo = modoDaPartida(s._rk && s._rk.tipos, rkGC, s._rk && s._rk.linhas); } catch { modo = null; }
+    if (modo) for (const x of Object.values(s)) if (x && typeof x === 'object') x.md = modo;
+    try { // só o modo e contagens de tipo de ranking (nada pessoal)
+      const tp = s._rk && s._rk.tipos ? Object.entries(s._rk.tipos).map(([k, v]) => k + '=' + v).join(' ') : '-';
+      log(`  Modo da partida: ${modo ? NOME_MODO[modo] : 'não identificado (conta como antes)'} | tipos de ranking na demo: ${tp || '-'}`);
+    } catch { /* o log não pode derrubar a leitura */ }
     // rating da partida: se a demo não trouxe, usa o que a Valve informou junto com a partida (rank_id antes; previsto para vitória/derrota/empate)
     const rkInfo = { gc: rkGC ? rkGC.size : 0, gcPremier: 0, gcPrevisto: 0, gcMudanca: 0 };
     for (const [id, x] of Object.entries(s)) {
