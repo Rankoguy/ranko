@@ -3038,10 +3038,10 @@ function rotear(manter){
 /* ----- abas do perfil e do time (troca o conteúdo em vez de rolar a página) ----- */
 var PAG=null;
 var ABA_CLA={geral:['painel','fechamento','visao','ranking','conquistas','steam'],partidas:['partidas'],mapas:['mapas'],alastro:['zoeira'],podio:['podio'],pro:['pro']};
-function abasCla(){return proOn()?[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['pro','Analyst + Coach',7,1]]:[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['podio','Pódio',3],['alastro','Alastro',3]]}
+function abasCla(){return proOn()?[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['pro','Analyst',7,1]]:[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['podio','Pódio',3],['alastro','Alastro',3]]}
 function navAbas(id,base,lista){return '<nav class="abas fichas" id="'+id+'" aria-label="Seções">'+lista.map(function(a){return '<a href="'+base+'/'+a[0]+'" data-aba="'+a[0]+'"'+(a[3]?' class="f-pro"':'')+'>'+(a[3]?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>':'')+(ABA_CURTA[a[1]]?'<span class="ab-l">'+esc(a[1])+'</span><span class="ab-c" aria-hidden="true">'+esc(ABA_CURTA[a[1]])+'</span>':esc(a[1]))+'</a>'}).join('')+'</nav>'}
 /* 19/12: no celular, nomes curtos para as abas caberem sem cortar o "Alastro" */
-var ABA_CURTA={'Visão geral':'Geral','Analyst + Coach':'Analyst'};
+var ABA_CURTA={'Visão geral':'Geral'}; /* 21/12 (Juan): Coach passa a fazer parte do Analyst; a aba se chama só Analyst */
 function mostrarAba(aba){
  var nav=el(ROTA.t==='cla'?'cla-abas':'me-abas');if(!nav)return;
  var links=[].slice.call(nav.querySelectorAll('a[data-aba]')),ids=links.map(function(a){return a.getAttribute('data-aba')});
@@ -4975,6 +4975,89 @@ function montarMapas(j){
 })();
 
 document.addEventListener('click',function(e){if(e.target.closest('[data-retry]')){e.preventDefault();location.reload()}if(e.target.closest('[data-pular]')){var m=el('inicio');if(m){m.setAttribute('tabindex','-1');m.focus()}}});
+</script>
+<script>
+/* =====================================================================
+   SIMULADOR DE PLANOS (21/12, pedido do Juan): só liga com ?planos na URL.
+   Usa os dados reais da sessão; não muda nada para quem não usa o parâmetro.
+   Cada bloco recebe um plano mínimo; a vista escolhida trava o que não está incluído.
+   ===================================================================== */
+(function(){
+ if(!/[?&]planos\b/.test(location.search))return;
+ var PL={g:{n:'Grátis',p:'R$ 0'},i:{n:'Individual',p:'R$ 15'},t:{n:'Time',p:'R$ 20'},it:{n:'Individual + Time',p:'R$ 25'}};
+ function sec(txt){return function(){return [].filter.call(document.querySelectorAll('.pagina-perfil .dr-sec'),function(s){var h=s.querySelector('h4');return h&&h.textContent.trim().indexOf(txt)===0})}}
+ function abaPerfil(txt){return function(){var a=document.querySelector('#me-abas a.on');if(!a||a.textContent.trim()!==txt)return [];return [].slice.call(document.querySelectorAll('.pagina-perfil .aba-p'))}}
+ function vg(txt){return function(){return [].filter.call(document.querySelectorAll('#visao .vg-bl'),function(b){var h=b.querySelector('h2,h3,.vg-h');return h&&h.textContent.trim().indexOf(txt)===0})}}
+ function q(s){return function(){return [].slice.call(document.querySelectorAll(s))}}
+ var F=[
+  ['Perfil','pf-jogo','Perfil de jogo (gráfico)','g',sec('Perfil de jogo')],
+  ['Perfil','pf-num','Números (rating, K/D, ADR…)','g',sec('Números')],
+  ['Perfil','pf-pontos','Pontos fortes e a melhorar (com dicas)','g',sec('Pontos fortes')],
+  ['Perfil','pf-conq','Conquistas','g',sec('Conquistas')],
+  ['Perfil','pf-evo','Evolução do rating','g',sec('Evolução do rating')],
+  ['Perfil','pf-mira','Como a sua Mira é calculada','i',sec('Como a sua Mira')],
+  ['Perfil','pf-ver','O que já é possível ver no seu jogo','i',sec('O que já é possível ver')],
+  ['Perfil','pf-part','Aba Partidas (histórico pessoal)','g',abaPerfil('Partidas')],
+  ['Perfil','pf-func','Aba Minhas funções','g',abaPerfil('Minhas funções')],
+  ['Perfil','pf-plano','Aba Plano individual (rotina de treino)','i',abaPerfil('Plano individual')],
+  ['Time','tm-dest','Destaques do período (carregou, alastrou, fechamento)','g',q('#painel')],
+  ['Time','tm-res','Visão geral: Resenha','g',vg('Resenha')],
+  ['Time','tm-vgp','Visão geral: Partidas e mapas','g',vg('Partidas')],
+  ['Time','tm-ana','Visão geral: Análise (rounds por compra, padrões, mapa a mapa)','t',vg('Análise')],
+  ['Time','tm-rank','Ranking por rating','t',q('#ranking')],
+  ['Time','tm-hist','Aba Partidas (histórico do time)','g',q('#partidas')],
+  ['Time','tm-anp','Análise de cada partida (botão Ver análise)','t',q('#partidas .an-bt, #partidas .an-linha')],
+  ['Time','tm-mapas','Aba Mapas e funções','g',q('#mapas')],
+  ['Time','tm-podio','Aba Pódio','g',q('#podio')],
+  ['Time','tm-alas','Aba Alastro','g',q('#zoeira')],
+  ['Time','tm-analyst','Aba Analyst (panorama do time)','t',q('#pro')]
+ ];
+ var CH='ranko_sim_planos';
+ var D={};try{D=JSON.parse(localStorage.getItem(CH)||'{}')}catch(e){}
+ var VISTA=D.__vista||'g',AJ=false;
+ function nivel(id,pad){return D[id]||pad}
+ function salvar(){D.__vista=VISTA;try{localStorage.setItem(CH,JSON.stringify(D))}catch(e){}}
+ function inclui(vista,n){return n==='g'||vista===n||vista==='it'&&(n==='i'||n==='t')}
+ var css=document.createElement('style');
+ css.textContent='.sim-trava{position:relative!important}.sim-trava>*{filter:blur(6px) grayscale(.6);opacity:.45;pointer-events:none;user-select:none}'
+ +'.sim-trava::after{content:attr(data-sim);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:var(--panel,#1b1c20);color:var(--text,#eee);border:1px solid var(--t,#f5c518);border-radius:999px;padding:8px 16px;font:700 13px var(--body,sans-serif);white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.4)}'
+ +'#sim-p{position:fixed;right:16px;bottom:16px;z-index:9999;width:340px;max-height:78vh;display:flex;flex-direction:column;background:var(--panel,#16171b);color:var(--text,#eee);border:1px solid var(--line2,#333);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.5);font:13px var(--body,sans-serif)}'
+ +'#sim-p.min .sim-corpo{display:none}#sim-p header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line,#2a2a2a)}#sim-p header b{font-size:14px}'
+ +'#sim-p .sim-vistas{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 14px}#sim-p .sim-vistas button{border:1px solid var(--line2,#333);background:transparent;color:inherit;border-radius:10px;padding:8px;font:600 12.5px var(--body,sans-serif);cursor:pointer;text-align:left}#sim-p .sim-vistas button.on{background:var(--t,#f5c518);color:var(--t-on,#111);border-color:var(--t,#f5c518)}#sim-p .sim-vistas small{display:block;font-weight:500;opacity:.8}'
+ +'#sim-p .sim-lista{overflow:auto;padding:0 14px 8px}#sim-p .sim-aj{margin:0 14px 10px;border:1px dashed var(--line2,#444);background:transparent;color:inherit;border-radius:10px;padding:8px;cursor:pointer;font:600 12.5px var(--body,sans-serif)}#sim-p .sim-g{margin:10px 0 4px;font-weight:700;opacity:.7}#sim-p .sim-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line,#262626)}#sim-p .sim-l span{flex:1}'
+ +'#sim-p select{background:var(--bg,#0e0f12);color:inherit;border:1px solid var(--line2,#333);border-radius:8px;padding:4px 6px;font:12px var(--body,sans-serif)}#sim-p footer{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line,#2a2a2a)}#sim-p footer button{flex:1;border:1px solid var(--line2,#333);background:transparent;color:inherit;border-radius:10px;padding:8px;cursor:pointer;font:600 12.5px var(--body,sans-serif)}';
+ document.head.appendChild(css);
+ function painel(){
+  var p=document.getElementById('sim-p');if(!p){p=document.createElement('div');p.id='sim-p';document.body.appendChild(p)}
+  var g='';
+  p.innerHTML='<header><b>Simulador de planos</b><button type="button" data-sim="min" style="background:none;border:0;color:inherit;cursor:pointer;font-size:16px" aria-label="Recolher">▾</button></header><div class="sim-corpo">'
+   +'<div class="sim-vistas">'+['g','i','t','it'].map(function(k){return '<button type="button" data-sim="vista" data-k="'+k+'" class="'+(k===VISTA?'on':'')+'">'+PL[k].n+'<small>'+PL[k].p+'</small></button>'}).join('')+'</div>'
+   +'<button type="button" data-sim="ajustar" class="sim-aj">'+(AJ?'Esconder a lista de blocos':'Ajustar o que entra em cada plano')+'</button><div class="sim-lista"'+(AJ?'':' hidden')+'>'+F.map(function(f){var s=(f[0]!==g?'<div class="sim-g">'+f[0]+'</div>':'');g=f[0];var n=nivel(f[1],f[3]);
+     return s+'<div class="sim-l"><span>'+f[2]+'</span><select data-sim="nivel" data-id="'+f[1]+'">'+['g','i','t'].map(function(k){return '<option value="'+k+'"'+(k===n?' selected':'')+'>'+(k==='g'?'Grátis':k==='i'?'Individual':'Time')+'</option>'}).join('')+'</select></div>'}).join('')+'</div>'
+   +'<footer><button type="button" data-sim="copiar">Copiar decisões</button><button type="button" data-sim="zerar">Voltar ao padrão</button></footer></div>';
+ }
+ var tm=null;
+ function aplicar(){
+  F.forEach(function(f){
+   var n=nivel(f[1],f[3]),trava=!inclui(VISTA,n);
+   var els=[];try{els=f[4]()}catch(e){}
+   els.forEach(function(e){if(trava){e.classList.add('sim-trava');var w=e.offsetWidth||0;e.setAttribute('data-sim',w<260?'🔒 '+(n==='i'?'R$ 15':'R$ 20'):'🔒 Plano '+(n==='i'?'Individual · R$ 15':'Time · R$ 20')+(w>560?' (ou Individual + Time · R$ 25)':''))}else{e.classList.remove('sim-trava');e.removeAttribute('data-sim')}});
+  });
+ }
+ function depois(){clearTimeout(tm);tm=setTimeout(aplicar,120)}
+ document.addEventListener('click',function(e){
+  var b=e.target.closest('#sim-p [data-sim]');if(!b)return;var a=b.getAttribute('data-sim');
+  if(a==='vista'){VISTA=b.getAttribute('data-k');salvar();painel();aplicar()}
+  else if(a==='min'){document.getElementById('sim-p').classList.toggle('min')}
+  else if(a==='ajustar'){AJ=!AJ;painel()}
+  else if(a==='zerar'){D={};salvar();painel();aplicar()}
+  else if(a==='copiar'){var t='Decisões dos planos (Ranko):\n'+F.map(function(f){var n=nivel(f[1],f[3]);return '- '+f[0]+' | '+f[2]+': '+(n==='g'?'Grátis':n==='i'?'Individual (R$ 15)':'Time (R$ 20)')}).join('\n');
+   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar decisões'},1500)}).catch(function(){prompt('Copie o texto:',t)})}
+ });
+ document.addEventListener('change',function(e){var s=e.target.closest('#sim-p select[data-sim="nivel"]');if(!s)return;D[s.getAttribute('data-id')]=s.value;salvar();aplicar()});
+ function iniciar(){painel();aplicar();var v=document.getElementById('view')||document.body;new MutationObserver(depois).observe(v,{childList:true,subtree:true});window.addEventListener('hashchange',depois)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
 </script>
 </body>
 </html>
