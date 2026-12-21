@@ -2348,7 +2348,7 @@ function spotlight(){
  var Q=P.filter(function(p){return (p.partidas_analisadas||0)>=mn}),sem=false;
  var fb=modo==='geral'?'Destaque da season até agora':modo==='mes'?'Destaque do mês até agora':'Destaque da semana até agora';
  if(!Q.length){var nin='<div><b>Ninguém ainda</b><span>Precisa de '+mn+' partidas ou mais '+(modo==='mes'?'no mês':modo==='semana'?'na semana':'lidas')+' para entrar.</span></div>';
-  el('spot').innerHTML='<div class="sp mv"><div class="sp-k">'+svg('Líder do ranking')+'Carregando o time</div><div class="sp-b">'+nin+'</div><small>'+fb+'</small></div><div class="sp tr"><div class="sp-k">'+svg('Fogo amigo')+'Quem mais alastrou</div><div class="sp-b">'+nin+'</div><small>'+fb+'</small></div>';return}
+  el('spot').innerHTML='<div class="sp mv"><div class="sp-k">'+svg('Líder do ranking')+(proOn()?'Melhor rating':'Carregando o time')+'</div><div class="sp-b">'+nin+'</div><small>'+fb+'</small></div><div class="sp tr"><div class="sp-k">'+svg('Fogo amigo')+'Quem mais alastrou</div><div class="sp-b">'+nin+'</div><small>'+fb+'</small></div>';return}
  /* 13/12: quem carrega é quem soma mais pontos do Pódio (todas as categorias), não só o Rating */
  var ppo=ptsDe(Q,'p'),mv=Q.reduce(function(m,p){return ppo.pts[p.steam64]>ppo.pts[m.steam64]?p:m},Q[0]),lmv=ppo.lid[mv.steam64]||[];
  /* 21/12 (Juan): no Pro não há pontos de resenha; o destaque é o maior rating do período (mesmo mínimo) */
@@ -2475,7 +2475,9 @@ function forcasHtml(p){
   +'<div class="w"><h5>Pontos fracos e alastro</h5><ul>'+(W.length?W.map(function(x){return li(x,1)}).join(''):'<li class="vz">Nenhum ponto fraco claro.</li>')+'</ul></div></div>'
   +'<p class="note" style="margin:12px 0 0">Comparado com a média do grupo neste período.</p></div>';
 }
-function perfilCab(p,pos,tags,extra){return '<div class="dr-id"><span class="av-w">'+av(p,'xxl',pos===1?'ring-gold':'ring-t')+(extra||'')+'</span>'+'<div><h3>'+esc(p.apelido)+'</h3><div class="dr-tags">'+selo(p.rating,1)+tags+'</div></div></div>'}
+function perfilCab(p,pos,tags,extra){return '<div class="dr-id"><span class="av-w">'+av(p,'xxl',pos===1?'ring-gold':'ring-t')+(extra||'')+'</span>'+'<div><h3>'+esc(p.apelido)+'</h3><div class="dr-tags">'+selo(p.rating,1)+calibTag(p)+tags+'</div></div></div>'}
+/* 21/12: na season nova, quem ainda não tem rating aparece só "Em calibração" (10 vitórias no Premier); sem o rating da season anterior, para não poluir (decisão do Juan) */
+function calibTag(p){if(!SEASON_ANT||(p.rating>0))return '';return '<span class="tagx" title="O rating Premier aparece depois de 10 vitórias na season nova. Os dados das partidas já contam.">Em calibração</span>'}
 /* conquistas do perfil: cada partida que bate a meta soma uma vez (contagem guardada para sempre no servidor) */
 var CONQ=[
  {id:'mira',t:'Mira de ouro',ic:'Mira de ouro',d:'Partida com nota de mira 80 ou mais, bem acima da média, e 10 abates ou mais.'},
@@ -2630,7 +2632,7 @@ function init(d){
  P=(modo==='mes'?M.map(function(p){return vis(p,'mes')}):modo==='semana'?Wk.map(function(p){return vis(p,'semana')}):B.filter(function(p){return (p.partidas_analisadas||0)>=MIN_RANK})).sort(function(a,b){return b.hltv-a.hltv});
  /* 21/12 (Juan): listas coerentes com o destaque. Na semana e no mês, só entra quem tem o mínimo (2 e 5); enquanto ninguém chegou ao mínimo, vale quem jogou */
  FORA=[];if(modo!=='geral'){var mnB=modo==='mes'?5:2,mnL=P.some(function(p){return (p.partidas_analisadas||0)>=mnB})?mnB:1;FORA=P.filter(function(p){return (p.partidas_analisadas||0)<mnL});P=P.filter(function(p){return (p.partidas_analisadas||0)>=mnL});MIN_PER=mnL}
- if(!P.length){NB=0;el('rows').innerHTML='<tr><td colspan="9" class="note">'+(B.length?'Ainda ninguém tem '+MIN_RANK+' partidas para entrar no ranking.':'Nenhum jogador com dados ainda. Os números chegam em poucos minutos.')+'</td></tr>';return}
+ if(!P.length){NB=0;el('rows').innerHTML='<tr><td colspan="9" class="note">'+(B.length?'Ainda ninguém tem '+MIN_RANK+' partidas para entrar no ranking.':'Nenhum jogador com dados ainda. Os números chegam em poucos minutos.')+'</td></tr>';/* 21/12: começo de season (ninguém com 5 partidas ainda): limpa os destaques e as listas em vez de deixar os do filtro anterior */try{spotlight();drawP();drawBrilho();if(el('zl'))el('zl').innerHTML='<div class="vazio z-vazio"><b>Ninguém neste período ainda.</b></div>';if(el('troll')){el('troll').removeAttribute('data-p');el('troll').innerHTML='<div class="k">Quem mais alastrou</div><b class="big">Ninguém ainda</b><p>Os pontos aparecem quando alguém tiver as partidas do período.</p>'}}catch(x){}return}
  var mi=per.mes_id?(+per.mes_id.split('-')[1]-1):new Date(d.atualizado_em).getMonth();
  var ano=per.mes_id?per.mes_id.split('-')[0]:new Date(d.atualizado_em).getFullYear();
  var jan=modo==='mes'?'neste mês':modo==='semana'?'nesta semana':'nesta season';
@@ -2825,7 +2827,7 @@ var SUG_ROT={entry:'Entry',suporte:'Suporte',awp:'AWP'};
 function membroDados(m){
  var d=m.dados;
  if(!d||typeof d!=='object')return{steam64:m.steam64,apelido:m.nome||'Jogador',avatar:m.avatar||null,pendente:true,rating:m.rating==null?null:m.rating};
- var o=Object.assign({},d);o.steam64=m.steam64;o.apelido=d.apelido||m.nome||'Jogador';o.avatar=m.avatar||d.avatar||null;o.funcao=m.funcao||null;o.rating=m.rating==null?null:m.rating;
+ var o=Object.assign({},d);o.steam64=m.steam64;o.apelido=d.apelido||m.nome||'Jogador';o.avatar=m.avatar||d.avatar||null;o.funcao=m.funcao||null;o.rating=m.rating==null?null:m.rating;o.rating_final=m.rating_final==null?null:m.rating_final;
  /* se os números foram calculados antes da semana (ou do mês) atual começar, eles são do ciclo anterior */
  if(m.dados_em&&m.dados_em<cicloSemana().inicio)o.semana=null;
  if(m.dados_em&&m.dados_em<cicloMes().inicio)o.mes=null;
@@ -3075,7 +3077,7 @@ function telaJogador(id,meu){
   var j=r.j,pr=j.cla?chamar('GET','/cla/'+j.cla.slug):Promise.resolve(null);
   pr.then(function(rc){
    if(meu!==TOK)return;
-   var me1=membroDados({steam64:j.steam64,nome:j.nome,avatar:j.avatar,dados:j.dados,rating:j.rating});
+   var me1=membroDados({steam64:j.steam64,nome:j.nome,avatar:j.avatar,dados:j.dados,rating:j.rating,rating_final:j.rating_final});
    var grupo=[];
    if(rc&&rc.ok)grupo=(rc.j.membros||[]).map(membroDados).filter(function(x){return !x.erro&&x.hltv!=null});
    if(!grupo.some(function(x){return x.steam64===j.steam64})&&me1.hltv!=null&&!me1.erro)grupo.push(me1);
