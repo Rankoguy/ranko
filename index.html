@@ -3374,7 +3374,7 @@ function vgMarcante(L){
  return null;
 }
 /* ---- Pro: tudo a partir das análises do período ---- */
-var VG_COMPRAS=['pistol','armado','anti-eco','meia-compra','compra parcial','forçado','eco','compra de herói'];
+var VG_COMPRAS=['pistol','armado','anti-eco','meia-compra','compra parcial','forçado','eco','compra-herói'];
 function vgRounds(VS){
  var o={};VS.forEach(function(v){(v.rounds||[]).forEach(function(r){if(r.v!=='nos'&&r.v!=='eles')return;var k=rotCompra(v.rounds,r,'nos');if(VG_COMPRAS.indexOf(k)<0)return;var x=o[k]||(o[k]={g:0,n:0});x.n++;if(r.v==='nos')x.g++})});
  return o;
@@ -3410,7 +3410,8 @@ function vgAvs(js){return '<span class="vg-avs">'+(js||[]).slice().sort(function
 /* manchete do período: uma frase que conclui, os números vêm embaixo como prova */
 function vgManchete(P,N){
  if(!N.n)return '';
- var tom=N.apr==null?'':N.apr>=65?'boa':N.apr<=35?'difícil':'equilibrada';
+ var masc=P.k==='mes'; /* 21/12: "Mês equilibrado" (masculino); semana e season no feminino */
+ var tom=N.apr==null?'':N.apr>=65?(masc?'bom':'boa'):N.apr<=35?'difícil':(masc?'equilibrado':'equilibrada');
  var per=P.k==='mes'?'Mês':P.k==='season'?'Season':'Semana';
  var u=N.ultima,ult=u&&u.w!=null?(u.w===1?'Venceram':'Perderam')+' a última, na '+nomeMapa(u.mapa)+(u.pl?' por '+u.pl[0]+' a '+u.pl[1]:'')+'.':'';
  var seq=N.seq&&N.seq.n>=3?(N.seq.w===1?' Estão em '+N.seq.n+' vitórias seguidas.':' Vêm de '+N.seq.n+' derrotas seguidas.'):'';
@@ -3450,7 +3451,8 @@ function vgRoundsHTML(P,VS,VA){
  return ins+'<div class="vg-box">'+tem.map(function(k){var x=o[k],p=vgPct(x.g,x.n),dl='',pouco=x.n<4;
    if(oa&&oa[k]&&oa[k].n>=3&&x.n>=3){var pa=vgPct(oa[k].g,oa[k].n),d=p-pa;dl='<span class="'+(d>0?'win':d<0?'los':'')+'" title="Antes: '+pa+'%">'+(d>0?'▲ ':d<0?'▼ ':'= ')+(d?Math.abs(d)+'%':'')+'</span>'}
    return '<div class="vg-erow'+(pouco?' vg-pouco':'')+'"><span class="vg-mapa">'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><div class="vg-bar vg-ebar" role="img" aria-label="'+p+'% vencidos"><i class="'+(p>=50?'bt':'bm')+'" style="width:'+p+'%"></i></div><span class="vg-frac">'+x.g+' de '+x.n+'</span><span class="vg-dl">'+(pouco?'<small>poucos rounds</small>':dl)+'</span></div>'}).join('')
-  +'<div class="vg-sub vg-mt-s">'+(oa?'Seta: comparação com '+(P.k==='mes'?'o mês anterior':'a semana anterior')+' (passe o mouse para ver o valor de antes). ':'')+'Baseado em '+VS.length+(VS.length===1?' partida analisada.':' partidas analisadas.')+'</div></div>';
+  /* 21/12 (Juan): aviso curto; o valor de antes continua no passar do mouse */
+  +'<div class="vg-sub vg-mt-s">'+(oa?'Setas: vs. '+(P.k==='mes'?'mês anterior':P.k==='season'?((VA&&VA.length<20?VA.length:20)+' partidas anteriores'):'semana anterior')+'. ':'')+'Base: '+(P.k==='season'&&VS.length>=20?'as 20 mais recentes':VS.length+(VS.length===1?' partida':' partidas'))+'.</div></div>';
 }
 function vgPadroesHTML(P,VS){
  var X=vgPadroes(VS);
@@ -3490,6 +3492,8 @@ function desenharVG(){
  else h='<div class="vg-bl">'+vgResenhaHTML(P,L)+'</div><div class="vg-bl">'+vgPartidasHTML(P,L)+'</div>';
  if(proOn()){
   if(ANL&&ANL.pro&&ANL.partidas){var VS=vgNoPeriodo(ANL.partidas,P.ini,P.fim),VA=P.ant?vgNoPeriodo(ANL.partidas,P.ant.inicio,P.ant.fim):null;
+   /* 21/12 (Juan): na season, a análise usa as 20 partidas analisadas mais recentes e a seta compara com as 20 anteriores */
+   if(P.k==='season'){var SS=VS.slice().sort(function(a,b){return b.t-a.t});VS=SS.slice(0,20);VA=SS.length>20?SS.slice(20,40):null}
    if(!VS.length)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="vg-box vg-vazio">Nenhuma partida analisada '+P.nesta+' ainda. A análise aparece a partir da primeira partida do time analisada no período.</div></div>';
    else h+='<div class="vg-bl">'+vgProHTML(P,VS,VA&&VA.length?VA:null)+'</div>'}
   else if(ANL&&ANL.pro===false)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="vg-box vg-vazio">A análise de cada partida faz parte do Time Pro.</div></div>';
@@ -3624,7 +3628,7 @@ function seuTime(t){return String(t).replace(/O time perdeu o primeiro duelo em 
 // Primeiro armado: o primeiro round do tempo em que os dois times jogam armados.
 // O robô classifica a compra pelo equipamento médio no fim do congelamento: pistola, eco, force, full.
 function compraDe(r,q){var c=r.c&&r.c[q];if(r.n>24)return 'full';if(c==='pistola'&&!ehPistol(r))return 'full';return c||''}
-var NOME_COMPRA={pistola:'pistol',eco:'eco',force:'compra parcial',forcado:'forçado',meia:'meia-compra',heroi:'compra de herói',full:'armado'};
+var NOME_COMPRA={pistola:'pistol',eco:'eco',force:'compra parcial',forcado:'forçado',meia:'meia-compra',heroi:'compra-herói',full:'armado'};
 // partidas lidas a partir de 16/12 trazem forcado/meia/heroi (o robô lê o dinheiro no banco); as antigas trazem force
 function ehParcial(c){return c==='force'||c==='forcado'||c==='meia'||c==='heroi'}
 // O robô ainda não lê o dinheiro no banco, então "force" junta meia-compra e forçado.
@@ -3663,7 +3667,7 @@ function momentosDe(v){
   R.forEach(function(r){if(r.n>ini+1&&r.n<=fim&&r.v==='eles'&&compraDe(r,'nos')==='full'&&compraDe(r,'eles')==='eco')L.push({n:r.n,ok:false,t:'Perdeu armado para um eco do adversário'})});
   R.forEach(function(r){if(r.n>ini+1&&r.n<=fim&&compraDe(r,'nos')==='forcado')L.push({n:r.n,ok:r.v==='nos',t:'Forçou e '+(r.v==='nos'?'venceu':'perdeu')+' o forçado'})});
   R.forEach(function(r){if(r.n>ini+1&&r.n<=fim&&r.v==='nos'&&compraDe(r,'eles')==='forcado')L.push({n:r.n,ok:true,t:'O adversário forçou e o seu time segurou'})});
-  R.forEach(function(r){if(r.n>ini&&r.n<=fim&&compraDe(r,'nos')==='heroi')L.push({n:r.n,ok:r.v==='nos',t:'Compra de herói (um armado, o resto em eco) e '+(r.v==='nos'?'venceu':'perdeu')})});
+  R.forEach(function(r){if(r.n>ini&&r.n<=fim&&compraDe(r,'nos')==='heroi')L.push({n:r.n,ok:r.v==='nos',t:'Compra-herói (um armado, o resto em eco) e '+(r.v==='nos'?'venceu':'perdeu')})});
   var vist={};L=L.filter(function(x){if(vist[x.n])return false;vist[x.n]=1;return true});
   L.sort(function(a,b){return a.n-b.n});
   var pl=placarAte(R.filter(function(r){return r.n>=ini&&r.n<=fim}),fim);
