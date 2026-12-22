@@ -15,6 +15,7 @@ let libAtual = dpLib;
 function usar(lib) { libAtual = lib; ({ parseEvent, parseTicks, parseHeader } = lib); }
 import { lerEventos, calcular, compactar } from './analise.mjs';
 import { lerComCs2 } from './leitor-cs2.mjs';
+import { lerLugares, resumoLugares, empacotar } from './lugares.mjs';
 let VERSAO_LEITOR = '?';
 try { VERSAO_LEITOR = require('@laihoe/demoparser2/package.json').version; } catch { /* sem a versão, segue */ }
 
@@ -228,6 +229,8 @@ function rankingsDaPartida(m) {
   } catch { /* sem rankings */ }
   return out;
 }
+// só baixa de endereços da Valve/Steam (a mesma regra da leitura normal)
+const DEMO_HOST = (u) => /^https?:\/\/[a-z0-9.-]+\.(valve\.net|steamcontent\.com|steamserver\.net|steamcdn-a\.akamaihd\.net)\//i.test(u);
 function urlDaDemo(codigo, id) {
   return comTempo(new Promise((res) => {
     const aoReceber = (matches) => {
@@ -694,6 +697,7 @@ const partidas = [];
 const completas = [];
 const codigos = [];
 const analises = [];
+const lugares = []; // 22/12: lugar das mortes e do plant, e compra de cada um (vai em pedido separado)
 const ruins = new Map(); // matchId -> 'indisponivel' | 'falha'
 let n = 0;
 for (const pt of porPartida.values()) {
@@ -810,6 +814,12 @@ for (const pt of porPartida.values()) {
         log(`  Compra por round: dinheiro no banco ${an.banco ? 'lido' : 'NÃO lido (regra antiga)'} | armado ${k('full')}, meia ${k('meia')}, forçado ${k('forcado')}, eco ${k('eco')}, herói ${k('heroi')}, parcial sem banco ${k('force')}`);
       }
     } catch (e) { log('  (análise de rounds indisponível nesta partida)'); }
+    // lugares e compra (22/12): leitura à parte. Se falhar, a partida segue normal e a releitura tenta de novo depois.
+    try {
+      const L = await comTempo(lerLugares(arq), 120000, 'demorou demais');
+      lugares.push({ partida: pt.id, t: pt.horario, ...empacotar(L) });
+      log(`  Lugares: ${resumoLugares(L)}`);
+    } catch (e) { log(`  (lugares indisponíveis nesta partida: ${String((e && e.message) || e).slice(0, 60)})`); }
     usar(dpLib);
     rmSync(arq, { force: true });
     pt.stats = s;
@@ -842,6 +852,44 @@ for (const p of pessoas) {
 if (CONFERIR) { log('Conferência concluída. Nada foi gravado e a fila não andou.'); steam.logOff(); await espera(500); process.exit(0); }
 await worker('/interno/partidas', { method: 'POST', body: JSON.stringify({ partidas, completas, analises, ratings, codigos, avancos: [...avancos.values()] }) });
 log(`Enviado: ${partidas.length} registros de partida e ${completas.length} quadro(s) completo(s).`);
+
+// 6) lugares: envia os de hoje e relê, aos poucos, partidas já lidas que ainda têm demo na Valve.
+// Vem DEPOIS de tudo: não toca em estatísticas, pontos nem na fila, e um erro aqui não derruba a execução.
+const RELER_MIN = Number(process.env.RELER_MINUTOS || 8);
+try {
+  if (lugares.length) await worker('/interno/lugares', { method: 'POST', body: JSON.stringify({ lugares }) });
+  const jaFoi = new Set(porPartida.keys());
+  const faltam = ((await worker('/interno/reler')) || []).filter((x) => !jaFoi.has(String(x.partida)));
+  const t0 = Date.now();
+  let ok = 0, sem = 0, erro = 0;
+  for (const x of faltam) {
+    if ((Date.now() - t0) / 60000 > RELER_MIN || (Date.now() - inicio) / 60000 > LIMITE_MIN) break;
+    const envio = { lugares: [], sem: [], falhou: [] };
+    const arq = 'saida/reler.dem';
+    try {
+      const { url } = await urlDaDemo(x.codigo, String(x.partida));
+      if (!DEMO_HOST(url)) throw new Error('DEMO_ENDERECO_ESTRANHO');
+      const r = await fetch(url);
+      if (r.url && !DEMO_HOST(r.url)) throw new Error('DEMO_ENDERECO_ESTRANHO');
+      if (r.status === 404 || r.status === 403) throw new Error('DEMO_INDISPONIVEL');
+      if (!r.ok) throw new Error(`download ${r.status}`);
+      if (Number(r.headers.get('content-length') || 0) > 600e6) throw new Error('DEMO_GRANDE_DEMAIS');
+      const bz = /\.bz2$/i.test(url);
+      writeFileSync(bz ? arq + '.bz2' : arq, Buffer.from(await r.arrayBuffer()));
+      if (bz) execFileSync('bunzip2', ['-f', arq + '.bz2']);
+      const L = await comTempo(lerLugares(arq), 120000, 'demorou demais');
+      envio.lugares.push({ partida: String(x.partida), t: x.t, ...empacotar(L) });
+      log(`  Releitura: ${resumoLugares(L)}`);
+      ok++;
+    } catch (e) {
+      const m = String((e && e.message) || e);
+      if (m === 'DEMO_INDISPONIVEL') { envio.sem.push(String(x.partida)); sem++; }
+      else { envio.falhou.push(String(x.partida)); erro++; log('  (releitura falhou:', m.replace(/\s+/g, ' ').slice(0, 80), ')'); }
+    } finally { rmSync(arq, { force: true }); rmSync(arq + '.bz2', { force: true }); }
+    await worker('/interno/lugares', { method: 'POST', body: JSON.stringify(envio) });
+  }
+  log(`Releitura de lugares: ${ok} feita(s), ${sem} sem demo, ${erro} com falha.`);
+} catch (e) { log('Releitura de lugares: não rodou desta vez (' + String((e && e.message) || e).slice(0, 80) + ')'); }
 steam.logOff();
 await espera(500);
 process.exit(0);
