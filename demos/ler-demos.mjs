@@ -231,7 +231,8 @@ function rankingsDaPartida(m) {
 }
 // só baixa de endereços da Valve/Steam (a mesma regra da leitura normal)
 const DEMO_HOST = (u) => /^https?:\/\/[a-z0-9.-]+\.(valve\.net|steamcontent\.com|steamserver\.net|steamcdn-a\.akamaihd\.net)\//i.test(u);
-function urlDaDemo(codigo, id) {
+function urlDaDemo(codigo, id, prazo = 45000) {
+  let solta = () => {};
   return comTempo(new Promise((res) => {
     const aoReceber = (matches) => {
       const m = (matches || []).find((x) => String(x.matchid) === id) || (matches || [])[0];
@@ -243,9 +244,10 @@ function urlDaDemo(codigo, id) {
       }
       if (url) { csgo.removeListener('matchList', aoReceber); res({ url, horario: Number(m.matchtime) ? Number(m.matchtime) * 1000 : Date.now(), rkGC: rankingsDaPartida(m) }); }
     };
+    solta = () => csgo.removeListener('matchList', aoReceber);
     csgo.on('matchList', aoReceber);
     csgo.requestGame(codigo);
-  }), 45000, 'DEMO_INDISPONIVEL');
+  }), prazo, 'DEMO_INDISPONIVEL').finally(() => solta());
 }
 
 // 4) números por jogador de uma demo (só para quem tem a leitura ligada)
@@ -855,7 +857,7 @@ log(`Enviado: ${partidas.length} registros de partida e ${completas.length} quad
 
 // 6) lugares: envia os de hoje e relê, aos poucos, partidas já lidas que ainda têm demo na Valve.
 // Vem DEPOIS de tudo: não toca em estatísticas, pontos nem na fila, e um erro aqui não derruba a execução.
-const RELER_MIN = Number(process.env.RELER_MINUTOS || 8);
+const RELER_MIN = Number(process.env.RELER_MINUTOS || 3);
 try {
   if (lugares.length) await worker('/interno/lugares', { method: 'POST', body: JSON.stringify({ lugares }) });
   const jaFoi = new Set(porPartida.keys());
@@ -867,7 +869,7 @@ try {
     const envio = { lugares: [], sem: [], falhou: [] };
     const arq = 'saida/reler.dem';
     try {
-      const { url } = await urlDaDemo(x.codigo, String(x.partida));
+      const { url } = await urlDaDemo(x.codigo, String(x.partida), 12000); // a Valve responde em 1 ou 2 s quando a demo existe
       if (!DEMO_HOST(url)) throw new Error('DEMO_ENDERECO_ESTRANHO');
       const r = await fetch(url);
       if (r.url && !DEMO_HOST(r.url)) throw new Error('DEMO_ENDERECO_ESTRANHO');
@@ -883,7 +885,11 @@ try {
       ok++;
     } catch (e) {
       const m = String((e && e.message) || e);
-      if (m === 'DEMO_INDISPONIVEL') { envio.sem.push(String(x.partida)); sem++; }
+      if (m === 'DEMO_INDISPONIVEL') {
+        envio.sem.push(String(x.partida)); sem++;
+        // partida com mais de 5 dias e sem demo não volta: conta como definitiva, para não perguntar de novo (2 + 1 = 3 tentativas)
+        if (Date.now() - x.t > 5 * 86400e3) envio.falhou.push(String(x.partida));
+      }
       else { envio.falhou.push(String(x.partida)); erro++; log('  (releitura falhou:', m.replace(/\s+/g, ' ').slice(0, 80), ')'); }
     } finally { rmSync(arq, { force: true }); rmSync(arq + '.bz2', { force: true }); }
     await worker('/interno/lugares', { method: 'POST', body: JSON.stringify(envio) });
