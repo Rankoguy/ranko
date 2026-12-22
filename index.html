@@ -2823,7 +2823,7 @@ var PER=null,DISP={semana:false,mes:false,geral:true},LASTD=null,IC0=[NAV[0],NAV
 
 
 /* ----- política de privacidade e cookies (#/privacidade) ----- */
-var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='21 de dezembro de 2026';
+var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='22 de dezembro de 2026';
 function telaPrivacidade(){
  fecharGate();setCtx('Privacidade');document.title='Privacidade e cookies — Ranko';
  var L=function(itens){return '<ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
@@ -2843,6 +2843,7 @@ function telaPrivacidade(){
  +linha(['Steam ID, nome e foto da Steam','Criar a sua conta e mostrar o seu perfil','Execução do serviço que você pediu (art. 7º, V)'])
  +linha(['Código de autenticação e código de partida da Steam','Achar as suas partidas novas. O código de autenticação fica <b>cifrado</b> no banco','Seu consentimento (art. 7º, I), dado na caixa de autorização'])
  +linha(['Números das partidas: abates, mortes, dano, granadas, mapa, placar, data','Calcular o seu desempenho, o ranking do time e as análises','Seu consentimento (art. 7º, I)'])
+ +linha(['Lugar aproximado no mapa do jogo onde cada kill, morte e plant aconteceu, a região em que você ficou no começo do round e o valor da sua compra','Explicar as suas partidas no Ranko Analyst. É a posição do boneco no jogo, nunca a sua localização real','Seu consentimento (art. 7º, I)'])
  +linha(['Rating Premier por dia','Mostrar a sua evolução','Seu consentimento (art. 7º, I)'])
  +linha(['Conquistas, destaques e pontos do time','Mostrar as suas conquistas e quem se destacou em cada semana, mês e season','Seu consentimento (art. 7º, I)'])
  +linha(['Minhas funções e plano individual','O que você mesmo preenche, para montar a sua rotina','Execução do serviço (art. 7º, V)'])
@@ -2863,7 +2864,7 @@ function telaPrivacidade(){
  +'<p>Não vendemos nem alugamos dados para ninguém.</p></section>'
  +'<section id="pol-tempo"><h2>Por quanto tempo</h2>'+L([
    'Números de cada partida: <b>240 dias</b> (cerca de uma season). Depois disso, viram um resumo por mês, que fica enquanto a sua conta existir.',
-   'Placar completo da partida (os 10 jogadores) e análise da partida: <b>240 dias</b>.',
+   'Placar completo da partida (os 10 jogadores) e análise da partida, com os lugares do mapa: <b>240 dias</b>.',
    'Rating Premier por dia: <b>400 dias</b>.',
    'Código de autenticação da Steam: até você desligar a leitura.',
    'Código de cada partida lida: <b>90 dias</b>, o tempo em que a Valve ainda guarda a partida.',
