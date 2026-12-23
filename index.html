@@ -2221,6 +2221,17 @@ body{background:var(--bg)}
 .pl-mi.feita{border-color:color-mix(in srgb,var(--win) 55%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--win) 16%,transparent),transparent 55%),var(--panel)}.pl-mi.feita .pl-big b{color:var(--win)}
 .pl-li li span{line-height:1.4}.pl-c .pl-big{font:800 32px/1.15 var(--disp);color:var(--text);margin-top:18px}.pl-c .pl-nd{font-size:14px;margin-top:20px}.pl-mi{display:flex;flex-direction:column}.pl-mi .pl-hi{margin-top:auto}.pl-op{margin-bottom:24px}.pl-et i{font-style:normal}.pl-se span{display:block;margin-top:2px;line-height:1.4}.pl-fi>div{display:flex;gap:10px;flex:none}.pl-c.pl-fo{padding:28px 32px}.me-card .pl-c h3,.me-card .pl-ev h3{font:800 20px/1.2 var(--disp)}
 @media(max-width:760px){.pl-sm span{flex:1}.pl-sm div{order:3;width:100%}.pl-sm i{flex:1}.pl-et i{display:none}.pl-c .pl-big{font-size:24px}.pl-c.pl-fo{padding:22px 18px}.pl-fi>div .btn{flex:1}.pl-se li{gap:12px}}
+
+/* 23/12 (Juan): foto do time grande e clicável; sobre o time */
+.cla-fb{flex:none;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;line-height:0}.cla-fb:hover .cla-img{box-shadow:0 0 0 3px var(--t)}.cla-fb:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+.cla-img.gr{width:112px;height:112px;border-radius:16px;font-size:32px;line-height:1}.clabar .cn{font-size:32px}
+.dr-id .cla-img.lg,.cla-row .cla-img.lg{width:88px;height:88px;border-radius:16px;line-height:1}
+.foto-gr{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;background:rgba(5,6,8,.95);cursor:zoom-out;animation:folha .2s cubic-bezier(.16,1,.3,1)}.foto-gr figure{margin:0;display:grid;gap:16px;justify-items:center}.foto-gr img{width:min(82vw,72vh,560px);aspect-ratio:1;object-fit:cover;border-radius:16px;cursor:default}.foto-gr figcaption{color:#fff;font:800 24px var(--disp)}
+.foto-x{position:absolute;top:20px;right:20px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:#111;color:#fff;cursor:pointer}.foto-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.mrow .nm a{color:inherit;text-decoration:none}.mrow .nm a:hover{text-decoration:underline}.mrow .tagx{margin:0 0 0 6px}.mrow .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.7}.tagx.adm{border-color:var(--t);color:var(--t-text)}.mrow{flex-wrap:wrap}.mrow .bt{flex-wrap:wrap;flex-basis:100%;justify-content:flex-start;padding:2px 0 4px 48px}.mrow .bt[hidden]{display:none}#opcoes .dr-id{padding-right:52px}#opcoes .dr-id h3{font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.opc-body>.perigo:first-child{margin-top:0;padding-top:0;border-top:0}
+@media(max-width:640px){.mrow .bt{padding-left:0}.cla-img.gr{width:84px;height:84px}.clabar .cn{font-size:24px}.dr-id .cla-img.lg{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.foto-gr{animation:none}}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
@@ -3125,8 +3136,8 @@ function chamar(m,c,corpo,auth){
 var MUDOU=null,MEXEU=false;
 ['pointerdown','keydown'].forEach(function(t){window.addEventListener(t,function(){MEXEU=true},{passive:true,capture:true})});
 function mudou(c,r){
- if(c==='/eu'){var antes=ME&&ME.cla&&ME.cla.slug,donoA=ME&&ME.cla&&ME.cla.eu_sou_dono;if(r.ok)ME=r.j;else if(r.status===401){try{localStorage.removeItem('painel_token')}catch(e){}SES=null;ME=null}
-  desenharChrome();if((ME&&ME.cla&&ME.cla.slug)===antes&&(ME&&ME.cla&&ME.cla.eu_sou_dono)===donoA)return}
+ if(c==='/eu'){var antes=ME&&ME.cla&&ME.cla.slug,donoA=mandaNoTime();if(r.ok)ME=r.j;else if(r.status===401){try{localStorage.removeItem('painel_token')}catch(e){}SES=null;ME=null}
+  desenharChrome();if((ME&&ME.cla&&ME.cla.slug)===antes&&mandaNoTime()===donoA)return}
  clearTimeout(MUDOU);MUDOU=setTimeout(function(){
   if(document.body.classList.contains('lock')||(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))return avisoNovo();
   if(!MEXEU&&window.scrollY<80)refazerTela();else avisoNovo();
@@ -3154,6 +3165,18 @@ function chamarRede(m,c,corpo,auth){
 function loginHref(){return WORKER+'/login?r='+encodeURIComponent(SITE)}
 function sairConta(){limparGuardado();try{localStorage.removeItem('painel_token');localStorage.removeItem('painel_time')}catch(e){}SES=null;ME=null;location.hash='#/';location.reload()}
 function iniciais(n){var w=String(n||'?').trim().split(/\s+/);return (w[0].charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()}
+/* 23/12 (Juan): foto do time maior, e quem clica vê ela aberta */
+function claFoto(c,t){return c.imagem?'<button type="button" class="cla-fb" data-acao="ver-foto" aria-label="Ver a foto do time">'+claImg(c,t)+'</button>':claImg(c,t)}
+function verFoto(b){
+ var im=b.querySelector('img');if(!im)return;var nome=(b.closest('.clabar,.cla-row,.dr-id')||b).querySelector('.cn,h3'),d=document.createElement('div');
+ d.className='foto-gr';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Foto do time');
+ d.innerHTML='<figure><img src="'+esc(im.getAttribute('src'))+'" alt="Foto do time"><figcaption>'+esc(nome?nome.textContent:'')+'</figcaption></figure><button type="button" class="foto-x" aria-label="Fechar">'+ic('<path d="M6 6l12 12M18 6L6 18"/>')+'</button>';
+ var sair=function(){d.remove();document.removeEventListener('keydown',tecla,true);b.focus({preventScroll:true})},tecla=function(e){if(e.key==='Escape'){e.stopPropagation();sair()}else if(e.key==='Tab'){e.preventDefault();d.querySelector('button').focus()}};
+ d.addEventListener('click',function(e){if(!e.target.closest('img'))sair()});document.addEventListener('keydown',tecla,true);document.body.appendChild(d);d.querySelector('button').focus();
+}
+function mandaNoTime(){return !!(ME&&ME.cla&&(ME.cla.eu_sou_dono||ME.cla.eu_sou_admin))}
+/* sair do time não fica mais à mão: quem é membro abre o time, e a saída está lá dentro */
+function btnTime(){return '<button class="btn g sm" type="button" data-acao="abrir-opcoes">'+(mandaNoTime()?'Opções do time':'Sobre o time')+'</button>'}
 function claImg(c,t){return '<div class="cla-img '+(t||'')+'">'+(c.imagem?'<img src="'+esc(c.imagem)+'" alt="">':esc(iniciais(c.nome)))+'</div>'}
 function dizer(id,txt,ok){if(id==='msg-opc'&&OPC)OPC.msg=txt?[txt,!!ok]:null;var m=el(id);if(!m)return;m.textContent=txt||'';m.className='msg'+(txt?(ok?' ok':' err'):'')}
 function armar(b,txt){
@@ -3264,7 +3287,7 @@ function linkMenu(x,curto){
  return '<a '+(x.s?'href="#/cla/'+esc(ROTA.id)+'/'+x.s+'" data-sec="'+x.s+'"':'href="'+x.h+'"')+(x.on?' class="on"':'')+'><i>'+ic(IC0[x.n])+'</i>'+(curto?'<span>'+(x.b||x.t)+'</span>':'<span class="nl">'+x.t+'</span>'+(x.em?'<em id="nb">'+NB+'</em>':''))+'</a>';
 }
 function desenharPromo(){
- var p=el('promo'),dono=ME&&ME.cla&&ME.cla.eu_sou_dono;
+ var p=el('promo'),dono=mandaNoTime();
  /* 21/12 (Juan): com menos de 3 pessoas o convite fica no topo da página do time; a partir de 3, só aqui na barra */
  if(dono&&ROTA.t==='cla'&&ME&&ME.cla&&ME.cla.slug===ROTA.id&&!(ME.cla.total<3)){
   p.style.display='';
@@ -3485,9 +3508,9 @@ function montarPerfil(j,p,propria,grupo){
 function claCardHtml(){
  var c=ME&&ME.cla;
  if(c){
-  return '<h4>Meu time</h4><div class="cla-row">'+claImg(c,'lg')+'<div><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros'+(c.eu_sou_dono?' - você é o dono':'')+'</small></div><div class="gr">'
+  return '<h4>Meu time</h4><div class="cla-row">'+claFoto(c,'lg')+'<div><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros'+(c.eu_sou_dono?' - você é o dono':c.eu_sou_admin?' - você é administrador':'')+'</small></div><div class="gr">'
    +'<a class="btn y sm" href="#/cla/'+esc(c.slug)+'">Abrir página do time</a>'
-   +(c.eu_sou_dono?'<button class="btn g sm" type="button" data-acao="abrir-opcoes">Opções do time</button>':'<button class="btn red sm" type="button" data-acao="sair-cla">Sair do time</button>')
+   +btnTime()
    +'</div></div><p class="msg" id="msg-cla"></p>';
  }
  return '<h4>Meu time</h4><div class="cla-vazio"><div><h5>Criar um time</h5><p>Junte a galera para comparar os números. Você vira o dono e convida os amigos por link (até 30 membros).</p><a class="btn y sm" href="#/criar">Criar time</a></div>'
@@ -3547,15 +3570,14 @@ function telaCla(slug,meu){
   CLA_ATUAL=r.j;
   if(r.j.season){SEASON_N=r.j.season.n;SEASON_INI=r.j.season.inicio;SEASON_FIM=r.j.season.fim||null;SEASON_ANT=r.j.season.ant||null}ETAPAS=r.j.etapas||null;
   var c=r.j.cla,dono=!!(SES&&c.dono===SES.sid),meuCla=!!(ME&&ME.cla&&ME.cla.slug===c.slug);
-  document.body.classList.toggle('so-dono',dono);
-  var bar='<div class="clabar">'+claImg(c)+'<div><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros</small></div><div class="gr"><div class="per modo-t" id="modo-t" role="group" aria-label="Modo do time"><button type="button" data-mt="simples">Simples</button><button type="button" data-mt="pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>Pro</button></div>'
-   +(dono?'<button class="btn g sm" type="button" data-acao="abrir-opcoes">Opções do time</button>':'')
-   +(meuCla&&!dono?'<button class="btn red sm" type="button" data-acao="sair-cla">Sair do time</button>':'')
+  var manda=dono||(meuCla&&mandaNoTime());document.body.classList.toggle('so-dono',manda);
+  var bar='<div class="clabar">'+claFoto(c,'gr')+'<div><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros</small></div><div class="gr"><div class="per modo-t" id="modo-t" role="group" aria-label="Modo do time"><button type="button" data-mt="simples">Simples</button><button type="button" data-mt="pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>Pro</button></div>'
+   +(meuCla?btnTime():'')
    +'</div></div><p class="msg" id="msg-cla" style="margin:0"></p>';
   var eu1=SES&&(r.j.membros||[]).filter(function(m){return m.steam64===SES.sid})[0];
   var dEu=eu1?membroDados(eu1):null,avisoLigar=(eu1&&!(((dEu.partidas_pessoais!=null)?dEu.partidas_pessoais:dEu.partidas_analisadas)>0))?'<div class="aviso-ligar"><div><b>Os seus números ainda não aparecem aqui.</b><p>Ligue a leitura das suas partidas: leva 2 minutos, uma vez só, e já puxamos as últimas partidas que a Steam ainda guarda (até 8).</p></div><button class="btn y sm" type="button" data-acao="abrir-conta">Ligar minhas partidas</button></div>':'';
   if(slug===CLA_PADRAO)avisoLigar='<div class="aviso-ligar aviso-ex"><div><b>Time de exemplo.</b><p>Pessoas e números inventados, só para você ver como o Ranko funciona. Os times de verdade só aparecem para quem é do time. Clique em alguém do ranking para ver um perfil de exemplo.</p></div>'+(SES?'':loginBtn('Entrar e criar o meu'))+'</div>';
-  view(avisoLigar+cartaoConvite(c,dono)+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
+  view(avisoLigar+cartaoConvite(c,manda)+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
   var psec=el('partidas');if(psec)psec.insertAdjacentHTML('beforebegin','<section id="mapas"></section>');
   var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML);pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section><section id="visao" class="vg"></section>');var fcs=faixaCampeaoSeason(r.j);if(fcs)pnl.insertAdjacentHTML('beforebegin',fcs)}
   aplicarModoTime();
@@ -4715,7 +4737,7 @@ function telaConvite(cod,meu){
  view('<div class="skeleton"></div>');
  chamar('GET','/convite/'+encodeURIComponent(cod)).then(function(r){
   if(meu!==TOK)return;
-  if(!r.ok){view(pagina('<h2>Convite <u>inválido</u></h2>','<p>'+esc(r.j.erro||'Esse convite não existe mais.')+' Peça um link novo para o dono do time.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':'')));return}
+  if(!r.ok){view(pagina('<h2>Convite <u>inválido</u></h2>','<p>'+esc(r.j.erro||'Esse convite não existe mais.')+' Peça um link novo para alguém que administra o time.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':'')));return}
   var c=r.j.cla,topo='<div class="cla-row" style="width:100%">'+claImg(c,'lg')+'<div><small style="margin:0 0 6px">Você foi convidado para</small><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros</small></div></div>';
   var corpo;
   if(!SES)corpo='<p>Entre com a sua conta Steam para aceitar o convite. A senha nunca passa por aqui.</p>'+loginBtn('Entrar com a Steam e aceitar');
@@ -4777,42 +4799,47 @@ function contaPrivacidade(){
   +'<p class="note"><a href="#/privacidade">Política de privacidade e cookies</a></p></div>';
 }
 function abrirOpcoes(aba){
- if(!ME||!ME.cla||!ME.cla.eu_sou_dono)return;
- OPC={aba:aba||'geral',membros:null};
+ if(!ME||!ME.cla)return;
+ OPC={aba:mandaNoTime()?(aba||'geral'):'membros',membros:null};
  renderOpc();
- var d=el('opcoes');d.setAttribute('aria-label','Opções do time');lastFocus=document.activeElement;
+ var d=el('opcoes');d.setAttribute('aria-label',mandaNoTime()?'Opções do time':'Sobre o time');lastFocus=document.activeElement;
  d.classList.add('on');d.setAttribute('aria-hidden','false');el('shade').classList.add('on');document.body.classList.add('lock');
  carregarMembros();
 }
 function carregarMembros(){
  if(!ME||!ME.cla)return Promise.resolve();
- return chamar('GET','/cla/'+encodeURIComponent(ME.cla.slug)).then(function(r){if(r.ok&&OPC){OPC.membros=r.j.membros||[];renderOpc()}});
+ return chamar('GET','/cla/'+encodeURIComponent(ME.cla.slug)).then(function(r){if(r.ok&&OPC){OPC.membros=r.j.membros||[];OPC.admins=r.j.admins||[];OPC.dono=r.j.cla&&r.j.cla.dono;renderOpc()}});
 }
 function renderOpc(){
  if(OPC&&OPC.modo==='conta')return;
  var c=ME&&ME.cla;if(!c||!OPC)return;
- var a=OPC.aba,corpo='';
+ var a=OPC.aba,corpo='',dono=!!c.eu_sou_dono,manda=mandaNoTime();
+ if(!manda&&a!=='membros'&&a!=='sair')a=OPC.aba='membros';
+ var saida='<div class="perigo"><h4>Sair do time</h4><p class="note" style="margin:0 0 12px">Você deixa de ver o ranking, as partidas e a análise deste time. Os seus números continuam com você. Para voltar, vai precisar de um convite novo.</p><button class="btn red sm" type="button" data-acao="sair-cla">Sair do time</button></div>';
  if(a==='geral'){
   corpo='<h4>Nome do time</h4><div class="campo"><input id="o-nome" type="text" maxlength="30" value="'+esc(c.nome)+'" aria-label="Nome do time"></div><button class="btn y sm" type="button" data-acao="salvar-nome">Salvar nome</button>'
    +'<h4>Imagem do time</h4><div class="img-row">'+claImg(c,'lg')+'<div style="display:grid;gap:8px"><label class="btn g sm" for="o-img" style="cursor:pointer">Escolher imagem</label><input id="o-img" type="file" accept="image/*" style="display:none">'+(c.imagem?'<button class="btn g sm" type="button" data-acao="tirar-img">Remover imagem</button>':'')+'</div></div>'
    +'<p class="note">A imagem é cortada em quadrado e reduzida automaticamente.</p>'
-   +'<div class="perigo"><h4>Zona de perigo</h4>'
+   +(!dono?saida:'<div class="perigo"><h4>Zona de perigo</h4>'
    +(c.total>1?'<p class="note" style="margin:0">Você é o dono, então só pode sair depois de passar a posse para outro membro (aba Membros).</p>':'<p class="note" style="margin:0 0 12px">Você é o único membro. Se sair, o time deixa de existir.</p><button class="btn red sm" type="button" data-acao="sair-cla">Sair e desfazer o time</button>')
-   +'</div>';
+   +'</div>');
  }else if(a==='convite'){
   corpo='<h4>Link de convite</h4><div class="link-box"><input id="o-link" type="text" readonly value="'+esc(SITE+'#/convite/'+(c.convite||''))+'" aria-label="Link de convite"><button class="btn y sm" type="button" data-acao="copiar">Copiar</button></div>'
    +'<h4 style="margin-top:22px">Mensagem pronta para WhatsApp</h4><textarea id="o-msg" class="msg-pronta" readonly rows="10" aria-label="Mensagem pronta para os amigos">'+esc(mensagemConvite(c))+'</textarea><div style="margin-top:8px"><button class="btn y sm" type="button" data-acao="copiar-msg">Copiar mensagem</button></div>'
    +'<p class="note">Quem abrir o link entra no time depois de fazer login com a Steam. Se o link vazar, gere outro: o antigo para de funcionar.</p>'
    +'<div style="margin-top:14px"><button class="btn g sm" type="button" data-acao="renovar">Gerar novo link</button></div>';
  }else{
-  var L=OPC.membros;
-  corpo='<h4>Membros ('+c.total+'/'+c.max+')</h4>'+(!L?'<div class="skeleton" style="height:120px"></div>':L.map(function(m){
-   var p=membroDados(m),eu=SES&&m.steam64===SES.sid;
-   return '<div class="mrow">'+av(p)+'<div class="nm">'+esc(p.apelido)+(eu?' <span class="tagx" style="margin:0 0 0 6px">Você</span>':'')+'</div>'
-    +(eu?'<span class="tagx" style="margin:0">Dono</span>':'<div class="bt"><button class="btn g sm" type="button" data-acao="posse" data-id="'+m.steam64+'">Passar posse</button><button class="btn red sm" type="button" data-acao="expulsar" data-id="'+m.steam64+'">Expulsar</button></div>')+'</div>'}).join(''));
+  var L=OPC.membros,A=OPC.admins||[],peso=function(m){return m.steam64===OPC.dono?0:A.indexOf(m.steam64)>-1?1:2};
+  corpo='<h4>Membros ('+c.total+'/'+c.max+')</h4>'+(dono?'<p class="note" style="margin:0 0 10px">Administrador cuida do nome, da foto, do convite e dos membros. Só você escolhe quem é.</p>':'')
+  +(!L?'<div class="skeleton" style="height:120px"></div>':L.slice().sort(function(x,y){return peso(x)-peso(y)}).map(function(m){
+   var p=membroDados(m),eu=SES&&m.steam64===SES.sid,k=peso(m),id=' data-id="'+m.steam64+'"',b='';
+   if(dono&&!eu)b='<button class="btn g sm" type="button" data-acao="'+(k===1?'tirar-admin':'dar-admin')+'"'+id+'>'+(k===1?'Tirar administrador':'Tornar administrador')+'</button><button class="btn g sm" type="button" data-acao="posse"'+id+'>Passar posse</button>';
+   if(manda&&!eu&&(dono||k===2))b+='<button class="btn red sm" type="button" data-acao="expulsar"'+id+'>Expulsar</button>';
+   return '<div class="mrow">'+av(p)+'<div class="nm"><a href="#/jogador/'+esc(m.steam64)+'">'+esc(p.apelido)+'</a>'+(eu?' <span class="tagx">Você</span>':'')+(k===0?' <span class="tagx">Dono</span>':k===1?' <span class="tagx adm">Administrador</span>':'')+'</div>'+(b?'<button class="btn g sm" type="button" data-acao="gerir" aria-expanded="false">Gerenciar</button><div class="bt" hidden>'+b+'</div>':'')+'</div>'}).join(''));
  }
- el('opcoes').innerHTML='<div class="dr-hero"><button class="dr-x" aria-label="Fechar">'+ic('<path d="M6 6l12 12M18 6L6 18"/>')+'</button><div class="dr-id">'+claImg(c,'lg')+'<div><h3>'+esc(c.nome)+'</h3><div class="dr-tags"><span class="tagx">Opções do time</span><span class="tagx">'+c.total+'/'+c.max+' membros</span></div></div></div></div>'
-  +'<div class="opc-tabs" role="tablist">'+[['geral','Geral'],['convite','Convite'],['membros','Membros']].map(function(x){return '<button type="button" role="tab" data-acao="aba" data-aba="'+x[0]+'" class="'+(x[0]===a?'on':'')+'" aria-selected="'+(x[0]===a)+'">'+x[1]+'</button>'}).join('')+'</div>'
+ if(a==='sair')corpo=saida;
+ el('opcoes').innerHTML='<div class="dr-hero"><button class="dr-x" aria-label="Fechar">'+ic('<path d="M6 6l12 12M18 6L6 18"/>')+'</button><div class="dr-id">'+claFoto(c,'lg')+'<div><h3>'+esc(c.nome)+'</h3><div class="dr-tags"><span class="tagx">'+(dono?'Você é o dono':manda?'Você é administrador':'Você é membro')+'</span><span class="tagx">'+c.total+'/'+c.max+' membros</span></div></div></div></div>'
+  +'<div class="opc-tabs" role="tablist">'+(manda?[['geral','Geral'],['convite','Convite'],['membros','Membros']]:[['membros','Membros'],['sair','Opções do time']]).map(function(x){return '<button type="button" role="tab" data-acao="aba" data-aba="'+x[0]+'" class="'+(x[0]===a?'on':'')+'" aria-selected="'+(x[0]===a)+'">'+x[1]+'</button>'}).join('')+'</div>'
   +'<div class="opc-body">'+corpo+'<p class="msg'+(OPC.msg?(OPC.msg[1]?' ok':' err'):'')+'" id="msg-opc">'+(OPC.msg?esc(OPC.msg[0]):'')+'</p></div>';
 }
 function lerImagem(file){
@@ -4820,7 +4847,7 @@ function lerImagem(file){
   var url=URL.createObjectURL(file),im=new Image();
   im.onload=function(){
    URL.revokeObjectURL(url);
-   var tam=[256,192,128],fm=['image/webp','image/jpeg'],qs=[.85,.7,.55,.4];
+   var tam=[512,384,256,192,128],fm=['image/webp','image/jpeg'],qs=[.85,.7,.55,.4];
    for(var a=0;a<tam.length;a++)for(var b=0;b<fm.length;b++)for(var q=0;q<qs.length;q++){
     var t=tam[a],c=document.createElement('canvas');c.width=c.height=t;
     var x=c.getContext('2d'),s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2;
@@ -4841,7 +4868,7 @@ function copiar(txt,inp){
 }
 function depoisDeMudar(){ /* atualiza ME, a lista e a página aberta por baixo */
  return refazerEu().then(function(){
-  if(!ME||!ME.cla||!ME.cla.eu_sou_dono){fecharTudo();rotear(true);return}
+  if(!ME||!ME.cla){fecharTudo();rotear(true);return}
   renderOpc();
   if(ROTA.t==='cla'||ROTA.t==='jogador')rotear(true);
   return carregarMembros();
@@ -4965,7 +4992,7 @@ document.addEventListener('click',function(e){
  }
  if(ac==='sair-cla'){
   var dono=ME&&ME.cla&&ME.cla.eu_sou_dono;
-  if(!armar(b,dono?'Desfazer o time?':'Confirmar saída?'))return;
+  if(!armar(b,dono?'Desfazer o time?':'Sair mesmo do time?'))return;
   b.disabled=true;
   chamar('POST','/sair',{},true).then(function(r){
    if(!r.ok){b.disabled=false;dizer(el('msg-opc')?'msg-opc':'msg-cla',r.j.erro||'Não consegui sair do time.',false);return}
@@ -4993,12 +5020,21 @@ document.addEventListener('click',function(e){
    refazerEu().then(function(){renderOpc();dizer('msg-opc','Novo link gerado. O antigo parou de funcionar.',true)});
   });return;
  }
+ if(ac==='ver-foto'){verFoto(b);return}
+ if(ac==='gerir'){var bt=b.nextElementSibling,abre=bt.hidden;[].forEach.call(document.querySelectorAll('.mrow .bt'),function(x){x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')});bt.hidden=!abre;b.setAttribute('aria-expanded',String(abre));return}
+ if(ac==='dar-admin'||ac==='tirar-admin'){
+  if(!armar(b,ac==='dar-admin'?'Confirmar administrador?':'Tirar mesmo?'))return;b.disabled=true;
+  chamar('POST','/cla/admin',{steam64:b.getAttribute('data-id'),on:ac==='dar-admin'},true).then(function(r){
+   if(!r.ok){b.disabled=false;dizer('msg-opc',r.j.erro||'Não consegui fazer isso.',false);return}
+   carregarMembros().then(function(){dizer('msg-opc',ac==='dar-admin'?'Novo administrador escolhido.':'Não é mais administrador.',true)});
+  });return;
+ }
  if(ac==='expulsar'||ac==='posse'){
   if(!armar(b,ac==='posse'?'Passar a posse?':'Expulsar?'))return;
   b.disabled=true;
   chamar('POST',ac==='posse'?'/cla/posse':'/cla/expulsar',{steam64:b.getAttribute('data-id')},true).then(function(r){
    if(!r.ok){b.disabled=false;dizer('msg-opc',r.j.erro||'Não consegui fazer isso.',false);return}
-   depoisDeMudar().then(function(){if(ME&&ME.cla&&ME.cla.eu_sou_dono)dizer('msg-opc',ac==='posse'?'Posse passada.':'Membro removido.',true)});
+   depoisDeMudar().then(function(){if(OPC&&el('msg-opc'))dizer('msg-opc',ac==='posse'?'Posse passada.':'Membro removido.',true)});
   });return;
  }
 });
