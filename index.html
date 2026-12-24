@@ -3700,14 +3700,16 @@ function vgIr(m){
  return '#/partida/'+m.p+'/'+foco+(PT&&PT.slug?'/cla/'+encodeURIComponent(PT.slug):'');
 }
 function vgPlacar(m){return m.pl?m.pl[0]+' - '+m.pl[1]:'–'}
-function vgRes(m){return m.w===1?'<span class="vg-pill v">V</span>':m.w===0?'<span class="vg-pill d">D</span>':'<span class="vg-pill">–</span>'}
+/* 24/12: empate = partida com placar igual (sem vencedor); sem placar, continua "–" */
+function ehEmpate(m){return !!m&&m.w==null&&!!m.pl&&m.pl[0]===m.pl[1]}
+function vgRes(m){return m.w===1?'<span class="vg-pill v">V</span>':m.w===0?'<span class="vg-pill d">D</span>':'<span class="vg-pill"'+(ehEmpate(m)?' title="Empate">E':'>–')+'</span>'}
 /* números do período (puro: usado pelos blocos e pelos testes) */
 function vgNumeros(L){
  var n=L.length,v=L.filter(function(m){return m.w===1}).length,d=L.filter(function(m){return m.w===0}).length;
  var seq=null;for(var i=0;i<L.length;i++){var w=L[i].w;if(w==null)break;if(!seq)seq={w:w,n:1};else if(seq.w===w)seq.n++;else break}
  var mp={};L.forEach(function(m){var k=nomeMapa(m.mapa);var o=mp[k]||(mp[k]={mapa:k,chave:m.mapa,n:0,v:0,d:0});o.n++;if(m.w===1)o.v++;else if(m.w===0)o.d++});
  var mapas=Object.keys(mp).map(function(k){return mp[k]}).sort(function(a,b){return b.n-a.n||b.v-a.v||a.mapa.localeCompare(b.mapa)});
- return {n:n,v:v,d:d,apr:v+d?Math.round(100*v/(v+d)):null,seq:seq,mapas:mapas,ultima:L[0]||null};
+ return {n:n,v:v,d:d,e:L.filter(ehEmpate).length,apr:v+d?Math.round(100*v/(v+d)):null,seq:seq,mapas:mapas,ultima:L[0]||null};
 }
 /* resenha do período (puro) */
 function vgResenha(L){
@@ -3781,9 +3783,9 @@ function vgManchete(P,N){
  var masc=P.k==='mes'; /* 21/12: "Mês equilibrado" (masculino); semana e season no feminino */
  var tom=N.apr==null?'':N.v===N.d?(masc?'equilibrado':'equilibrada'):N.v>N.d?(masc?'bom':'boa'):'difícil'; /* 23/12 (Juan): equilibrado só com metade de vitórias */
  var per=P.k==='mes'?'Mês':P.k==='season'?'Season':'Semana';
- var u=N.ultima,ult=u&&u.w!=null?(u.w===1?'Venceram':'Perderam')+' a última, na '+nomeMapa(u.mapa)+(u.pl?' por '+u.pl[0]+' a '+u.pl[1]:'')+'.':'';
+ var u=N.ultima,ult=u&&u.w!=null?(u.w===1?'Venceram':'Perderam')+' a última, na '+nomeMapa(u.mapa)+(u.pl?' por '+u.pl[0]+' a '+u.pl[1]:'')+'.':ehEmpate(u)?'Empataram a última, na '+nomeMapa(u.mapa)+', em '+u.pl[0]+' a '+u.pl[1]+'.':'';
  var seq=N.seq&&N.seq.n>=3?(N.seq.w===1?' Estão em '+N.seq.n+' vitórias seguidas.':' Vêm de '+N.seq.n+' derrotas seguidas.'):'';
- return (tom?per+' '+tom+': ':per+': ')+N.v+(N.v===1?' vitória':' vitórias')+' e '+N.d+(N.d===1?' derrota.':' derrotas.')+' '+ult+seq;
+ return (tom?per+' '+tom+': ':per+': ')+N.v+(N.v===1?' vitória':' vitórias')+(N.e?', ':' e ')+N.d+(N.d===1?' derrota':' derrotas')+(N.e?' e '+N.e+(N.e===1?' empate':' empates'):'')+'.'+' '+ult+seq;
 }
 function vgBarVD(v,d){var t=v+d||1;return '<div class="vg-bar" role="img" aria-label="'+v+' vitórias e '+d+' derrotas"><i class="bw" style="width:'+(100*v/t)+'%"></i><i class="bl" style="width:'+(100*d/t)+'%"></i></div>'}
 function vgNum(v,k,c){return '<div class="vg-nu"><b class="'+(c||'')+'">'+v+'</b><span>'+k+'</span></div>'}
@@ -3890,7 +3892,7 @@ function desenharPartidasTime(){
  box.innerHTML='<div class="hist-w"><table class="hist hist-t"><thead><tr><th>Data</th><th>Mapa</th><th>Resultado</th><th>Quem jogou (abates / mortes)</th>'+(temAn?'<th>Analyst</th>':'')+'</tr></thead><tbody>'
   +L.map(function(m,ix){var d=new Date(m.t);
    var dt=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);
-   var res=m.w==null?'<span class="res">–</span>':m.w?'<span class="res v">Vitória</span>':'<span class="res d">Derrota</span>';
+   var res=m.w==null?'<span class="res">'+(ehEmpate(m)?'Empate':'–')+'</span>':m.w?'<span class="res v">Vitória</span>':'<span class="res d">Derrota</span>';
    var q=(m.jogadores||[]).slice().sort(function(a,b){return (b.k||0)-(a.k||0)}).map(function(x){var o={steam64:x.steam64,apelido:x.nome||'?',avatar:x.avatar};return '<span class="pj">'+av(o,'sm')+esc(x.nome||'?')+' <b>'+(x.k==null?'–':x.k)+' / '+(x.d==null?'–':x.d)+'</b></span>'}).join('');
    var nj=(m.jogadores||[]).length,comp=nj<5?5-nj:0;
    if(comp)q+='<span class="pt-comp" title="Jogadores de fora do time completaram a partida">+'+comp+(comp>1?' completes':' complete')+'</span>';
@@ -4038,7 +4040,7 @@ function momentosDe(v){
  });
  var ot=R.filter(function(r){return r.n>24});
  if(ot.length){var g=ot.filter(function(r){return r.v==='nos'}).length;
-  T.push({tit:'Prorrogação',pl:[g,ot.length-g],L:[{n:25,ok:g>ot.length-g,t:'Todo mundo armado desde o 1º round. O seu time venceu '+g+' de '+ot.length+'.'}]})}
+  T.push({tit:'Prorrogação',pl:[g,ot.length-g],L:[{n:25,ok:g>ot.length-g,e:g===ot.length-g,t:'Todo mundo armado desde o 1º round. O seu time venceu '+g+' de '+ot.length+'.'}]})}
  return T;
 }
 function pistolsTxt(R){
@@ -4210,7 +4212,7 @@ function htmlAnalisePartida(v,o){
  var leg='Como ler\nAzul: round vencido como CT\nLaranja: round vencido como TR\nP: pistol (1º round do 1º e do 2º tempo)\nEstrela: clutch vencido\nNúmero em vermelho: first kill do adversário\nBandeira: último round da partida\n\nToque em um round para ver o que aconteceu nele.';
  var mom='<div class="apx-c apx-mom"><div class="apx-h'+(SEM_TITULO_PLACAR?' apx-h-sem':'')+'">'+(SEM_TITULO_PLACAR?'<span class="apx-dica apx-h4i">'+info(leg)+'Toque em um round para saber mais</span>':(o.semPlacar?'<div><h4 class="apx-h4i">Round a round '+info(leg)+'</h4><span class="apx-dica">Toque em um round para saber mais</span></div>':'<h4 class="apx-h4i">Round a round '+info(leg)+'</h4>')+(o.semPlacar?placarFinal(v):'<span class="apx-dica">Toque em um round para saber mais</span>'))+'</div>'+(ALT_PLACAR==='limpo'?placarLimpo(v):'')+linhaRounds(v)+resumoPartida(v,true)+'</div>';
  var M=momentosDe(v);
- var mc='<div class="apx-c apx-mc"><h4>Momentos-chave</h4>'+M.map(function(t){return '<div class="mc-t"><div class="mc-h"><span>'+esc(t.tit)+'</span><b>'+t.pl[0]+' - '+t.pl[1]+'</b></div><ul>'+t.L.map(function(x){return '<li class="'+(x.ok?'ok':'no')+'"><span class="mc-n">'+x.n+'</span><span class="mc-tx">'+esc(x.t)+'</span><span class="mc-r">'+(x.ok?'Venceu':'Perdeu')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
+ var mc='<div class="apx-c apx-mc"><h4>Momentos-chave</h4>'+M.map(function(t){return '<div class="mc-t"><div class="mc-h"><span>'+esc(t.tit)+'</span><b>'+t.pl[0]+' - '+t.pl[1]+'</b></div><ul>'+t.L.map(function(x){return '<li class="'+(x.e?'':x.ok?'ok':'no')+'"><span class="mc-n">'+x.n+'</span><span class="mc-tx">'+esc(x.t)+'</span><span class="mc-r">'+(x.e?'Empatou':x.ok?'Venceu':'Perdeu')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
  var cards=cartoesPorque(v),at=pontosAtencao(v);
  var tp=tipoResultado(v);
  var porque='<section class="apx-pq"><div class="pq-top"><h4>Por que seu time '+(v.venceu===false?'perdeu':v.venceu===true?'ganhou':'empatou')+'</h4><span class="tipo tipo-'+tp.cls+'">'+esc(tp.t)+'</span>'+(tp.d?'<span class="tipo-d">'+esc(tp.d)+'</span>':'')+'</div><div class="pq-g">'
@@ -4497,7 +4499,7 @@ function carregarHist(id){
 }
 function linhaHist(p){
  var c=p.w===1?'v':p.w===0?'d':'',kd=p.d?p.k/p.d:p.k;
- var sc=p.pl?'<div class="hx-sc '+c+'">'+(p.w===1?'<span class="sr">Vitória </span>':p.w===0?'<span class="sr">Derrota </span>':'')+p.pl[0]+' - '+p.pl[1]+'</div>':'<div class="hx-sc e">'+(p.w===1?'Vitória':p.w===0?'Derrota':'–')+'</div>';
+ var sc=p.pl?'<div class="hx-sc '+c+'">'+(p.w===1?'<span class="sr">Vitória </span>':p.w===0?'<span class="sr">Derrota </span>':'<span class="sr">Empate </span>')+p.pl[0]+' - '+p.pl[1]+'</div>':'<div class="hx-sc e">'+(p.w===1?'Vitória':p.w===0?'Derrota':'–')+'</div>';
  var cel='<div class="hx-m">'+mapaIcone(p.mapa)+'<span>'+esc(nomeMapa(p.mapa))+'</span></div><div class="hx-dt">'+dataBR(p.t)+'</div>'+sc
   +'<div class="hx-rk">'+seloRank(p.rk)+(p.rkd!=null?'<b class="hx-rd '+(p.rkd>0?'p':p.rkd<0?'n':'')+'">'+(p.rkd>0?'+':p.rkd<0?'−':'')+rtNum(Math.abs(p.rkd))+'</b>':'')+'</div><div class="hx-n hx-ab">'+p.k+'</div><div class="hx-n hx-mo">'+p.d+'</div><div class="hx-n hx-kd '+(kd>=1?'p':'n')+'">'+kdTxt(p.k,p.d)+'</div>'
   +'<div class="hx-n hx-adr">'+(p.adr==null?'–':f(p.adr,0))+'</div><div class="hx-n hx-ka">'+(p.kast==null?'–':f(p.kast*100,0)+'%')+'</div>'
@@ -4506,14 +4508,14 @@ function linhaHist(p){
 }
 function desenharHist(){
  var box=el('hist-sec');if(!box)return;
- var L=HX.L,v=0,d=0,k=0,m=0,cont={};
+ var L=HX.L,v=0,d=0,k=0,m=0,cont={},em=L.filter(ehEmpate).length;
  L.forEach(function(p){if(p.w===1)v++;else if(p.w===0)d++;k+=p.k;m+=p.d;var n=nomeMapa(p.mapa);cont[n]=(cont[n]||0)+1});
  var top=Object.keys(cont).sort(function(a,b){return cont[b]-cont[a]})[0];
  var vis=L.filter(function(p){return HX.f==='todas'||(HX.f==='v'?p.w===1:p.w===0)});
  var FB=[['todas','Todas'],['v','Vitórias'],['d','Derrotas']];
  box.innerHTML='<div class="hx"><div class="hx-h"><h4>Histórico de partidas '+info('Clique em uma partida para ver os 10 jogadores. As partidas lidas antes dessa função mostram só os seus números. O Premier Rating é o do dia da partida.')+'</h4>'
   +'<div class="hx-f">'+FB.map(function(x){return '<button type="button" class="hx-fb'+(HX.f===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div>'
-  +'<div class="hx-sum"><span>Últimas '+L.length+': <b>'+v+'V - '+d+'D</b></span><span>K/D médio <b>'+kdTxt(k,m)+'</b></span>'+(top?'<span>Mapa mais jogado <b>'+esc(top)+'</b></span>':'')+'</div>'
+  +'<div class="hx-sum"><span>Últimas '+L.length+': <b>'+v+'V - '+d+'D'+(em?' - '+em+'E':'')+'</b></span><span>K/D médio <b>'+kdTxt(k,m)+'</b></span>'+(top?'<span>Mapa mais jogado <b>'+esc(top)+'</b></span>':'')+'</div>'
   +'<div class="hx-l"><div class="hx-r hx-th"><div>Mapa</div><div>Data</div><div>Placar</div><div class="hx-rk">Premier Rating</div><div class="hx-n">Abates</div><div class="hx-n">Mortes</div><div class="hx-n">K/D</div><div class="hx-n hx-adr">ADR</div><div class="hx-n hx-ka">KAST</div><div class="hx-va"></div></div>'
   +(vis.length?vis.slice(0,HX.n).map(linhaHist).join(''):'<div class="hx-r" style="display:block;color:var(--muted)">Nenhuma partida nesse filtro.</div>')
   +(vis.length>HX.n?'<button type="button" class="hx-mais">Mostrar mais ('+(vis.length-HX.n)+')</button>':'')+'</div></div>';
