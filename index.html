@@ -2263,12 +2263,40 @@ body{background:var(--bg)}
 .pm-a p{grid-column:1/-1;display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;margin:0;font:500 16px/1.4 var(--body);color:var(--muted)}.pm-a p b{color:var(--text);font-weight:700}.pm-g{display:flex;align-items:flex-start;margin-left:32px;padding-left:32px;border-left:1px solid var(--line)}
 @media(max-width:760px){.pm{flex-direction:column;padding:22px 18px}.pm-a{grid-template-columns:1fr auto;gap:16px}.pm-b{grid-column:1/-1;order:3;margin:0}.pm-a p{order:4;flex-direction:column}.pm-g{margin:18px 0 0;padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}.pm-g .pm-x{width:100%;grid-template-columns:1fr auto;align-items:center}}
 .pm{background:radial-gradient(70% 160% at 78% 110%,rgba(var(--t-rgb),.26),transparent 70%),linear-gradient(0deg,rgba(var(--t-rgb),.07),rgba(var(--t-rgb),.07)),var(--panel);border-color:rgba(var(--t-rgb),.3)}.pm-g{border-color:rgba(var(--t-rgb),.3)}@media(max-width:760px){.pm{background:radial-gradient(130% 60% at 80% 105%,rgba(var(--t-rgb),.26),transparent 70%),linear-gradient(0deg,rgba(var(--t-rgb),.07),rgba(var(--t-rgb),.07)),var(--panel)}.pm-b+.pm-x{justify-items:end}}
-/* 24/12: selo de rating (retângulo reto, faixa de luz na esquerda) */
-.rt{--k:#b4bac4;--e:#7d8490;--x:#eceef2;height:32px;color:var(--x);font:900 17px/1 var(--body);letter-spacing:.005em;border:0;border-radius:0;background:none;filter:drop-shadow(0 2px 8px color-mix(in srgb,var(--k) 38%,transparent))}
-.rt::before{content:none}
-.rt>b{display:flex;flex:1;align-items:center;justify-content:center;min-width:78px;padding:5.8px 12px 0 17px;box-sizing:border-box;font-weight:900;border:0;border-radius:0;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 70%,#fff),var(--k) 45%,var(--e)) 0 0/5px 100% no-repeat,radial-gradient(85% 130% at 0 50%,color-mix(in srgb,var(--k) 58%,transparent),transparent 85%),#17181c}
-.rt-1{--k:#a5d4ff;--e:#62a5ec;--x:#d6eaff}.rt-2{--k:#5b9bff;--e:#1f5fe0;--x:#c3d9ff}.rt-3{--k:#bf7bff;--e:#7a2fd6;--x:#e8d0ff}.rt-4{--k:#ff6db5;--e:#d02a80;--x:#ffcde5}.rt-5{--k:#ff6a5e;--e:#cf2222;--x:#ffd0cb}.rt-6{--k:#ffdc4a;--e:#e6a400;--x:#ffeb9c}.rt-s{--k:#6a707c;--e:#454a54;--x:#d5d8de;font-size:15px}
-.pl .rt,.hx .rt,.dx .rt{height:27px;font-size:15px}.pl .rt>b,.hx .rt>b,.dx .rt>b{min-width:0;padding:3.2px 8px 0 12px;background-size:4px 100%,auto,auto}.hx .rt,.dx .rt,.dx-t td.c .rt{width:84px}.rt-op .rt{border-radius:0}
+/* 24/12: selo de rating, desenho v4 do Juan: duas faixas e o fundo 1px mais baixo que elas, sem contorno nem brilho */
+.rt{--f:4px;height:34px;color:var(--rc);font:italic 700 17px/1 var(--body);font-variant-numeric:tabular-nums;letter-spacing:0;border:0;border-radius:0;background:none}
+.rt::before{content:"";flex:none;width:var(--f);margin-right:1px;background:var(--rc)}
+.rt>b{position:relative;display:flex;flex:1;align-items:center;justify-content:center;box-sizing:border-box;min-width:70px;margin:1px 0 1px var(--f);padding:4.9px 6px 0 6.1px;background:var(--rbg);font-weight:700}
+.rt>b::before{content:"";position:absolute;left:calc(var(--f)*-1);top:-1px;bottom:-1px;width:var(--f);background:var(--rc)}
+.rt-s{font-size:15px}
+.pl .rt,.hx .rt,.dx .rt,.dx-t td.c .rt{--f:3px;width:auto;height:30px;font-size:15px}.pl .rt>b,.hx .rt>b,.dx .rt>b{min-width:60px;padding:3.5px 0 0 .55px}.rt-op .rt{border-radius:0}
+
+.apx-mp{display:flex;align-items:center;gap:16px;min-width:0}.apx-sb{padding:24px 32px;min-height:112px;box-sizing:border-box}.apx-tm,.apx-res{margin:0 0 4px;font-size:24px}.apx-k{font-size:16px;font-weight:500}
+.dx-t th.c,.dx-t td.c{text-align:right}
+.dx-t th,.dx-t td{padding:12px 8px}.dx-t th:last-child,.dx-t td:last-child{padding-right:28px}.dx-t th:first-child,.dx-t td:first-child{padding-left:28px}.dx-t th{font-size:14px;font-weight:500}.dx-t td{font-weight:600}.dx-t td.dx-rt{font-size:20px;font-weight:800}.dx-j .av,.dx-ini{width:40px!important;height:40px!important}
+@media(max-width:640px){.dx-t th,.dx-t td{padding:10px 5px}.dx-t th:first-child,.dx-t td:first-child{padding-left:12px}.dx-t th:last-child,.dx-t td:last-child,.dx-t th:nth-child(7),.dx-t td:nth-child(7){padding-right:14px}.dx-t td.dx-rt{font-size:16px}.dx-j .av,.dx-ini{width:28px!important;height:28px!important}.apx-sb{padding:18px;gap:10px 16px;min-height:0}}
+
+.so-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mn-ab~#mn-placar .dx-t{background:none;border:0;border-radius:0;margin-bottom:28px}.mn-ab~#mn-placar .dx-t td:first-child,.mn-ab~#mn-placar .dx-t th:first-child{background:var(--panel)}
+.mn-ab~#mn-placar .dx-t tr.eu td{background:color-mix(in srgb,var(--t) 8%,var(--panel))}
+.dx-eq{border-bottom:0;padding:14px 28px 6px}.dx-t th{font-size:16px}.dx-t td,.dx-t td.dx-rt{font-size:16px}.dx-t table{min-width:1000px}
+.apx-mc li.ok .mc-n{background:color-mix(in srgb,var(--win) 20%,transparent);color:var(--win)}.apx-mc li.no .mc-n{background:color-mix(in srgb,var(--red) 20%,transparent);color:var(--red-text)}
+.mn-t{grid-template-columns:minmax(0,1fr)}.mn-ld>.mn-r{margin:16px 0 20px}.mn-ld>.mn-r i{height:12px;border-radius:3px}
+@media(max-width:1100px){.dx-eq{min-width:1000px}}
+@media(max-width:640px){.dx-eq{min-width:0;padding:12px 12px 4px}.dx-t table{min-width:0}.dx-t th{font-size:14px}.dx-t td,.dx-t td.dx-rt{font-size:16px}.dx-rkm{font-size:14px}.apx-k{font-size:14px;white-space:nowrap}}
+.mn-ab~#mn-placar .dx-t:last-child{margin-bottom:0}.mn-ab~.mn-p .dx-an .so-leitor+.an-det{padding-top:0;margin-top:0}
+@media(min-width:1101px){.at-g:has(.at-c:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.at-g:has(.at-c:nth-child(5):last-child) .at-c{grid-column:span 2}.at-g:has(.at-c:nth-child(5):last-child) .at-c:nth-child(n+4){grid-column:span 3}}
+@media(max-width:640px){.apx-mp{gap:12px}.apx-pl{font-size:36px;gap:8px}.apx-pl i{font-size:24px}.apx-tm,.apx-res{font-size:20px}}
+
+.dx-quando{display:none}
+@media(max-width:640px){.dx-quando{display:block;margin:16px 0 0;text-align:center;color:var(--muted);font:500 14px var(--body)}
+.apx-sb{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;padding:22px 20px;align-items:center}.apx-mp{display:contents}.apx-mp .fx-mi{grid-column:1;grid-row:1/3;width:44px;height:44px;margin:0}.apx-mp .fx-mi svg{width:26px;height:26px}.apx-mp>div{grid-column:2;grid-row:1;align-self:end;min-width:0}.apx-mp .apx-k{display:none}.apx-tm,.apx-res{margin:0;line-height:1.15}
+.apx-dir{grid-column:2;grid-row:2;align-self:start;display:block}.apx-res{font-size:16px}
+.apx-pl{grid-column:3;grid-row:1/3;position:relative;font-size:40px}.apx-sb:has(.apx-virada){padding-top:34px}.apx-pl .apx-virada{position:absolute;left:50%;top:auto;bottom:calc(100% + 4px);transform:translateX(-50%);font-size:12px;letter-spacing:.3em;padding-left:.3em}}
+
+.apx-leg-m{display:none}@media(max-width:760px){.apx-leg-m{display:flex}}
+@media(max-width:480px){.mv dt{white-space:normal!important;min-width:0}.mv-ch{gap:4px}.mv dd{flex:none}.rs-p.rs-4>div{flex:1 1 0;min-width:0;padding:12px 8px 12px 10px}.rs-p.rs-4 b{font-size:16px;overflow:visible}}
+.hx-th,.hx-th .hx-n{font-size:14px;font-weight:500}.hx-n{font-weight:600}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
@@ -4259,7 +4287,7 @@ function pontosAtencao(v){
  if(pe.length)A.push({k:'eco',p:.4,titulo:'Armado perdendo para eco',texto:'O seu time perdeu '+(pe.length===1?'1 round armado':pe.length+' rounds armados')+' para o adversário de eco (round '+pe.map(function(r){return r.n}).join(', ')+').'});
  return A.slice(0,6);
 }
-function viradaNoCab(v){var c=el('dx-cab');if(!c||c.querySelector('.apx-virada'))return;var vi=viradaDe(v);if(vi&&vi.tipo==='fez')c.insertAdjacentHTML('beforeend',tagVirada())}
+function viradaNoCab(v){var c=el('dx-cab');if(!c||c.querySelector('.apx-virada'))return;var vi=viradaDe(v);if(vi&&vi.tipo==='fez')(c.querySelector('.apx-pl')||c).insertAdjacentHTML('beforeend',tagVirada())}
 function tagVirada(){return '<span class="apx-virada" role="status">Virada</span>'}
 // detalhe do round, em linhas (aparece flutuando ao tocar no round)
 function detRoundL(r,j,R){
@@ -4301,9 +4329,10 @@ function pizzaRounds(fat){var t=fat.reduce(function(a,b){return a+b[0]},0);if(!t
 function ladosNoCab(v){viradaNoCab(v)}
 function cabPartida(c){
  var res=c.res||'';
- return '<div class="apx-sb apx-'+(res||'e')+'"'+(c.id?' id="'+c.id+'"':'')+'><div>'+(c.k?'<span class="apx-k">'+esc(c.k)+'</span>':'')+'<b class="apx-tm">'+esc(c.nome)+'</b></div>'
+ var m=c.mapa?String(c.mapa).replace(/^de_/,''):'';
+ return '<div class="apx-sb apx-'+(res||'e')+'"'+(c.id?' id="'+c.id+'"':'')+'><div class="apx-mp">'+(m?mapaIc(m):'')+'<div><b class="apx-tm">'+(m?esc(nomeMapa(c.mapa)):esc(c.nome))+'</b><span class="apx-k">'+(c.data?c.data:'')+'</span></div></div>'
   +'<div class="apx-pl"><span class="apx-nos">'+c.nos+'</span><i>-</i><span>'+c.eles+'</span></div>'
-  +'<div class="apx-dir"><span class="apx-k">Resultado</span><b class="apx-res">'+(res==='v'?'Vitória':res==='d'?'Derrota':res==='e'?'Empate':'Partida')+'</b><span class="apx-k">'+c.rounds+' rounds'+(c.mapa?' - '+esc(nomeMapa(c.mapa)):'')+(c.data?' - '+c.data:'')+'</span></div></div>';
+  +'<div class="apx-dir"><b class="apx-res">'+(res==='v'?'Vitória':res==='d'?'Derrota':res==='e'?'Empate':'Partida')+'</b></div></div>';
 }
 // ---- tipo de vitória ou derrota (Juan, 16/12) ----
 // Vitória por atropelo: o adversário fez menos de 5 rounds.
@@ -4349,7 +4378,7 @@ function resumoPartida(v,semLado){
  var arm=armadosDe(R),f=R.filter(function(r){var c=compraDe(r,'nos');return (c==='forcado'||(c==='force'&&posPistolPerdido(R,r)))});
  var ec=R.filter(function(r){return compraDe(r,'nos')==='eco'&&!ehPistol(r)});
  var it=[['Começou de',nomeLado(R[0].l.nos)],['Mapa',nomeMapa(v.mapa||'')||'-'],['Armados vencidos',arm.n?arm.g+' de '+arm.n:'-'],['Forçados vencidos',f.length?f.filter(function(r){return r.v==='nos'}).length+' de '+f.length:'-'],['Ecos vencidos',ec.length?ec.filter(function(r){return r.v==='nos'}).length+' de '+ec.length:'-']];
- if(semLado)it=it.slice(1);
+ if(semLado)it=it.slice(2);
  return '<div class="rs-p'+(semLado?' rs-4':'')+'">'+it.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>';
 }
 // placar dentro do card (alternativa B)
@@ -4382,9 +4411,9 @@ function htmlAnalisePartida(v,o){
  var nomeTime=o.nome||(ME&&ME.cla&&ME.cla.nome)||'';
  var vi0=viradaDe(v),placar=o.semPlacar?'':cabPartida({k:nomeTime?'Seu time':'',nome:nomeTime||'Seu time',nos:v.placar.nos,eles:v.placar.eles,res:res,rounds:R.length,mapa:v.mapa}).replace(/<\/div>$/,(vi0&&vi0.tipo==='fez'?tagVirada():'')+'</div>');
  var leg='Como ler\nAzul: round vencido como CT\nLaranja: round vencido como TR\nP: pistol (1º round do 1º e do 2º tempo)\nEstrela: clutch vencido\nNúmero em vermelho: first kill do adversário\nBandeira: último round da partida\n\nToque em um round para ver o que aconteceu nele.';
- var mom='<div class="apx-c apx-mom"><div class="apx-h'+(SEM_TITULO_PLACAR?' apx-h-sem':'')+'">'+(SEM_TITULO_PLACAR?'<span class="apx-dica apx-h4i">'+info(leg)+'Toque em um round para saber mais</span>':(o.semPlacar?'<div><h4 class="apx-h4i">Round a round '+info(leg)+'</h4><span class="apx-dica">Toque em um round para saber mais</span></div>':'<h4 class="apx-h4i">Round a round '+info(leg)+'</h4>')+(o.semPlacar?placarFinal(v):'<span class="apx-dica">Toque em um round para saber mais</span>'))+'</div>'+(ALT_PLACAR==='limpo'?placarLimpo(v):'')+linhaRounds(v)+resumoPartida(v,true)+'</div>';
+ var mom='<div class="apx-c apx-mom"><div class="apx-h'+(SEM_TITULO_PLACAR?' apx-h-sem':'')+'">'+(SEM_TITULO_PLACAR?'<span class="apx-dica apx-h4i">'+info(leg)+'Toque em um round para saber mais</span>':(o.semPlacar?'<div><h4 class="apx-h4i">Round a round '+info(leg)+'</h4><span class="apx-dica">Toque em um round para saber mais</span></div>':'<h4 class="apx-h4i">Round a round '+info(leg)+'</h4>')+(o.semPlacar?'':'<span class="apx-dica">Toque em um round para saber mais</span>'))+'</div>'+(ALT_PLACAR==='limpo'?placarLimpo(v):'')+linhaRounds(v)+resumoPartida(v,true)+'</div>';
  var M=momentosDe(v);
- var mc='<div class="apx-c apx-mc"><h4>Momentos-chave</h4>'+M.map(function(t){return '<div class="mc-t"><div class="mc-h"><span>'+esc(t.tit)+'</span><b>'+t.pl[0]+' - '+t.pl[1]+'</b></div><ul>'+t.L.map(function(x){return '<li class="'+(x.e?'':x.ok?'ok':'no')+'"><span class="mc-n">'+x.n+'</span><span class="mc-tx">'+esc(x.t)+'</span><span class="mc-r">'+(x.e?'Empatou':x.ok?'Venceu':'Perdeu')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
+ var mc='<div class="apx-c apx-mc"><h4>Momentos-chave</h4>'+M.map(function(t){return '<div class="mc-t"><div class="mc-h"><span>'+esc(t.tit)+'</span></div><ul>'+t.L.map(function(x){return '<li class="'+(x.e?'':x.ok?'ok':'no')+'"><span class="mc-n">'+x.n+'</span><span class="mc-tx">'+esc(x.t)+'</span><span class="so-leitor">'+(x.e?'Empatou':x.ok?'Venceu':'Perdeu')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
  var cards=cartoesPorque(v),at=pontosAtencao(v);
  var tp=tipoResultado(v);
  var porque='<section class="apx-pq"><div class="pq-top"><h4>Por que seu time '+(v.venceu===false?'perdeu':v.venceu===true?'ganhou':'empatou')+'</h4><span class="tipo tipo-'+tp.cls+'">'+esc(tp.t)+'</span>'+(tp.d?'<span class="tipo-d">'+esc(tp.d)+'</span>':'')+'</div><div class="pq-g">'
@@ -4392,10 +4421,10 @@ function htmlAnalisePartida(v,o){
  var aten=at.length?'<section class="apx-pq apx-at2"><h4>Pontos de atenção</h4><div class="at-g">'+at.map(function(x){return '<div class="at-c"><div class="at-h">'+icAt(x.k)+'<b>'+esc(x.titulo)+'</b></div><p>'+esc(x.texto)+'</p><span class="at-imp">'+impacto(x.p||0)+'</span></div>'}).join('')+'</div></section>':'';
  var J=v.jogadores.slice().sort(function(a,b){return b.abates-a.abates});
  var mx=Math.max(1,Math.max.apply(null,J.map(function(p){return Math.max(p.abates,p.mortes)})));
- var jg='<div class="apx-c"><div class="apx-h"><h4>Cada jogador</h4><div class="apx-leg"><span><i style="background:var(--red)"></i>mortes</span><span><i style="background:var(--win)"></i>abates</span></div></div>'
-  +'<div class="apx-jw"><div class="apx-j apx-jh"><span></span><span class="apx-dr">mortes</span><span>abates</span><span class="apx-st"><span>first kill</span><span>trades</span><span>sem trade</span><span>clutches</span></span></div>'
+ var jg='<div class="apx-c"><div class="apx-h"><h4>Cada jogador</h4><div class="apx-leg apx-leg-m"><span><i style="background:var(--win)"></i>abates</span><span><i style="background:var(--red)"></i>mortes</span></div></div>'
+  +'<div class="apx-jw"><div class="apx-j apx-jh"><span></span><span class="apx-dr">abates</span><span>mortes</span><span class="apx-st"><span>first kill</span><span>trades</span><span>sem trade</span><span>clutches</span></span></div>'
   +J.map(function(p){var o2={steam64:p.steam64,apelido:p.nome,avatar:p.avatar};
-   return '<div class="apx-j"><span class="apx-nm">'+av(o2,'sm')+esc(p.nome)+'</span><span class="apx-b apx-dr"><b>'+p.mortes+'</b><i style="width:'+(p.mortes/mx*100).toFixed(1)+'%;background:var(--red)"></i></span><span class="apx-b"><i style="width:'+(p.abates/mx*100).toFixed(1)+'%;background:var(--win)"></i><b>'+p.abates+'</b></span>'
+   return '<div class="apx-j"><span class="apx-nm">'+av(o2,'sm')+esc(p.nome)+'</span><span class="apx-b apx-dr"><b>'+p.abates+'</b><i style="width:'+(p.abates/mx*100).toFixed(1)+'%;background:var(--win)"></i></span><span class="apx-b"><i style="width:'+(p.mortes/mx*100).toFixed(1)+'%;background:var(--red)"></i><b>'+p.mortes+'</b></span>'
     +'<span class="apx-st"><b data-l="first kill">'+p.aberturas_ganhas+'/'+p.aberturas_perdidas+'</b><b data-l="trades">'+p.trades_feitos+'</b><b data-l="sem trade">'+p.mortes_sem_trade+'/'+p.mortes_tradaveis+'</b><b data-l="clutches">'+p.clutches_ganhos+'/'+p.clutches+'</b></span></div>'
     +(!o.time&&p.diagnostico&&p.diagnostico.length?'<p class="apx-dg">'+p.diagnostico.map(function(t){return esc(String(t).replace(/^Ganha o primeiro duelo/,'Faz a first kill').replace(/^Perde o primeiro duelo/,'Sofre a first kill').replace(/Abrir round sozinho/,'Entrar sozinho'))}).join(' ')+'</p>':'')}).join('')+'</div></div>';
  if(o.so)return '<div class="an-det apx">'+porque+aten+mc+'</div>';
@@ -4602,12 +4631,11 @@ function gerarCartao(p,b){
   // selo Premier (desenho próprio, igual ao do site)
   if(p.rating>0){
    var si=rtFaixa(p.rating),st=rtNum(p.rating),sh=50,sy=ay+as-sh;
-   var hx=[['#b4bac4','#7d8490','#eceef2'],['#a5d4ff','#62a5ec','#d6eaff'],['#5b9bff','#1f5fe0','#c3d9ff'],['#bf7bff','#7a2fd6','#e8d0ff'],['#ff6db5','#d02a80','#ffcde5'],['#ff6a5e','#cf2222','#ffd0cb'],['#ffdc4a','#e6a400','#ffeb9c']][si],g;
-   x.font='900 32px '+D;var sw=8+22+x.measureText(st).width+22;
-   x.fillStyle='#17181c';x.fillRect(nx,sy,sw,sh);
-   g=x.createLinearGradient(nx,0,nx+sw*.85,0);g.addColorStop(0,hx[0]+'94');g.addColorStop(1,hx[0]+'00');x.fillStyle=g;x.fillRect(nx,sy,sw,sh);
-   g=x.createLinearGradient(0,sy,0,sy+sh);g.addColorStop(0,hx[0]);g.addColorStop(1,hx[1]);x.fillStyle=g;x.fillRect(nx,sy,8,sh);
-   var mt=x.measureText('0123456789');txt(st,nx+30,sy+sh/2+(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2,'900 32px '+D,hx[2]);
+   var c4=RT_F[si];
+   x.font='italic 700 34px '+D;var lt=x.measureText(st).width,bx=nx+18,bw=lt+44;
+   x.fillStyle=c4[2];x.fillRect(nx,sy,8,sh);x.fillRect(nx+10,sy,8,sh);
+   x.fillStyle=c4[3];x.fillRect(bx,sy+2,bw,sh-4);
+   var mt=x.measureText('0123456789');txt(st,bx+(bw-lt)/2,sy+sh/2+(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2,'italic 700 34px '+D,c4[2]);
   }
   // rating
   var ry=470;
@@ -4674,7 +4702,7 @@ function linhaHist(p){
  var c=p.w===1?'v':p.w===0?'d':'',kd=p.d?p.k/p.d:p.k;
  var sc=p.pl?'<div class="hx-sc '+c+'">'+(p.w===1?'<span class="sr">Vitória </span>':p.w===0?'<span class="sr">Derrota </span>':'<span class="sr">Empate </span>')+p.pl[0]+' - '+p.pl[1]+'</div>':'<div class="hx-sc e">'+(p.w===1?'Vitória':p.w===0?'Derrota':'–')+'</div>';
  var cel='<div class="hx-m">'+mapaIcone(p.mapa)+'<span>'+esc(nomeMapa(p.mapa))+'</span></div><div class="hx-dt">'+dataBR(p.t)+'</div>'+sc
-  +'<div class="hx-rk">'+seloRank(p.rk)+(p.rkd!=null?'<b class="hx-rd '+(p.rkd>0?'p':p.rkd<0?'n':'')+'">'+(p.rkd>0?'+':p.rkd<0?'−':'')+rtNum(Math.abs(p.rkd))+'</b>':'')+'</div><div class="hx-n hx-ab">'+p.k+'</div><div class="hx-n hx-mo">'+p.d+'</div><div class="hx-n hx-kd '+(kd>=1?'p':'n')+'">'+kdTxt(p.k,p.d)+'</div>'
+  +'<div class="hx-rk">'+seloRank(p.rk)+(p.rkd!=null?'<b class="hx-rd '+(p.rkd>0?'p':p.rkd<0?'n':'')+'">'+(p.rkd>0?'+':p.rkd<0?'−':'')+rtNum(Math.abs(p.rkd))+'</b>':'')+'</div><div class="hx-n hx-ab">'+p.k+'</div><div class="hx-n hx-mo">'+p.d+'</div><div class="hx-n hx-kd">'+kdTxt(p.k,p.d)+'</div>'
   +'<div class="hx-n hx-adr">'+(p.adr==null?'–':f(p.adr,0))+'</div><div class="hx-n hx-ka">'+(p.kast==null?'–':f(p.kast*100,0)+'%')+'</div>'
   +'<div class="hx-va">'+(p.p?'<span class="hx-an">Ver análise'+ic('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</div>';
  return p.p?'<a class="hx-r '+c+'" href="#/partida/'+p.p+'/'+HX.id+'">'+cel+'</a>':'<div class="hx-r '+c+'">'+cel+'</div>';
@@ -4706,7 +4734,7 @@ function analiseDoTimeNaPartida(box,cla,pa,meu){
   var livre=r.j.pro===false?['Time','R$ 20/mês']:null;
   if(livre&&!r.j.partidas){box.innerHTML=h+anPago('Time','R$ 20/mês');return}
   var v=null;(r.j.partidas||[]).forEach(function(x){if(!v&&Math.abs(x.t-pa.t)<120000)v=x});
-  if(v)ladosNoCab(v);box.innerHTML=h+(v?htmlAnalisePartida(v,{time:true,semPlacar:true,livre:livre}):'<p class="note">Essa partida não tem análise do time. A análise existe para partidas em que 3 ou mais do time jogaram, lidas depois que o Analyst foi ligado.</p>');
+  if(v)ladosNoCab(v);box.innerHTML=(v?h.replace('<h3>','<h3 class="so-leitor">'):h)+(v?htmlAnalisePartida(v,{time:true,semPlacar:true,livre:livre}):'<p class="note">Essa partida não tem análise do time. A análise existe para partidas em que 3 ou mais do time jogaram, lidas depois que o Analyst foi ligado.</p>');
  });
 }
 function telaPartida(id,foco,meu,cla){
@@ -4732,16 +4760,16 @@ var DX_R=0,DX_T=0;
 function ratingJog(p,R){if(!R)return null;var m2=p.m2||0,m3=p.m3||0,m4=p.m4||0,m5=p.m5||0,m1=p.m1!=null?p.m1:Math.max(0,p.k-2*m2-3*m3-4*m4-5*m5);
  return (p.k/R/0.679+0.7*((R-p.d)/R/0.317)+(m1+4*m2+9*m3+16*m4+25*m5)/R/1.277)/2.7}
 function linhaJog(p,focoId){
- var nome=p.steam64?'<a class="dx-j" href="#/jogador/'+p.steam64+'" title="'+esc(p.nome)+'">'+av({avatar:p.avatar,apelido:p.nome},'sm')+'<span class="nm"><span>'+esc(p.nome)+'</span>'+(p.rk>0?'<em class="dx-rkm">Premier '+rtNum(p.rk)+'</em>':'')+'</span></a>'
-  :'<span class="dx-j" title="'+esc(p.nome)+'"><i class="dx-ini">'+esc(iniciais(p.nome))+'</i><span class="nm"><span>'+esc(p.nome)+'</span><em class="dx-fora">sem Ranko</em></span></span>';
+ var nome=p.steam64?'<a class="dx-j" href="#/jogador/'+p.steam64+'" title="'+esc(p.nome)+'">'+av({avatar:p.avatar,apelido:p.nome},'sm')+'<span class="nm"><span>'+esc(p.nome)+'</span>'+(p.rk>0?'<em class="dx-rkm" title="Premier Rating" style="color:'+RT_F[rtFaixa(p.rk)][2]+'">'+rtNum(p.rk)+'</em>':'')+'</span></a>'
+  :'<span class="dx-j" title="'+esc(p.nome)+'"><i class="dx-ini">'+esc(iniciais(p.nome))+'</i><span class="nm"><span>'+esc(p.nome)+'</span>'+(p.rk>0?'<em class="dx-rkm" title="Premier Rating" style="color:'+RT_F[rtFaixa(p.rk)][2]+'">'+rtNum(p.rk)+'</em>':'')+'</span></span>';
  var z=function(n){return n?n:'<span class="z">0</span>'};
  var kd=p.d?p.k/p.d:p.k;
  return '<tr'+(SES&&p.steam64&&p.steam64===SES.sid?' class="eu"':'')+'><td>'+nome+'</td><td class="c">'+seloRank(p.rk)+'</td>'+(function(){var novo=DX_T>=RT2_PARTIDA,r2=novo?rating2(p.k,p.d,p.a||0,p.adr,p.kast,DX_R):null,rt=r2!=null?r2:ratingJog(p,DX_R);
-   return '<td class="dx-rt '+(rt==null?'':rt>=1?'p':'n')+'"'+(r2==null&&rt!=null?' title="Calculado no Rating 1.0: esta partida é antiga e não tem os dados do Rating 2.0."':'')+'>'+(rt==null?'–':f(rt,2))+(r2==null&&rt!=null?'<sup class="dx-v1">1.0</sup>':'')+'</td>'})()+'<td>'+p.k+'</td><td>'+p.a+'</td><td>'+p.d+'</td><td class="'+(kd>=1?'p':'n')+'">'+kdTxt(p.k,p.d)+'</td>'
+   return '<td class="dx-rt '+(rt==null?'':rt>=1?'p':'n')+'"'+(r2==null&&rt!=null?' title="Calculado no Rating 1.0: esta partida é antiga e não tem os dados do Rating 2.0."':'')+'>'+(rt==null?'–':f(rt,2))+(r2==null&&rt!=null?'<sup class="dx-v1">1.0</sup>':'')+'</td>'})()+'<td>'+p.k+'</td><td>'+p.a+'</td><td>'+p.d+'</td><td>'+kdTxt(p.k,p.d)+'</td>'
   +'<td>'+(p.adr==null?'–':f(p.adr,0))+'</td><td>'+(p.kast==null?'–':f(p.kast*100,0)+'%')+'</td><td>'+z(p.m2)+'</td><td>'+z(p.m3)+'</td><td>'+z(p.m4)+'</td><td>'+z(p.m5)+'</td></tr>';
 }
 function tabEquipe(rotulo,pl,venceu,lista,focoId,outro){
- return '<div class="dx-t"><div class="dx-eq"><b>'+esc(rotulo)+'</b>'+(pl==null?'':'<span class="'+(venceu?'w':'')+'"><strong>'+pl+'</strong> rounds feitos, <strong>'+outro+'</strong> sofridos</span>')+'</div><table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:8%"><col span="4" style="width:7%"><col span="2" style="width:6.5%"><col span="3" style="width:3.5%"><col style="width:5.5%"></colgroup><thead><tr><th>Jogador</th><th class="c">Premier Rating</th><th title="Rating 2.0 nesta partida (abates, mortes, assistências, dano e KAST). 1,00 é a média. Partidas antigas usam o Rating 1.0.">Rating</th><th>Abates</th><th>Assist.</th><th>Mortes</th><th>K/D</th><th>ADR</th><th>KAST</th><th>2K</th><th>3K</th><th>4K</th><th>5K</th></tr></thead><tbody>'
+ return '<div class="dx-t"><div class="dx-eq"><b>'+esc(rotulo)+'</b>'+'</div><table><colgroup><col style="width:21%"><col style="width:11%"><col span="7" style="width:7%"><col span="3" style="width:4.4%"><col style="width:5.8%"></colgroup><thead><tr><th>Jogador</th><th class="c">Premier Rating</th><th title="Rating 2.0 nesta partida (abates, mortes, assistências, dano e KAST). 1,00 é a média. Partidas antigas usam o Rating 1.0.">Rating</th><th>Abates</th><th>Assist.</th><th>Mortes</th><th>K/D</th><th>ADR</th><th>KAST</th><th>2K</th><th>3K</th><th>4K</th><th>5K</th></tr></thead><tbody>'
   +lista.map(function(p){return linhaJog(p,focoId)}).join('')+'</tbody></table></div>';
 }
 function desenharPartida(j,volta,meu,cla){
@@ -4760,7 +4788,7 @@ function desenharPartida(j,volta,meu,cla){
  view('<div class="pagina-perfil dx">'+vt+top
   +(abas?'<div class="mn-ab" role="tablist" aria-label="Partes da partida">'+[['placar','Placar'],['analise',cla?'Análise do time':'Análise da partida',1,cla?'Do time':'Análise']].concat(euSou?[['minha','Análise individual',1,'Individual']]:[]).map(function(a,i){return '<button type="button" role="tab" data-acao="mn-aba" data-v="'+a[0]+'" aria-controls="mn-'+a[0]+'" aria-selected="'+!i+'">'+(a[2]?estrela()+'<span class="ab-l">'+a[1]+'</span><span class="ab-c" aria-hidden="true">'+a[3]+'</span>':a[1])+'</button>'}).join('')+'</div>':'')
   +'<div class="mn-p" id="mn-placar"'+(abas?' role="tabpanel"':'')+'>'+tabEquipe(rot1,gm,gm>go,minha,volta,go)+tabEquipe(rot2,go,go>gm,deles,volta,gm)+'</div>'
-  +(SES?'<div class="mn-p" id="mn-analise"'+(abas?' role="tabpanel" hidden':'')+'><div class="dx-an" id="dx-an"><h3>Análise da partida</h3><p class="note">Carregando…</p></div></div>':'')+(euSou?'<div class="mn-p" id="mn-minha" role="tabpanel" hidden></div>':'')+'</div>');
+  +(SES?'<div class="mn-p" id="mn-analise"'+(abas?' role="tabpanel" hidden':'')+'><div class="dx-an" id="dx-an"><h3>Análise da partida</h3><p class="note">Carregando…</p></div></div>':'')+(euSou?'<div class="mn-p" id="mn-minha" role="tabpanel" hidden></div>':'')+'<p class="dx-quando">Partida de '+dataHoraBR(pa.t)+'</p></div>');
  MN=euSou?{id:pa.p,foco:foco,R:pa.rounds||0,tok:meu}:null;
  if(!volta&&!cla)[].forEach.call(document.querySelectorAll('.dx-volta'),function(a){a.style.display='none'});
  if(!SES)return;
@@ -4772,7 +4800,7 @@ function desenharPartida(j,volta,meu,cla){
   if(!r.ok){box.innerHTML='<h3>Análise da partida</h3><p class="note">'+esc(r.j.erro||'Não consegui carregar a análise agora.')+'</p>';return}
   if(r.j.pro===false&&!r.j.analise){box.innerHTML='<h3>Análise da partida</h3>'+anPago('Up','R$ 15/mês');return}
   if(r.j.indisponivel||!r.j.analise){box.innerHTML='<h3>Análise da partida</h3><p class="note">A análise dessa partida não está disponível. Ela é guardada por 240 dias e só existe para partidas lidas depois que a função foi ligada.</p>';return}
-  ladosNoCab(r.j.analise);box.innerHTML='<h3>Análise da partida</h3>'+htmlAnalisePartida(r.j.analise,{semPlacar:true,livre:r.j.pro===false?['Up','R$ 15/mês']:null});
+  ladosNoCab(r.j.analise);box.innerHTML='<h3 class="so-leitor">Análise da partida</h3>'+htmlAnalisePartida(r.j.analise,{semPlacar:true,livre:r.j.pro===false?['Up','R$ 15/mês']:null});
  });
 }
 
@@ -4825,11 +4853,12 @@ function mnPergunta(m,id){
 }
 /* destaque bom e ponto para olhar: no máximo um de cada, em uma linha */
 function mnDestaques(m){
+ var G=m.geral||{};
  var ret=m.retakes.filter(function(r){return r.w}).length,og=m.og.CT+m.og.TR,ot=m.ot.CT+m.ot.TR,tr=m.trocou.CT+m.trocou.TR,mu=m.multi.CT.length+m.multi.TR.length,bom,olho;
  bom=ret>=2?[ret,'retakes vencidos com você vivo']:og>=3&&og>ot?[og,'first kills suas']:mu>=3?[mu,'rounds com 2 ou mais abates']:tr>=3?[tr,'mortes de colegas que você trocou']:ret?[ret,'retake vencido com você vivo']:mu?[mu,mu===1?'round com 2 ou mais abates':'rounds com 2 ou mais abates']:null;
  var D=m.d.CT+m.d.TR,T=m.trocada.CT+m.trocada.TR;
  olho=ot>=4&&ot>og?[ot,'vezes você caiu primeiro']:D>=5&&T/D<.35?[T+' de '+D,'mortes suas foram trocadas']:m.cego.CT[0]+m.cego.TR[0]>=6?[m.cego.CT[0]+m.cego.TR[0],'vezes cego pelo inimigo']:null;
- return '<div class="mn-dq">'+(bom?'<div class="g"><b>'+bom[0]+'</b><span>'+bom[1]+'</span></div>':'')+(olho?'<div class="r"><b>'+olho[0]+'</b><span>'+olho[1]+'</span></div>':'')+'</div>';
+ return '<div class="mn-dq">'+(bom?'<div class="g"><b>'+bom[0]+'</b><span>'+bom[1]+'</span></div>':'')+(olho?'<div class="r"><b>'+olho[0]+'</b><span>'+olho[1]+'</span></div>':'')+(G.pr!=null?'<div><b>'+Math.round(G.pr*100)+'%</b><span>de precisão'+(G.prm!=null?', a sua média é '+Math.round(G.prm*100)+'%':'')+'</span></div>':'')+'</div>';
 }
 function mnLado(m,l){
  if(!m.n[l])return '';
@@ -4848,7 +4877,7 @@ function mnLado(m,l){
   if(m.plantTR[1]&&!m.igl)L.push(mnFila('Plantou e venceu',mnPontos(m.plantTR[0],m.plantTR[1]),m.plantTR[0]+' de '+m.plantTR[1],'Rounds em que o seu time plantou a C4.'));
  }
  L.push(mnFila('Cego pelo inimigo','<span class="mv-nd">'+(m.cego[l][0]?m.cego[l][1]+' s ao todo':'nenhuma vez')+'</span>',m.cego[l][0]||0));
- return '<section class="mn-c mn-ld '+l.toLowerCase()+'"><header><h2>'+l+'</h2><span><b>'+m.g[l]+' de '+m.n[l]+'</b> rounds vencidos</span><span><b>'+m.k[l]+' - '+m.d[l]+'</b> abates e mortes</span></header>'
+ return '<section class="mn-c mn-ld '+l.toLowerCase()+'"><header><h2>'+l+'</h2><span><b>'+m.g[l]+' de '+m.n[l]+'</b> rounds vencidos</span><span><b>'+m.k[l]+' - '+m.d[l]+'</b> abates e mortes</span></header><div class="mn-r l-'+l.toLowerCase()+'" aria-hidden="true">'+m.rounds.filter(function(r){return r[1]===l}).map(function(r){return '<i class="'+(r[2]?'w':'')+'" title="Round '+r[0]+(r[2]?': venceu':': perdeu')+'"></i>'}).join('')+'</div>'
   +(baixo?'<div class="mn-mw">'+mnMapa(m,l)+'<div>'+mnMapa(m,l,'nuke_b')+'<p class="mn-s">Andar de baixo</p></div></div>':mnMapa(m,l))+'<div class="mn-lg"><span><i></i>matou</span><span><em>✕</em>morreu</span></div><dl>'+L.join('')+'</dl></section>';
 }
 function mnBlocos(tit,sub,L){return '<section class="mn-c"><h2>'+tit+(sub?info(sub):'')+'</h2><div class="mn-bl">'+L.map(function(x){return '<div><b class="'+(x[2]||'')+'">'+x[1]+'</b><span>'+x[0]+(x[3]?info(x[3]):'')+'</span></div>'}).join('')+'</div></section>'}
@@ -4883,9 +4912,7 @@ function mnProxima(m,ld){
 }
 function mnHtml(m,p,R,id){
  var nv=mnNivel(p,R),T=mnTexto(m,nv),ini=m.rounds[0][1],ld=[ini,ini==='CT'?'TR':'CT'].filter(function(l){return m.n[l]}),G=m.geral||{};
- return '<div class="mn mn3">'+mnPergunta(m,id)+'<section class="mn-c mn-t"><div><span class="q">Qual foi a minha parte nesse resultado?</span><h2>'+T.t+'</h2>'+mnDestaques(m)+'</div><div class="mn-l">'+ld.map(function(l){
-   return '<div><b class="l-'+l.toLowerCase()+'">'+l+'</b><div class="mn-r l-'+l.toLowerCase()+'" role="img" aria-label="'+m.g[l]+' de '+m.n[l]+' rounds vencidos">'+m.rounds.filter(function(r){return r[1]===l}).map(function(r){return '<i class="'+(r[2]?'w':'')+'" title="Round '+r[0]+(r[2]?': venceu':': perdeu')+'"></i>'}).join('')+'</div><span class="n">'+m.k[l]+' - '+m.d[l]+'</span></div>'}).join('')
-   +'<small>Colorido: round vencido. À direita, seus abates e mortes.'+(G.pr!=null?' Precisão: <b>'+Math.round(G.pr*100)+'%</b>'+(G.prm!=null?', média '+Math.round(G.prm*100)+'%':'')+'.':'')+'</small></div></section>'
+ return '<div class="mn mn3">'+mnPergunta(m,id)+'<section class="mn-c mn-t"><div><span class="q">Qual foi a minha parte nesse resultado?</span><h2>'+T.t+'</h2>'+mnDestaques(m)+'</div></section>'
   +'<div class="mn-2">'+ld.map(function(l){return mnLado(m,l)}).join('')+'</div>'+'<div class="'+(m.igl?'mn-2':'')+'">'+mnFuncoes(m)+'</div>'+mnProxima(m,ld)+'</div>';
 }
 var MN=null;
