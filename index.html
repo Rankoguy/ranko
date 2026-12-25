@@ -5591,7 +5591,7 @@ function plSessao(d,ro,pl){
   +(W?'<aside class="pt-p"><h4>Por que este treino</h4><div class="pt-n"><b>'+W.nota+'</b><span>Mira<br><small>50 é a média</small></span></div><dl>'+W.partes.map(function(x){var a=x[1]>=x[2];return '<div class="'+(a?'g':'f')+'"><dt>'+esc(x[0])+'</dt><dd><span><i style="width:'+Math.min(100,x[1]/x[3]*100).toFixed(1)+'%"></i><u style="left:'+(x[2]/x[3]*100).toFixed(1)+'%"></u></span><b>'+x[1]+'%</b></dd></div>'}).join('')+'</dl><p>'+esc(W.texto)+' O risco em cada barra é a média.</p></aside>':'')+'</section>'}
 function plOnde(o,falta){
  var B=(o&&o.bom)||[],R=(o&&o.ruim)||[];
- var b=function(x){return '<li>'+mapaIc(x.m)+'<div><b>'+esc(x.l)+'</b><small>'+esc(nomeMapa('de_'+x.m))+' de '+x.s+', '+x.n+' rounds</small></div><span class="po-b" role="img" aria-label="'+x.k+' abates e '+x.d+' mortes"><i style="flex:'+x.k+'"></i><i class="r" style="flex:'+x.d+'"></i></span><em>'+x.k+' - '+x.d+'</em></li>'};
+ var b=function(x){return '<li>'+mapaIc(x.m)+'<div><b>'+esc(x.l==='CT'?'Posição CT':x.l)+'</b><small>'+esc(nomeMapa('de_'+x.m))+' de '+x.s+', '+x.n+' rounds</small></div><span class="po-b" role="img" aria-label="'+x.k+' abates e '+x.d+' mortes"><i style="flex:'+x.k+'"></i><i class="r" style="flex:'+x.d+'"></i></span><em>'+x.k+' - '+x.d+'</em></li>'};
  return '<section class="pl-c po"><header><h3>Onde você se dá bem</h3>'+info('Só lugares em que você ficou 20 rounds ou mais. Os números são abates e mortes.')+'</header>'
   +(B.length||R.length?(B.length?'<p class="po-t g">Jogue mais aqui</p><ul>'+B.map(b).join('')+'</ul>':'')+(R.length?'<p class="po-t r">Aqui você morre mais do que mata</p><ul>'+R.map(b).join('')+'</ul>':'')
    :'<p class="po-v">'+(falta?'Somando as suas partidas…':'Aparece quando você tiver 20 rounds no mesmo lugar de um mapa.')+'</p>')+'</section>'}
@@ -5602,8 +5602,9 @@ function plSemana(mp,pv){
   +mp.treino.map(function(t,i){return '<li class="'+(t.ok?'ok':'')+'"><button type="button" data-acao="ind-treino" data-v="'+mp.k+':'+i+'" aria-pressed="'+!!t.ok+'" aria-label="Marcar como feito">'+(t.ok?PL_CK:'')+'</button><span>'+esc(t.t)+'</span></li>'}).join('')+'</ul></section>'}
 /* os lugares são somados aos poucos no servidor: enquanto faltar partida, pede de novo em silêncio */
 function plSomar(n){var p=IND.dados&&IND.dados.plano;if(!p||!p.falta_onde||n>12)return;
- chamar('GET','/eu/individual',undefined,true).then(function(r){if(!r.ok||!r.j.plano||!el('ind-sec')||IND.edit||!IND.dados)return;IND.dados.plano.onde=r.j.plano.onde;IND.dados.plano.falta_onde=r.j.plano.falta_onde;
-  var a=document.querySelector('#ind-sec .po');if(a)a.outerHTML=plOnde(r.j.plano.onde,r.j.plano.falta_onde);plSomar(n+1)})}
+ /* chamarRede: o chamar devolveria a resposta guardada e a soma nunca andaria (visto no ar em 25/12) */
+ chamarRede('GET','/eu/individual',undefined,true).then(function(r){if(!r.ok||!r.j.plano||!el('ind-sec')||IND.edit||!IND.dados)return;IND.dados.plano.onde=r.j.plano.onde;IND.dados.plano.falta_onde=r.j.plano.falta_onde;
+  var a=document.querySelector('#ind-sec .po');if(a)a.outerHTML=plOnde(r.j.plano.onde,r.j.plano.falta_onde);if(!r.j.plano.falta_onde)limparGuardado();plSomar(n+1)})}
 function indResumo(d){
  var p=d.perfil,ro=d.rotina,rt=d.rating||{},pl=d.plano||{},ms=pl.missao,h='<div class="pl-cab"><h2>Meu plano</h2><button class="btn g sm" type="button" data-acao="ind-editar">Mudar respostas</button></div>';
  /* caminho até a meta */
