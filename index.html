@@ -2297,6 +2297,53 @@ body{background:var(--bg)}
 .apx-leg-m{display:none}@media(max-width:760px){.apx-leg-m{display:flex}}
 @media(max-width:480px){.mv dt{white-space:normal!important;min-width:0}.mv-ch{gap:4px}.mv dd{flex:none}.rs-p.rs-4>div{flex:1 1 0;min-width:0;padding:12px 8px 12px 10px}.rs-p.rs-4 b{font-size:16px;overflow:visible}}
 .hx-th,.hx-th .hx-n{font-size:14px;font-weight:500}.hx-n{font-weight:600}
+/* 24/12: a classe .mv da Análise individual vazava para o quadro Melhor rating (.sp.mv) e centralizava tudo */
+.sp.mv{align-items:stretch;justify-content:flex-start;gap:0;min-height:0}.sp-top .sp-k{margin-bottom:14px}
+/* 24/12: a ficha ligada aparecia com o topo cortado */
+.fichas{padding-top:2px}
+/* time sem foto: as iniciais ficavam fora do centro e o quadro ia para o meio */
+.clabar .cla-img.gr{margin-left:0;display:grid;place-items:center;gap:0}
+.a2{display:block}.a2-h{margin:0 0 36px}.a2-h h3{margin:0 0 10px;font:900 32px/1.15 var(--disp);letter-spacing:-.02em;text-wrap:balance;max-width:26ch}.a2-h p{margin:0;color:var(--muted);font:500 16px/1.5 var(--body)}.a2 .g{color:var(--win)}.a2 .r{color:var(--red-text)}
+.a2-s{margin:0 0 44px}.a2-s:last-child{margin-bottom:0}.a2 .ap-h{font-size:24px;margin:0 0 6px}.a2-sub{margin:0 0 18px;color:var(--muted);font:500 16px/1.5 var(--body);text-wrap:pretty}
+.a2-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.a2-g>:only-child,.a2-1{grid-column:1/-1}
+.a2-c{display:flex;flex-direction:column;gap:22px;padding:28px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel2);min-width:0}
+.a2-1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;border-color:color-mix(in srgb,var(--red) 45%,var(--line));background:linear-gradient(100deg,color-mix(in srgb,var(--red) 11%,var(--panel2)),var(--panel2) 62%)}
+.a2-t{display:flex;gap:16px;align-items:flex-start}.a2-n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--red) 20%,transparent);color:var(--red-text);font:800 16px/1 var(--body);padding-top:2px;box-sizing:border-box}
+.a2-t h4{margin:2px 0 8px;font:800 20px/1.25 var(--disp);text-wrap:balance}.a2-1 h4{font-size:24px}.a2-t p,.a2-f p{margin:0;color:var(--muted);font:500 16px/1.5 var(--body);text-wrap:pretty}
+.a2-k{display:block;margin-bottom:12px;font:600 14px var(--body)}
+.a2-1 .a2-m{grid-column:2;grid-row:1/3;align-self:center}.a2-1 .a2-f{grid-column:1;padding-left:48px}
+.a2-bs{display:grid;gap:10px}.a2-b{display:grid;grid-template-columns:84px minmax(0,1fr) 46px;gap:12px;align-items:center;font:500 14px var(--body)}.a2-b>span{color:var(--muted)}.a2-b>i{height:10px;border-radius:5px;background:rgba(var(--w),.07);overflow:hidden}.a2-b s{display:block;height:100%;border-radius:5px}.a2-b s.r{background:var(--red)}.a2-b s.t{background:var(--win)}.a2-b s.n{background:var(--text)}.a2-b s.m{background:var(--dim)}.a2-b>b{text-align:right;font:800 16px var(--body);font-variant-numeric:tabular-nums}
+.a2-q{margin:14px 0 0;color:var(--muted);font:500 14px/1.5 var(--body)}.a2-q b{color:var(--text)}
+.a2-f{margin-top:auto}.a2-f>b{display:block;margin-bottom:4px;color:var(--t-text);font:700 14px var(--body)}.a2-f p{color:var(--text)}
+.a2-c:not(.a2-1) .a2-m,.a2-c:not(.a2-1) .a2-f{padding-left:48px}
+.a2-r{border-top:1px solid var(--line)}.a2-l{display:grid;grid-template-columns:minmax(0,1.2fr) 200px minmax(0,1.3fr);gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.a2-l>b{font:700 16px/1.35 var(--body)}.a2-tag{color:var(--muted);font:600 14px var(--body)}
+.a2-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.a2-ld{padding:28px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel2)}.a2-lh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.a2-lh h4{margin:0;font:900 32px/1 var(--disp)}.a2-lh>div{text-align:right}.a2-lh b{display:block;font:800 32px/1 var(--disp)}.a2-lh span{display:block;margin-top:6px;color:var(--muted);font:500 14px var(--body)}.a2-ld.tr h4{color:var(--tr-text,var(--tr))}.a2-ld.ct h4{color:var(--ct-text)}
+.a2-i{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:14px;align-items:center;min-height:48px;border-top:1px solid var(--line)}.a2-i>span{font:500 16px var(--body);display:flex;align-items:center;gap:8px}.a2-i small{color:var(--muted);font:500 14px var(--body)}.a2-i>b{text-align:right;font:800 16px var(--body);font-variant-numeric:tabular-nums}
+.a2-pt{overflow-x:auto;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel2);scrollbar-width:thin}.a2-pts{display:grid;grid-template-columns:repeat(var(--n),minmax(54px,96px));gap:4px;justify-content:start}
+.a2-p{display:grid;grid-template-rows:124px 124px auto auto;justify-items:center;color:var(--text);text-decoration:none;border-radius:8px;padding-bottom:6px}a.a2-p:hover,a.a2-p:focus-visible{background:rgba(var(--w),.05)}
+.a2-up,.a2-dn{display:flex;flex-direction:column;align-items:center;width:100%;min-height:0;box-sizing:border-box}.a2-up{justify-content:flex-end;border-bottom:1px solid var(--line2);padding-top:22px}.a2-dn{padding-bottom:22px}.a2-p i:not(.fx-mi){display:block;width:28px;min-height:3px;flex:0 1 auto}.a2-up i:not(.fx-mi){border-radius:6px 6px 0 0;background:var(--win)}.a2-dn i:not(.fx-mi){border-radius:0 0 6px 6px;background:var(--red)}.a2-p.e i:not(.fx-mi){background:var(--dim)}.a2-p b{flex:none;font:700 14px/22px var(--body);font-variant-numeric:tabular-nums}.a2-p .fx-mi{width:28px;height:28px;margin-top:8px}.a2-p small{margin-top:6px;color:var(--muted);font:500 12px var(--body)}
+.a2-tb{width:100%;border-collapse:collapse}.a2-tb th{padding:12px 14px;text-align:right;color:var(--muted);font:500 14px var(--body);border-bottom:1px solid var(--line)}.a2-tb td{padding:16px 14px;text-align:right;font:600 16px var(--body);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}.a2-tb tr:last-child td{border-bottom:0}.a2-tb th:first-child,.a2-tb td:first-child{text-align:left;padding-left:0}.a2-tb th:last-child,.a2-tb td:last-child{padding-right:0}
+@media(max-width:900px){.a2-g,.a2-2{grid-template-columns:minmax(0,1fr)}.a2-1{display:flex}.a2-1 .a2-f{padding-left:0}.a2-c:not(.a2-1) .a2-m,.a2-c:not(.a2-1) .a2-f{padding-left:0}.a2-l{grid-template-columns:minmax(0,1fr) auto;gap:12px}.a2-l .a2-bs{grid-column:1/-1}}
+@media(max-width:640px){.a2-h h3{font-size:24px}.a2 .ap-h{font-size:20px}.a2-1 h4{font-size:20px}.a2-c,.a2-ld{padding:20px 18px}.a2-t{gap:12px}.a2-l{grid-template-columns:minmax(0,1fr)}.a2-pt{padding:16px 12px}
+.a2-tb,.a2-tb tbody{display:block}.a2-tb thead{display:none}.a2-tb tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:18px 0;border-bottom:1px solid var(--line)}.a2-tb td{display:flex;justify-content:space-between;gap:8px;padding:0;border:0}.a2-tb td:first-child{grid-column:1/-1}.a2-tb td:not(:first-child)::before{content:attr(data-l);text-align:left;color:var(--muted);font:500 14px var(--body)}}
+.pt{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;margin-top:16px}.pt-s{margin:8px 0 0;color:var(--muted);font-size:16px}
+.pt-l{list-style:none;margin:16px 0 0;padding:0}.pt-l>li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.pt-l>li:first-child{border-top:0}.pt-l>li>button{flex:none;width:28px;height:28px;margin-top:6px;border-radius:50%;border:2px solid var(--line2);background:none;display:grid;place-items:center;color:#0c0d0f;padding:0;cursor:pointer;position:relative}.pt-l>li>button::after{content:"";position:absolute;inset:-9px}.pt-l .ok>button{background:var(--win);border-color:var(--win)}
+.pt-l details{flex:1;min-width:0}.pt-l summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:40px}.pt-l summary::-webkit-details-marker{display:none}.pt-l summary span{flex:1;min-width:0}.pt-l summary b{display:block;font:700 18px/1.3 var(--body);color:var(--text)}.pt-l summary small{display:block;color:var(--muted);font:500 14px/1.4 var(--body)}.pt-l summary em{font:700 16px var(--body);font-style:normal;white-space:nowrap}.pt-sv{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.pt-l details[open] .pt-sv{transform:rotate(180deg)}
+.pt-d{padding:8px 0 6px;max-width:60ch}.pt-d p{margin:0;font-size:16px;line-height:1.55;color:var(--text)}.pt-d .pt-ok{margin-top:12px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--win) 12%,var(--panel2))}.pt-ok b{color:var(--win)}.pt-lk{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px!important}.pt-lk a,.pv a{color:var(--t-text);font-weight:700;text-underline-offset:3px}
+.pt-p{background:var(--panel2);border-radius:16px;padding:24px;align-self:start}.pt-p h4{margin:0;font:700 16px var(--body);color:var(--text);text-transform:none;letter-spacing:0}.pt-n{display:flex;align-items:center;gap:16px;margin-top:14px}.pt-n b{font:800 56px/1 var(--disp);color:var(--text)}.pt-n span{font:700 18px/1.3 var(--body)}.pt-n small{color:var(--muted);font:500 14px var(--body)}
+.pt-p dl{margin:20px 0 0;display:grid;gap:14px}.pt-p dt{font:600 14px var(--body);margin-bottom:6px}.pt-p dd{margin:0;display:flex;align-items:center;gap:12px}.pt-p dd span{position:relative;flex:1;height:10px;border-radius:4px;background:color-mix(in srgb,var(--text) 12%,transparent)}.pt-p dd i{display:block;height:100%;border-radius:4px;background:var(--t)}.pt-p .g dd i{background:var(--win)}.pt-p dd u{position:absolute;top:-4px;height:18px;width:2px;background:var(--text);opacity:.75}.pt-p dd b{width:40px;text-align:right;font:800 16px var(--body)}.pt-p p{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.po ul{list-style:none;margin:4px 0 0;padding:0}.po li{display:grid;grid-template-columns:auto minmax(0,1fr) 110px 62px;gap:14px;align-items:center;padding:10px 0}.po li b{display:block;font:700 16px var(--body)}.po li small{color:var(--muted);font:500 14px var(--body)}.po li em{font:800 16px var(--body);font-style:normal;text-align:right;white-space:nowrap}.po-b{display:flex;gap:2px;height:10px;border-radius:4px;overflow:hidden}.po-b i{background:var(--win)}.po-b .r{background:var(--red)}.pl-c .po-t{margin:18px 0 0;font:700 14px var(--body)}.pl-c .po-t.g{color:var(--win)}.pl-c .po-t.r{color:var(--red-text)}
+.pl-li .pv{align-items:flex-start}.pv small{display:block;margin:2px 0 6px;color:var(--muted);font:500 14px/1.4 var(--body)}.pv b{font-weight:700}
+@media(max-width:760px){.pt{grid-template-columns:minmax(0,1fr);gap:24px}.pt-l>li{gap:12px}.pt-l summary{gap:10px}.pt-l summary b{font-size:16px}.pt-p{padding:20px 18px}.po li{grid-template-columns:auto minmax(0,1fr) auto}.po-b{grid-column:1/-1;order:5}}
+.pt-l summary small,.po li small,.pt-d p,.pt-s,.pt-p p,.pv small,.pl-li li>span,.pl-c.pl-mi>p{text-wrap:balance}
+
+.pt-1{grid-template-columns:minmax(0,1fr)}.pt-so{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:40px;padding-right:34px}.pt-so span{flex:1;min-width:0}.pt-so b{display:block;font:700 18px/1.3 var(--body)}.pt-so small{display:block;color:var(--muted);font:500 14px/1.4 var(--body)}.pt-so em{font:700 16px var(--body)}
+.pt-x{list-style:none;margin:0;padding:0;display:grid;gap:14px}.pt-d p+.pt-x{margin-top:16px}.pt-x li{padding-left:16px;border-left:2px solid var(--line2)}.pt-x div{display:flex;align-items:baseline;gap:10px}.pt-x b{font:700 16px var(--body)}.pt-x small{color:var(--muted);font:500 14px var(--body)}.pt-x small,.pt-x em{white-space:nowrap;flex:none}.pl-an span{text-wrap:wrap}.pt-x em{margin-left:auto;color:var(--muted);font:600 14px var(--body)}.pt-x p{margin:4px 0 0!important;color:var(--muted)!important}.pt .pl-sm{margin-top:12px}
+.pl-an{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:12px 16px;border-radius:12px;background:rgba(var(--w),.05);font:500 14px/1.4 var(--body)}.pl-an i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--body);font-style:normal;background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red-text)}.pl-an.g i{background:color-mix(in srgb,var(--win) 22%,transparent);color:var(--win)}.pl-an svg{width:14px;height:14px}.pl-an b{color:var(--text)}
+.pl-dn{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:14px}.pl-dn b{display:block;margin-bottom:2px;font:700 14px var(--body);color:var(--t-text)}.pl-dn span{font:500 16px/1.5 var(--body);text-wrap:pretty}.po-v{color:var(--muted)}
+.pl-ev{margin-top:48px!important}.pl-ev h3{position:relative;margin:0 0 24px!important;padding-bottom:14px;border-bottom:1px solid var(--line);font:800 24px/1.2 var(--disp)!important}.pl-ev h3::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;border-radius:4px;background:var(--t)}
+.pf-solo.pf-so1{grid-template-columns:minmax(0,1fr)}.pf-so1 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.pf-so1 ul{grid-template-columns:minmax(0,1fr)}}
+.pl-big b{white-space:nowrap}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
@@ -2888,10 +2935,8 @@ function forcasSolo(p){ /* 23/12 (Juan): KAST sai daqui (é porcentagem, não no
  A.sort(function(a,b){return b.v-a.v});
  var F=A.filter(function(x){return x.v>50}).slice(0,2),W=A.slice(F.length).reverse();
  function li(x,dica){return '<li><div class="pf-l"><span>'+x.t+'</span><b>'+x.v+'</b></div><i class="pf-bar" style="--w:'+x.v+'%"></i>'+(dica?'<p class="pf-d">'+DICA[x.t]+'</p>':'')+'</li>'}
- return '<div class="dr-sec wide"><h4>Pontos fortes e pontos a melhorar</h4><p class="pf-r">'+(F.length?'O seu ponto mais forte é <b>'+F[0].t+'</b>. ':'Nenhuma nota passou da média ainda. ')+'Onde vale investir agora: <b>'+W[0].t+'</b>.</p><div class="pf pf-solo">'
-  +'<div class="f"><h5>Pontos fortes</h5><ul>'+(F.length?F.map(function(x){return li(x,0)}).join(''):'<li class="vz">As notas acima de 50 aparecem aqui.</li>')+'</ul></div>'
-  +'<div class="w"><h5>Pontos a melhorar</h5><ul>'+W.map(function(x,i){return li(x,1)}).join('')+'</ul></div></div>'
-  +'<p class="note" style="margin:12px 0 0">Notas de 0 a 100. 50 é um jogador médio: acima disso você está melhor que a média; abaixo, tem espaço para crescer.</p></div>';
+ if(!F.length)return '';
+ return '<div class="dr-sec wide"><h4>Pontos fortes</h4><div class="pf pf-solo pf-so1"><div class="f"><ul>'+F.map(function(x){return li(x,0)}).join('')+'</ul></div></div></div>';
 }
 function perfilSecoes(p,solo){
  var kd=p.mortes?p.abates/p.mortes:null;
@@ -3020,7 +3065,7 @@ function init(d){
  var ano=per.mes_id?per.mes_id.split('-')[0]:new Date(d.atualizado_em).getFullYear();
  var jan=modo==='mes'?'neste mês':modo==='semana'?'nesta semana':'nesta season';
  var sd=per.semana_id?per.semana_id.split('-'):null;
- var PL=modo==='mes'?['do mês','neste mês','mês']:modo==='semana'?['da semana','nesta semana','semana']:['da season','nesta season','season'];var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=PL[0];h1e.parentNode.nextElementSibling.setAttribute('data-per',PL[1]);h1e.parentNode.nextElementSibling.textContent=proOn()?'Quem tem o melhor rating '+PL[1]+'.':'Quem está carregando o time e quem mais alastrou '+PL[1]+'.'}var kk=el('kick');if(kk){kk.classList.toggle('kick-ic',modo!=='geral');if(modo==='geral')kk.textContent='Season '+(SEASON_N||'')+(SEASON_FIM?' - encerrada':SEASON_INI?' - desde '+diaBR(SEASON_INI):'')+' - só partidas com 3+ do time';else{kk.innerHTML=indicadorCiclo(modo);kk.classList.add('kick-ic')}}el('rk-t').innerHTML=modo==='mes'?'Ranking do mês':modo==='semana'?'Ranking da semana':'Ranking da season';
+ var PL=modo==='mes'?['do mês','neste mês','mês']:modo==='semana'?['da semana','nesta semana','semana']:['da season','nesta season','season'];var h1e=document.querySelector('#painel h1 em');if(h1e){h1e.textContent=PL[0];h1e.parentNode.nextElementSibling.setAttribute('data-per',PL[1]);h1e.parentNode.nextElementSibling.textContent=proOn()?'Quem tem o melhor rating '+PL[1]+'.':'Quem está carregando o time e quem mais alastrou '+PL[1]+'.'}var kk=el('kick');if(kk){kk.classList.toggle('kick-ic',modo!=='geral');if(modo==='geral')kk.textContent='Season '+(SEASON_N||'')+(SEASON_FIM&&Date.now()>=SEASON_FIM?' - encerrada':SEASON_INI?' - desde '+diaBR(SEASON_INI):'')+' - só partidas com 3+ do time';else{kk.innerHTML=indicadorCiclo(modo);kk.classList.add('kick-ic')}}el('rk-t').innerHTML=modo==='mes'?'Ranking do mês':modo==='semana'?'Ranking da semana':'Ranking da season';
  el('rk-p').textContent=(modo==='mes'?nomeCiclo('mes'):modo==='semana'?nomeCiclo('semana'):'Season '+(SEASON_N||'')+(SEASON_INI?' (desde '+diaBR(SEASON_INI)+')':''))+' - só partidas com 3+ do time - ordenado pelo '+rot2()+(Date.now()>=RT2_PERFIL?', calculado com abates, mortes, assistências, dano e KAST. Quem ainda não jogou depois da mudança aparece no 1.0 até a próxima partida.':', calculado com abates, mortes e rounds com 2 ou mais abates.');
  el('rk-n').textContent='Clique num jogador para abrir o perfil.';
  el('dest-p').textContent='Quem está mandando bem em cada categoria '+jan+'.';
@@ -4461,6 +4506,7 @@ function desenharAnalise(){
  if(per.k==='season')VS=VS.slice(0,20); /* na season, as 20 mais recentes: a mesma base da Visão geral */
  if(!VS.length){box.innerHTML='<div class="vazio">Nenhuma partida do time analisada '+per.nesta+' ainda. A análise aparece a partir da primeira partida com 3 ou mais do time juntos.</div>';return}
  box.innerHTML=painelAnalyst(panoramaDe(VS),VS,per.k==='season'?(VS.length===1?'A partida mais recente ':'As '+VS.length+' partidas mais recentes ')+per.de:VS.length+(VS.length===1?' partida ':' partidas ')+per.de);
+ var ult=box.querySelector('.a2-pt');if(ult)ult.scrollLeft=ult.scrollWidth;
 }
 /* soma das análises do período: a mesma conta do worker (panorama e errosColetivos), feita aqui para seguir o filtro */
 function panoramaDe(vs){
@@ -4488,48 +4534,72 @@ function amostraAnalyst(){return [0,1,2,3,4,5].map(function(i){var v=JSON.parse(
 function apDonut(p,cor,txt){var t=76,e=9,r=(t-e)/2,cf=2*Math.PI*r,o=cf*(1-Math.max(0,Math.min(1,p||0)));
  return '<svg class="ap-dn" width="'+t+'" height="'+t+'" viewBox="0 0 '+t+' '+t+'" aria-hidden="true"><circle cx="38" cy="38" r="'+r+'" fill="none" stroke="rgba(var(--w),.08)" stroke-width="'+e+'"/><circle cx="38" cy="38" r="'+r+'" fill="none" style="stroke:'+cor+'" stroke-width="'+e+'" stroke-linecap="round" stroke-dasharray="'+cf.toFixed(2)+'" stroke-dashoffset="'+o.toFixed(2)+'" transform="rotate(-90 38 38)"/><text x="38" y="40" text-anchor="middle" dominant-baseline="middle" class="ap-dn-t">'+txt+'</text></svg>'}
 function apBarra(p,cor,alt){return '<div class="ap-bar" style="height:'+(alt||8)+'px"><i style="width:'+(Math.max(0,Math.min(1,p||0))*100).toFixed(1)+'%;background:'+cor+'"></i></div>'}
-function apLinha(v){ /* % de rounds vencidos em cada partida, da mais antiga para a mais nova */
- if(v.length<2)return '<p class="note">Com 2 partidas analisadas ou mais, o gráfico aparece aqui.</p>';
- var W=560,H=190,mn=0,mx=100,st=W/(v.length-1),Y=function(y){return H-(y-mn)/(mx-mn)*H};
- var pts=v.map(function(y,i){return [i*st,Y(y)]}),d=pts.map(function(q,i){return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ');
- return '<svg class="ap-ln" viewBox="-4 -8 '+(W+8)+' '+(H+16)+'" role="img" aria-label="Rounds vencidos em cada uma das últimas '+v.length+' partidas">'
-  +'<line x1="0" x2="'+W+'" y1="'+Y(50)+'" y2="'+Y(50)+'" class="ap-ln-50"/>'
-  +'<path d="'+d+' L'+W+' '+H+' L0 '+H+'Z" class="ap-ln-a"/><path d="'+d+'" class="ap-ln-l"/>'
-  +pts.map(function(q,i){return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4" style="fill:'+(v[i]>=50?'var(--win)':'var(--red)')+'"><title>'+Math.round(v[i])+'% dos rounds</title></circle>'}).join('')
-  +'</svg><div class="ap-ln-lg"><span>'+v.length+' partidas atrás</span><span>tracejado: 50%</span><span>última</span></div>'}
+/* ---------- Analyst v2 (24/12, Juan): a régua é o adversário das mesmas partidas ----------
+   apSit soma as situações dos dois lados; apCausas ordena pelo que mais custou rounds em relação ao adversário. */
+function apSit(vs){
+ var o={},A=function(k,q,g,n){var x=o[k]||(o[k]={nos:[0,0],eles:[0,0]});x[q][0]+=g;x[q][1]+=n};
+ vs.forEach(function(v){
+  ['nos','eles'].forEach(function(q){var c=v.coletivo&&v.coletivo[q];if(!c)return;A('troca',q,c.mortes_trocadas||0,c.mortes_tradaveis||0);
+   if(c.vantagens_convertidas!=null)A('vant',q,c.vantagens_convertidas,c.vantagens_convertidas+(c.vantagens_desperdicadas||0))});
+  (v.rounds||[]).forEach(function(r){if(r.v!=='nos'&&r.v!=='eles')return;
+   ['nos','eles'].forEach(function(q){var z=q==='nos'?'eles':'nos',w=r.v===q?1:0,l=r.l[q]==='T'?'T':'CT',a=compraDe(r,q),b=compraDe(r,z);
+    A(l,q,w,1);
+    if(r.ab){A('fk',q,r.ab.por===q?1:0,1);A(r.ab.por===q?'comfk':'semfk',q,w,1);A((r.ab.por===q?'comfk':'semfk')+l,q,w,1)}
+    if(l==='T'){A('plantou',q,r.pl?1:0,1);A(r.pl?'pos':'semplantar',q,w,1)}else A(r.pl?'retake':'segurou',q,w,1);
+    if(ehPistol(r))A('pistol',q,w,1);else if(a==='full'&&['eco','force','forcado','meia'].indexOf(b)>=0)A('fraco',q,w,1)})})});
+ return o;
+}
+var AP_CAUSA={
+ pos:{t:'Plantam a C4 e perdem o round',m:'Vitórias depois de plantar',x:function(a){return 'Com a C4 no chão, quem tem que vir é o adversário. Vocês plantaram em '+a[1]+' rounds e perderam '+(a[1]-a[0])+'.'},f:'Plantou? Parem de avançar. Cada um segura um lugar diferente, de onde dê para ver a C4 ou o caminho até ela.',h:'O time chega a plantar, mas não segura a C4.'},
+ comfk:{t:'Fazem a first kill e não fecham o round',m:'Vitórias depois da first kill',x:function(a){return 'Vocês ficaram com um jogador a mais em '+a[1]+' rounds e perderam '+(a[1]-a[0])+' deles.'},f:'Fez a kill? Vocês estão em vantagem. Antes de sair do lugar, vejam se o próximo adversário está isolado. Se estiver, vale ir. Se não, segurem.',h:'O time faz a first kill, mas não fecha o round.'},
+ fk:{t:'Entregam a first kill',m:'First kill',x:function(a){return 'Em '+(a[1]-a[0])+' de '+a[1]+' rounds, o primeiro a cair foi alguém do time.'},f:'Esperem uma flash ou um colega por perto antes de abrir.',h:'O time entrega a first kill e joga atrás.'},
+ vant:{t:'Perdem com jogadores a mais',m:'Vitórias com 2 ou mais jogadores a mais',x:function(a){var p=a[1]-a[0];return p+(p===1?' round perdido':' rounds perdidos')+' com 2 ou mais jogadores vivos a mais que o adversário.'},f:'Com gente a mais, ninguém precisa duelar sozinho. Andem em dupla e deixem o adversário vir, isolando posições com smoke e usando molotov.',h:'O time perde rounds que já estavam na mão.'},
+ pistol:{t:'Perdem os pistols',m:'Pistols vencidos',x:function(a){return 'Vocês venceram '+a[0]+' de '+a[1]+' pistols. Quem perde o pistol costuma perder o round seguinte também.'},f:'Combinem o pistol antes da partida: quem compra colete, quem compra granada e para onde o time vai.',h:'O time começa atrás porque perde os pistols.'},
+ fraco:{t:'Perdem armados contra eco e semi',m:'Armados contra eco e semi',x:function(a){return 'O adversário estava de eco ou semiarmado, e mesmo assim vocês perderam '+(a[1]-a[0])+' de '+a[1]+' rounds.'},f:'No eco e no semi deles, não encurtem a distância nem passem smokes. Joguem juntos.',h:'O time dá rounds no eco e no semi do adversário.'},
+ troca:{t:'Morrem sem troca',m:'Mortes trocadas',x:function(a){return (a[1]-a[0])+' de '+a[1]+' mortes ficaram sem troca. Troca é o colega matar, em até 5 segundos, quem matou você.'},f:'Entrem juntos no bomb, pelo menos 3. Se o primeiro cair, o segundo ou o terceiro troca.',h:'O time morre longe um do outro.'}
+};
+/* first kill e pistol são divididos entre os dois times (48 a 52): a diferença conta em dobro, por isso a régua é maior */
+function apRegua(k){return k==='fk'||k==='pistol'?.1:.04}
+function apP(a){return a&&a[1]?a[0]/a[1]:null}
+function apCausas(o){
+ var L=[];Object.keys(AP_CAUSA).forEach(function(k){var x=o[k];if(!x||x.nos[1]<8||x.eles[1]<8)return;
+  var pn=apP(x.nos),pe=apP(x.eles),g=pe-pn,peso=k==='fk'?Math.max(.15,(apP(o.comfk&&o.comfk.nos)||0)-(apP(o.semfk&&o.semfk.nos)||0))/2:k==='troca'?.2:1;
+  L.push({k:k,pn:pn,pe:pe,gap:g,custo:g*x.nos[1]*peso,a:x.nos,b:x.eles})});
+ return L.sort(function(a,b){return b.custo-a.custo});
+}
+function apDuas(pn,pe,cor){var b=function(n,p,c){return '<div class="a2-b"><span>'+n+'</span><i><s class="'+c+'" style="width:'+(p*100).toFixed(1)+'%"></s></i><b>'+Math.round(p*100)+'%</b></div>'};
+ return '<div class="a2-bs">'+b('Vocês',pn,cor)+b('Adversário',pe,'m')+'</div>'}
+function apPartidas(ps){
+ var L=ps.slice().sort(function(a,b){return (a.t||0)-(b.t||0)}),mx=Math.max(4,Math.max.apply(null,L.map(function(v){return Math.abs(v.placar.nos-v.placar.eles)})));
+ return '<div class="a2-pt"><div class="a2-pts" style="--n:'+L.length+'">'+L.map(function(v){
+  var d=v.placar.nos-v.placar.eles,h=Math.round(Math.abs(d)/mx*100),c=d>0?'v':d<0?'d':'e',ir='';
+  ((PT&&PT.L)||[]).forEach(function(m){if(!ir&&Math.abs(m.t-v.t)<120000)ir=vgIr(m)});
+  var tx=nomeMapa(v.mapa)+', '+vgData(v.t)+': '+(d>0?'vitória':d<0?'derrota':'empate')+' por '+v.placar.nos+' a '+v.placar.eles;
+  return '<'+(ir?'a href="'+ir+'"':'div')+' class="a2-p '+c+'" title="'+esc(tx)+'" aria-label="'+esc(tx)+'"><span class="a2-up">'+(d>=0?'<b>'+v.placar.nos+'-'+v.placar.eles+'</b><i style="height:'+h+'%"></i>':'')+'</span><span class="a2-dn">'+(d<0?'<i style="height:'+h+'%"></i><b>'+v.placar.nos+'-'+v.placar.eles+'</b>':'')+'</span>'+mapaIcone(v.mapa)+'<small>'+esc(nomeMapa(v.mapa))+'</small></'+(ir?'a':'div')+'>'}).join('')+'</div></div>'}
 function painelAnalyst(P,ps,sub){
- var c=P.coletivo,nAb=c.aberturas_positivas+c.aberturas_negativas,emp=Math.max(0,P.partidas-P.vitorias-P.derrotas);
- var pAb=nAb?c.aberturas_positivas/nAb:0,pTr=c.mortes_tradaveis?c.mortes_trocadas/c.mortes_tradaveis:0;
- var kp='<div class="ap-kpis">'
-  +'<div class="ap-c ap-kpi"><div><span class="ap-k">Partidas analisadas</span><b class="ap-v">'+P.partidas+'</b>'
-   +'<div class="ap-vde" aria-hidden="true"><i style="flex:'+P.vitorias+';background:var(--win)"></i><i style="flex:'+emp+';background:var(--dim)"></i><i style="flex:'+P.derrotas+';background:var(--red)"></i></div>'
-   +'<small>'+P.vitorias+'V'+(emp?' - '+emp+'E':'')+' - '+P.derrotas+'D</small></div></div>'
-  +'<div class="ap-c ap-kpi">'+'<div><span class="ap-k">First kill do time</span><b class="ap-v">'+pc(c.aberturas_positivas,nAb)+'</b><small>'+c.aberturas_positivas+' de '+nAb+' rounds</small></div></div>'
-  +'<div class="ap-c ap-kpi">'+'<div><span class="ap-k">Mortes trocadas</span><b class="ap-v">'+pc(c.mortes_trocadas,c.mortes_tradaveis)+'</b><small>'+c.mortes_trocadas+' de '+c.mortes_tradaveis+' mortes</small></div></div>'
-  +'<div class="ap-c ap-kpi"><div><span class="ap-k">Vantagem desperdiçada</span><b class="ap-v'+(c.vantagens_desperdicadas?' ap-neg':'')+'">'+c.vantagens_desperdicadas+'</b><small>'+(c.vantagens_desperdicadas===1?'round perdido':'rounds perdidos')+' com 2 ou mais jogadores vivos a mais</small></div></div></div>';
- var serie=ps.slice().sort(function(a,b){return (a.t||0)-(b.t||0)}).filter(function(v){return v.n}).map(function(v){return 100*((v.lados.T.g||0)+(v.lados.CT.g||0))/v.n});
- var T=P.lados.T,C=P.lados.CT,pT=T.n?T.g/T.n:0,pC=C.n?C.g/C.n:0;
- var conclusao=!T.n||!C.n?'':Math.abs(pT-pC)<.05?'Os dois lados estão equilibrados.':pC>pT?'O time vence mais rounds de CT. O TR é o lado a treinar.':'O time vence mais rounds de TR. O CT é o lado a treinar.';
- var lado=[['TR',T,pT,'var(--tr)'],['CT',C,pC,'var(--ct)']].map(function(l){return '<div class="ap-lado"><div class="ap-lado-h"><b>'+l[0]+'</b><span><b>'+pc(l[1].g,l[1].n)+'</b> <small>'+l[1].g+' de '+l[1].n+'</small></span></div>'+apBarra(l[2],l[3],12)+'</div>'}).join('');
- var vpos=c.aberturas_positivas?pc(c.venceu_apos_abertura_positiva,c.aberturas_positivas):'–',vneg=c.aberturas_negativas?pc(c.venceu_apos_abertura_negativa,c.aberturas_negativas):'–';
- var meio='<div class="ap-dois"><div class="ap-c"><span class="ap-k">Rounds vencidos em cada partida</span>'+apLinha(serie)+'</div>'
-  +'<div class="ap-c"><span class="ap-k">Rounds vencidos por lado</span><div class="ap-lados">'+lado+'</div>'+(conclusao?'<p class="ap-nota">'+conclusao+'</p>':'')
-  +(typeof c.venceu_apos_abertura_positiva==='number'&&nAb?'<p class="ap-nota">Quando o time faz a first kill, vence <b>'+vpos+'</b> dos rounds. Quando sofre, <b>'+vneg+'</b>.</p>':'')+'</div></div>';
- var er=P.erros.filter(function(e){return e.peso>0.05}).slice(0,3);
- var ers='<div class="ap-c ap-sec"><h3 class="ap-h">Onde o time perde rounds</h3><p class="ap-nota" style="margin:0 0 6px">'+(er.length?'Os problemas que mais custaram rounds, do maior para o menor.':'Nenhum problema coletivo se destacou nas últimas partidas. Bom sinal.')+'</p>'
-  +er.map(function(e,i){return '<div class="ap-er"><span class="ap-num">'+(i+1)+'</span><div><b>'+esc(e.titulo)+'</b><small>'+esc(e.texto)+'</small></div>'+apBarra(e.peso,'var(--red)',10)+'</div>'}).join('')+'</div>';
- var mx=Math.max(1,Math.max.apply(null,P.jogadores.map(function(p){return Math.max(p.aberturas_ganhas,p.aberturas_perdidas)})));
- var mt=Math.max(1,Math.max.apply(null,P.jogadores.map(function(p){return p.trades_feitos})));
- var jg='<div class="ap-c ap-sec"><h3 class="ap-h">Jogadores</h3><p class="ap-nota" style="margin:0 0 12px">O diagnóstico pessoal de cada um aparece só para a própria pessoa, na análise individual.</p>'
-  +'<div class="ap-tw"><table class="ap-tb"><thead><tr><th>Jogador</th><th>Partidas</th><th>First kill <small>feitas - sofridas</small></th><th>Trades feitos</th><th>Mortes sem trade</th></tr></thead><tbody>'
-  +P.jogadores.map(function(p){var o={steam64:p.steam64,apelido:p.nome,avatar:p.avatar},ms=p.mortes_tradaveis?p.mortes_sem_trade/p.mortes_tradaveis:0;
-   return '<tr><td><span class="ap-nm">'+av(o,'sm')+esc(p.nome)+'</span></td><td class="ap-mu ap-pt">'+p.partidas+'</td>'
-    +'<td data-l="First kill (feitas - sofridas)"><div class="ap-dv"><b>'+p.aberturas_ganhas+'</b><span class="ap-dv-l"><i style="width:'+(p.aberturas_ganhas/mx*100).toFixed(1)+'%"></i></span><span class="ap-dv-r"><i style="width:'+(p.aberturas_perdidas/mx*100).toFixed(1)+'%"></i></span><b class="ap-mu">'+p.aberturas_perdidas+'</b></div></td>'
-    +'<td data-l="Trades feitos"><div class="ap-nb">'+apBarra(p.trades_feitos/mt,'var(--win)')+'<b>'+p.trades_feitos+'</b></div></td>'
-    +'<td data-l="Mortes sem trade"><div class="ap-nb">'+apBarra(ms,'var(--red)')+'<b>'+pc(p.mortes_sem_trade,p.mortes_tradaveis)+'</b></div></td></tr>'}).join('')
-  +'</tbody></table></div></div>';
- return '<div class="ap">'+(sub?'<p class="ap-sub">'+sub+', com 3 ou mais do time juntos.</p>':'')+kp+meio+ers+jg
-  +'<p class="note">A análise de cada partida está na aba Partidas, no botão “Ver análise”.</p></div>';
+ var o=apSit(ps),cedo=P.partidas<3,C=apCausas(o),top=cedo?[]:C.filter(function(x){return x.gap>=apRegua(x.k)&&x.custo>=1}).slice(0,3),emp=Math.max(0,P.partidas-P.vitorias-P.derrotas),usa={};
+ top.forEach(function(x){usa[x.k]=1});
+ var nm={fk:'First kill',troca:'Mortes trocadas',vant:'Vitórias com 2 ou mais jogadores a mais',pistol:'Pistols',fraco:'Armados contra eco e semi',pos:'Vitórias depois de plantar',comfk:'Vitórias depois da first kill'};
+ var bala=function(x,i){var c=AP_CAUSA[x.k],r=Math.round(x.custo);
+  return '<article class="a2-c'+(i?'':' a2-1')+'"><div class="a2-t"><span class="a2-n">'+(i+1)+'</span><div><h4>'+c.t+'</h4><p>'+c.x(x.a)+'</p></div></div>'
+   +'<div class="a2-m"><span class="a2-k">'+c.m+'</span>'+apDuas(x.pn,x.pe,'r')+(x.k!=='troca'&&r>=1?'<p class="a2-q">Igualando o adversário, seriam cerca de <b>'+r+(r===1?' round':' rounds')+' a mais</b>.</p>':'')+'</div>'
+   +'<div class="a2-f"><b>Na próxima partida</b><p>'+c.f+'</p></div></article>'};
+ var h='<div class="ap a2"><header class="a2-h"><h3>'+(top.length?AP_CAUSA[top[0].k].h:cedo?'Ainda é cedo para apontar um problema.':'Nenhum problema se destacou no período.')+'</h3>'
+  +'<p>'+(sub?sub+', com 3 ou mais do time juntos: ':'')+'<b class="g">'+P.vitorias+(P.vitorias===1?' vitória':' vitórias')+'</b>'+(emp?', <b>'+emp+(emp===1?' empate':' empates')+'</b>':'')+' e <b class="r">'+P.derrotas+(P.derrotas===1?' derrota':' derrotas')+'</b>.</p></header>';
+ h+='<section class="a2-s"><h3 class="ap-h">Onde o time perde rounds</h3>'+(top.length?'<p class="a2-sub">Em ordem do que mais custou, comparando com o adversário das mesmas partidas.</p><div class="a2-g">'+top.map(bala).join('')+'</div>':'<p class="a2-sub">'+(cedo?'A partir de 3 partidas com 3 ou mais do time juntos, o Ranko mostra aqui o que mais custou rounds e o que fazer na próxima partida.':'Nenhum ponto ficou bem atrás do adversário.')+'</p>')+'</section>';
+ var R=['fk','plantou','troca','vant','pistol','fraco','pos','comfk'].filter(function(k){return !usa[k]&&o[k]&&o[k].nos[1]>=8&&o[k].eles[1]>=8}).map(function(k){return {k:k,t:k==='plantou'?'Chegam a plantar de TR':nm[k],pn:apP(o[k].nos),pe:apP(o[k].eles)}}).sort(function(a,b){return (b.pn-b.pe)-(a.pn-a.pe)});
+ if(R.length)h+='<section class="a2-s"><h3 class="ap-h">O resto do jogo</h3><p class="a2-sub">Os outros pontos, do melhor para o pior.</p><div class="a2-r">'+R.map(function(x){var d=x.pn-x.pe,c=d>=apRegua(x.k)?'g':d<=-apRegua(x.k)?'r':'';return '<div class="a2-l"><b>'+x.t+'</b><span class="a2-tag '+c+'">'+(c==='g'?'Melhor que o adversário':c==='r'?'Pior que o adversário':'Parecido com o adversário')+'</span>'+apDuas(x.pn,x.pe,c==='r'?'r':c==='g'?'t':'n')+'</div>'}).join('')+'</div></section>';
+ var li=function(t,k,ex){var x=o[k];if(!x||!x.nos[1])return '';return '<div class="a2-i"><span>'+t+(ex?info(ex):'')+'</span><small>'+x.nos[0]+' de '+x.nos[1]+'</small><b>'+Math.round(apP(x.nos)*100)+'%</b></div>'};
+ var lado=function(l,n,c,I){var x=o[l];return !x||!x.nos[1]?'':'<div class="a2-ld '+c+'"><div class="a2-lh"><h4>'+n+'</h4><div><b>'+Math.round(apP(x.nos)*100)+'%</b><span>dos rounds vencidos ('+x.nos[0]+' de '+x.nos[1]+')</span></div></div>'+I+'</div>'};
+ h+='<section class="a2-s"><h3 class="ap-h">TR e CT</h3><p class="a2-sub">Quanto o time vence em cada momento do round.</p><div class="a2-2">'
+  +lado('T','TR','tr',li('Quando planta a C4','pos')+li('Quando não planta','semplantar')+li('Quando faz a first kill','comfkT')+li('Quando sofre a first kill','semfkT'))
+  +lado('CT','CT','ct',li('Quando não deixa plantar','segurou')+li('Retakes','retake','Rounds em que o adversário plantou e o time ainda venceu.')+li('Quando faz a first kill','comfkCT')+li('Quando sofre a first kill','semfkCT'))+'</div></section>';
+ h+='<section class="a2-s"><h3 class="ap-h">Partida a partida</h3><p class="a2-sub">Para cima, vitória. Para baixo, derrota. Quanto maior a barra, maior a diferença de rounds.</p>'+apPartidas(ps)+'</section>';
+ var J=P.jogadores;
+ h+='<section class="a2-s"><h3 class="ap-h">Jogadores</h3><div class="a2-tw"><table class="a2-tb"><thead><tr><th>Jogador</th><th>Partidas</th><th>First kills feitas</th><th>Caiu primeiro</th><th>Trades por partida</th><th>Mortes trocadas</th></tr></thead><tbody>'
+  +J.map(function(p){var s=p.aberturas_ganhas-p.aberturas_perdidas,tr=p.mortes_tradaveis?1-p.mortes_sem_trade/p.mortes_tradaveis:null;
+   return '<tr><td><span class="ap-nm">'+av({steam64:p.steam64,apelido:p.nome,avatar:p.avatar},'sm')+'<span>'+esc(p.nome)+'</span></span></td><td data-l="Partidas">'+p.partidas+'</td><td data-l="First kills feitas" class="'+(s>=3?'g':'')+'">'+p.aberturas_ganhas+'</td><td data-l="Caiu primeiro" class="'+(s<=-3?'r':'')+'">'+p.aberturas_perdidas+'</td><td data-l="Trades por partida">'+f(p.trades_feitos/Math.max(1,p.partidas),1)+'</td><td data-l="Mortes trocadas">'+(tr==null?'–':Math.round(tr*100)+'%')+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+ return h+'</div>';
 }
 function montarCla(j){
  var ms=(j.membros||[]).map(membroDados);
@@ -4693,7 +4763,7 @@ function carregarHist(id){
  chamar('GET','/jogador/'+id+'/partidas').then(function(r){
   var box=el('hist-sec');if(!box||!r.ok)return;
   var L=(r.j&&r.j.partidas)||[],H=(r.j&&r.j.hist)||[],ev=el('evo-sec');
-  var evh=evoRating(H,null,L);if(ev&&evh){ev.innerHTML='<h4>Evolução do Premier Rating'+info('Uma coluna por dia jogado: o rating no fim do dia e quanto ele rendeu. Em cima, o resumo desta semana. Partida a partida está na aba Partidas.')+'</h4>'+evh;ev.style.display=''}
+  var evh=evoRating(H,null,L);if(ev&&evh){ev.innerHTML='<h4>Evolução do Premier Rating'+'</h4>'+evh;ev.style.display=''}
   if(!L.length){box.style.display='none';return}
   HX={L:L,f:'todas',n:15,id:id};desenharHist();
  });
@@ -5428,7 +5498,7 @@ function montarFuncao(j,p,propria){
  if(!FF){FF={tr:fn&&fn.tr||'',sub:fn&&fn.sub||'',ct:{},conf:((fn&&fn.conf)||[]).slice(),evit:((fn&&fn.evit)||[]).slice()};
   /* só fica a posição que ainda existe no mapa; Dust II já vem com Respawn */
   MAPAS.forEach(function(m){var l=ctPos(m[0]),v=ctFn(fn,m[0]);if(l.indexOf(v)<0)v=l.length===1?l[0]:'';if(v)FF.ct[m[0]]=v})}
- box.innerHTML='<div class="fx fx-edit"><div class="fx-top"><div><h4>'+(funcaoVazia(fn)?'Marque as suas funções':'Editar funções')+dica+'</h4><p class="fx-intro">Escolha uma opção em cada grupo. Nada muda até você salvar.</p></div></div>'
+ box.innerHTML='<div class="fx fx-edit"><div class="fx-top"><div><h4>'+(funcaoVazia(fn)?'Marque as suas funções':'Editar funções')+dica+'</h4></div></div>'
   +funcaoEditar()
   +'<div class="fx-acoes">'+(funcaoVazia(fn)?'':'<button class="btn g" type="button" data-acao="funcao-cancelar">Cancelar</button>')+'<button class="btn y" type="button" data-acao="funcao-salvar">Salvar funções</button></div><p class="msg" id="msg-func"></p></div>';
 }
@@ -5487,7 +5557,7 @@ function montarIndividual(){
  chamar('GET','/eu/individual',undefined,true).then(function(r){
   if(el('ind-sec')!==box)return;
   if(!r.ok){box.innerHTML='<h4>Plano individual</h4><p class="note" style="margin:0">'+esc(r.j.erro||'Não consegui carregar agora.')+' <button type="button" class="btn-retry" data-retry>Tentar de novo</button></p>';return}
-  IND.dados=r.j;IND.edit=false;IND.f=null;indDesenhar();marcarAbaPlano();
+  IND.dados=r.j;IND.edit=false;IND.f=null;indDesenhar();marcarAbaPlano();plSomar(0);
  });
 }
 function indAmostra(){return '<div class="tv-ind-am"><div><small>Meta</small><b>28.000</b><span>de Premier Rating</span></div><div><small>Hoje</small><b>45 min</b><span>de treino</span></div>'
@@ -5498,11 +5568,42 @@ function marcarAbaPlano(){var a=document.querySelector('#me-abas a[data-aba="pla
  if(IND.dados)f(IND.dados);else chamar('GET','/eu/individual',undefined,true).then(function(r){if(r.ok){IND.dados=IND.dados||r.j;f(r.j)}})}
 /* 23/12 (Juan): plano individual refeito. Caminho até a meta, uma missão por partida (o Ranko confere pela demo), a sessão do dia e o mapa da semana. */
 var PL_CK='<svg viewBox="0 0 24 24" class="pk" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',PL_DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-var PL_MS={trocas:{b:'Mortes trocadas',t:function(n){return 'Tenha pelo menos <b>'+n+' mortes trocadas</b>'},d:'Jogue perto de um colega, para que ele possa te trocar.',u:function(p){return p.v+(p.de!=null?' de '+p.de:'')}},
- cair:{b:'Cair menos primeiro',t:function(n){return 'Caia primeiro em <b>no máximo '+n+(n===1?' round':' rounds')+'</b>'},d:'No começo do round, espere uma flash ou um colega perto antes de abrir.',u:function(p){return p.v+(p.v===1?' vez':' vezes')}},
- cegar:{b:'Cegar inimigos',t:function(n){return 'Cegue pelo menos <b>'+n+' inimigos</b>'},d:'Lance a flash para o colega entrar, não só para você.',u:function(p){return String(p.v)}}};
+var plN=function(n,um,mais){return n+' '+(n===1?um:mais)};
+var PL_MS={trades:{b:'Trades',t:function(n){return 'Faça pelo menos <b>'+plN(n,'trade','trades')+'</b>'},d:'Jogue perto de um colega. Se ele morrer, mate quem matou ele em até 5 segundos.',u:function(p){return plN(p.v,'trade','trades')}},
+ dano:{b:'Dano de utilitária',t:function(n){return 'Cause pelo menos <b>'+n+' de dano</b> com HE e molotov'},d:'Jogue a HE onde o adversário passa no começo do round e use a molotov para tirar alguém do lugar.',u:function(p){return p.v+' de dano'}},
+ cegar:{b:'Cegar inimigos',t:function(n){return 'Cegue pelo menos <b>'+n+' inimigos</b>'},d:'Lance a flash para o colega entrar, não só para você.',u:function(p){return plN(p.v,'inimigo cegado','inimigos cegados')}},
+ multi:{b:'2 kills no round',t:function(n){return 'Faça 2 kills ou mais em <b>'+plN(n,'round','rounds')+'</b>'},d:'Fez a primeira? Veja se o próximo adversário está isolado antes de sair do lugar.',u:function(p){return plN(p.v,'round','rounds')}},
+ abrir:{b:'First kills',t:function(n){return 'Faça pelo menos <b>'+plN(n,'first kill','first kills')+'</b>'},d:'Abra com uma flash ou com um colega por perto.',u:function(p){return plN(p.v,'first kill','first kills')}}};
 function plMin(m){return m<60?m+' min':Math.floor(m/60)+'h'+(m%60?('0'+m%60).slice(-2):'')}
 function plTempo(m){return m<60?m+' minutos':m===60?'1 hora':m%60?plMin(m):m/60+' horas'}
+/* 24/12 (noite): sessão do dia pelo ponto fraco, lugares em que a pessoa rende e hábito da semana. Tudo vem pronto do servidor. */
+function plSemanaDias(pl,ro){
+ return pl.semana?'<div class="pl-sm"><span>Esta semana</span><div>'+PL_DIAS.map(function(n,i){var f=pl.semana.indexOf(i)>-1,q=pl.quais&&pl.quais.indexOf(i)>-1;return '<i class="'+(f?'g':q?'q':'')+(i===pl.dia?' h':'')+'" title="'+n+(f?': jogou ou treinou':q?': dia do plano':'')+'">'+n.charAt(0)+'</i>'}).join('')+'</div><b>'+Math.min(pl.semana.length,ro.dias)+' de '+ro.dias+(ro.dias===1?' dia':' dias')+'</b></div>':''}
+function plSessao(d,ro,pl){
+ var T=pl.sessao,hj=pl.hoje||[];if(!T)return '';
+ var W=T.porque,li=function(x,i){var on=hj.indexOf(i)>-1,ab=x.como||x.partes||x.links;
+  var cab='<span><b>'+esc(x.t)+'</b><small>'+esc(x.onde)+'</small></span><em>'+plMin(x.min)+'</em>';
+  return '<li class="'+(on?'ok':'')+'"><button type="button" data-acao="ind-dia" data-v="'+i+'" aria-pressed="'+on+'" aria-label="Marcar '+esc(x.t)+' como feito">'+(on?PL_CK:'')+'</button>'
+   +(ab?'<details'+(x.k==='aim'?' open':'')+'><summary>'+cab+'<svg class="pt-sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pt-d">'+(x.como?'<p>'+esc(x.como)+'</p>':'')
+    +(x.partes?'<ul class="pt-x">'+x.partes.map(function(y){return '<li><div><b>'+esc(y.t)+'</b>'+(y.a?'<small>'+esc(y.a)+'</small>':'')+'<em>'+y.min+' min</em></div><p>'+esc(y.c)+'</p></li>'}).join('')+'</ul>':'')
+    +(x.links?'<p class="pt-lk">'+x.links.map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+'</a>'}).join('')+'</p>':'')+'</div></details>':'<div class="pt-so">'+cab+'</div>')+'</li>'};
+ return '<section class="pl-c pt'+(W?'':' pt-1')+'"><div class="pt-e"><header><h3>Sessão de hoje</h3><span class="pl-tm">'+plTempo(T.total)+'</span></header><p class="pt-s">'+esc(T.freq)+'</p><ol class="pt-l">'+T.passos.map(li).join('')+'</ol>'+plSemanaDias(pl,ro)+'</div>'
+  +(W?'<aside class="pt-p"><h4>Por que este treino</h4><div class="pt-n"><b>'+W.nota+'</b><span>Mira<br><small>50 é a média</small></span></div><dl>'+W.partes.map(function(x){var a=x[1]>=x[2];return '<div class="'+(a?'g':'f')+'"><dt>'+esc(x[0])+'</dt><dd><span><i style="width:'+Math.min(100,x[1]/x[3]*100).toFixed(1)+'%"></i><u style="left:'+(x[2]/x[3]*100).toFixed(1)+'%"></u></span><b>'+x[1]+'%</b></dd></div>'}).join('')+'</dl><p>'+esc(W.texto)+' O risco em cada barra é a média.</p></aside>':'')+'</section>'}
+function plOnde(o,falta){
+ var B=(o&&o.bom)||[],R=(o&&o.ruim)||[];
+ var b=function(x){return '<li>'+mapaIc(x.m)+'<div><b>'+esc(x.l)+'</b><small>'+esc(nomeMapa('de_'+x.m))+' de '+x.s+', '+x.n+' rounds</small></div><span class="po-b" role="img" aria-label="'+x.k+' abates e '+x.d+' mortes"><i style="flex:'+x.k+'"></i><i class="r" style="flex:'+x.d+'"></i></span><em>'+x.k+' - '+x.d+'</em></li>'};
+ return '<section class="pl-c po"><header><h3>Onde você se dá bem</h3>'+info('Só lugares em que você ficou 20 rounds ou mais. Os números são abates e mortes.')+'</header>'
+  +(B.length||R.length?(B.length?'<p class="po-t g">Jogue mais aqui</p><ul>'+B.map(b).join('')+'</ul>':'')+(R.length?'<p class="po-t r">Aqui você morre mais do que mata</p><ul>'+R.map(b).join('')+'</ul>':'')
+   :'<p class="po-v">'+(falta?'Somando as suas partidas…':'Aparece quando você tiver 20 rounds no mesmo lugar de um mapa.')+'</p>')+'</section>'}
+function plSemana(mp,pv){
+ var nm=esc(nomeMapa('de_'+mp.k)),ok=!!(pv&&pv.ok);
+ return '<section class="pl-c"><header>'+mapaIc(mp.k)+'<div><h3>Nesta semana: '+nm+'</h3><p>O mapa em que você menos vence: '+(mp.v===1?'1 vitória':mp.v+' vitórias')+' em '+mp.n+' partidas</p></div></header><ul class="pl-li">'
+  +(pv?'<li class="pv '+(ok?'ok':'')+'"><button type="button" data-acao="ind-pov" data-v="pov" aria-pressed="'+ok+'" aria-label="Marcar como feito">'+(ok?PL_CK:'')+'</button><span><b>Assista a uma POV de '+nm+'</b><small>Viu uma flash boa? Treine no servidor.</small><a href="'+esc(pv.link)+'" target="_blank" rel="noopener noreferrer">Canal LIM CSGO POV</a></span></li>':'')
+  +mp.treino.map(function(t,i){return '<li class="'+(t.ok?'ok':'')+'"><button type="button" data-acao="ind-treino" data-v="'+mp.k+':'+i+'" aria-pressed="'+!!t.ok+'" aria-label="Marcar como feito">'+(t.ok?PL_CK:'')+'</button><span>'+esc(t.t)+'</span></li>'}).join('')+'</ul></section>'}
+/* os lugares são somados aos poucos no servidor: enquanto faltar partida, pede de novo em silêncio */
+function plSomar(n){var p=IND.dados&&IND.dados.plano;if(!p||!p.falta_onde||n>12)return;
+ chamar('GET','/eu/individual',undefined,true).then(function(r){if(!r.ok||!r.j.plano||!el('ind-sec')||IND.edit||!IND.dados)return;IND.dados.plano.onde=r.j.plano.onde;IND.dados.plano.falta_onde=r.j.plano.falta_onde;
+  var a=document.querySelector('#ind-sec .po');if(a)a.outerHTML=plOnde(r.j.plano.onde,r.j.plano.falta_onde);plSomar(n+1)})}
 function indResumo(d){
  var p=d.perfil,ro=d.rotina,rt=d.rating||{},pl=d.plano||{},ms=pl.missao,h='<div class="pl-cab"><h2>Meu plano</h2><button class="btn g sm" type="button" data-acao="ind-editar">Mudar respostas</button></div>';
  /* caminho até a meta */
@@ -5516,22 +5617,21 @@ function indResumo(d){
     +'<p><b>Faltam '+rtNum(falta)+(falta===1?' ponto':' pontos')+' para o '+px[0]+'</b>'+(nv?'<span>'+(nv===1?'Uma vitória sua costuma render '+rtNum(pl.ganho)+'.':'Cerca de '+nv+' vitórias a mais que derrotas')+'</span>':'')+'</p></div>'+(longe?'<div class="pm-g">'+bl('A sua meta',p.alvo)+'</div>':'')+'</section>'}
  }else if(rt.atual!=null)h+='<section class="pl-meta pl-so" style="--c0:'+RT_F[indFaixa(rt.atual)][2]+';--c1:'+RT_F[indFaixa(rt.atual)][2]+'"><div class="pl-m1"><span>Você está em</span>'+selo(rt.atual,1)+'</div><p>'+(ro.pretensao==='divertir'?'O seu plano é se divertir: pouco treino e uma missão por partida.':'O seu plano é jogar melhor: foco no que mais te segura.')+'</p></section>';
  else h+='<section class="pl-c pl-so"><p>O seu Premier Rating ainda não apareceu. Ele vem depois de 10 vitórias no Premier.</p>'+amizadeAviso(d,'8px 0 0')+'</section>';
- h+='<div class="pl-2">';
+ h+=plSessao(d,ro,pl)+'<div class="pl-2">';
  /* missão */
- if(ms&&PL_MS[ms.tipo]){var M=PL_MS[ms.tipo],U=ms.ultimas||[],ult=U[0],ft=ms.feita,ok=U.filter(function(x){return x.ok}).length;
-  h+='<section class="pl-c pl-mi'+(ft?' feita':'')+'"><header><h3>'+(ft?'Missão cumprida':'Missão da próxima partida')+'</h3>'+info('O Ranko confere sozinho, assim que a demo da partida é lida.')+'</header><p class="pl-big">'+M.t(ms.meta)+'</p><p>'+(ft?'Você conseguiu na '+esc(nomeMapa('de_'+ft.mapa))+': '+M.u(ft)+'. Escolha a próxima.':(ult?'Na última partida: '+M.u(ult)+'. ':'')+M.d)+'</p>'
-   +'<div class="pl-op" role="group" aria-label="Escolher a missão">'+Object.keys(PL_MS).map(function(k){return '<button type="button" data-acao="ind-missao" data-v="'+k+'" aria-pressed="'+(k===ms.tipo&&!ft)+'">'+PL_MS[k].b+'</button>'}).join('')+'</div>'
+ if(ms&&PL_MS[ms.tipo]){var M=PL_MS[ms.tipo],U=ms.ultimas||[],ult=U[0],an=ms.ant,ok=U.filter(function(x){return x.ok}).length,OP=(ms.op||[ms.tipo]).filter(function(k){return PL_MS[k]});
+  h+='<section class="pl-c pl-mi"><header><h3>Missão da próxima partida</h3>'+info('O Ranko escolhe pelo que mais faltou na sua última partida e confere sozinho quando a próxima é lida.')+'</header>'
+   +(an&&PL_MS[an.tipo]?'<p class="pl-an '+(an.ok?'g':'')+'"><i>'+(an.ok?PL_CK:'✕')+'</i><span><b>'+(an.ok?'Missão cumprida':'Não foi dessa vez')+'</b> na '+esc(nomeMapa('de_'+an.mapa))+': '+PL_MS[an.tipo].u(an)+', a meta era '+an.meta+'.</span></p>':'')
+   +'<p class="pl-big">'+M.t(ms.meta)+'</p><p>'+(ult?'Na última partida: '+M.u(ult)+'. ':'')+M.d+'</p>'
+   +(OP.length>1?'<div class="pl-op" role="group" aria-label="Escolher a missão">'+OP.map(function(k){return '<button type="button" data-acao="ind-missao" data-v="'+k+'" aria-pressed="'+(k===ms.tipo)+'">'+PL_MS[k].b+'</button>'}).join('')+'</div>':'')
    +(U.length?'<div class="pl-hi"><span>Nas últimas partidas</span>'+U.slice().reverse().map(function(x){return '<i class="'+(x.ok?'g':'r')+'" title="'+esc(nomeMapa('de_'+x.mapa))+': '+M.u(x)+'">'+(x.ok?PL_CK:'✕')+'</i>'}).join('')+'<b>'+ok+' de '+U.length+'</b></div>':'')+'</section>'}
- /* sessão do dia */
- var hj=pl.hoje||[],passos=ro.blocos.map(function(b){return [b.titulo,b.texto.split('. ')[0].replace(/\.$/,'')+'.',b.min]}).concat([['Jogar','Premier, com a missão na cabeça.',ro.jogo]]).filter(function(x){return x[2]>0});
- h+='<section class="pl-c"><header><h3>Sessão de hoje</h3><span class="pl-tm">'+plTempo(ro.total)+'</span></header><ol class="pl-se">'+passos.map(function(x,i){var on=hj.indexOf(i)>-1;return '<li class="'+(on?'ok':'')+'"><button type="button" data-acao="ind-dia" data-v="'+i+'" aria-pressed="'+on+'" aria-label="Marcar '+esc(x[0])+' como feito">'+(on?PL_CK:'')+'</button><div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div><em>'+plMin(x[2])+'</em></li>'}).join('')+'</ol>'
-  +(pl.semana?'<div class="pl-sm"><span>Esta semana</span><div>'+PL_DIAS.map(function(n,i){var f=pl.semana.indexOf(i)>-1,q=pl.quais&&pl.quais.indexOf(i)>-1;return '<i class="'+(f?'g':q?'q':'')+(i===pl.dia?' h':'')+'" title="'+n+(f?': jogou ou treinou':q?': dia do plano':'')+'">'+n.charAt(0)+'</i>'}).join('')+'</div><b>'+Math.min(pl.semana.length,ro.dias)+' de '+ro.dias+(ro.dias===1?' dia':' dias')+'</b></div>':'')+'</section></div>';
+ h+=(pl.onde?plOnde(pl.onde,pl.falta_onde):'')+'</div>';
  /* notas e mapa */
  var N=pl.notas,mp=pl.mapa;
  if(N||mp){h+='<div class="'+(N&&mp?'pl-2':'pl-1')+'">';
-  if(N){var L=[['Mira',N.mira],['Utilitária',N.utilitaria],['Posicionamento',N.posicionamento],['First kill',N.abertura]].filter(function(x){return x[1]!=null}).sort(function(a,b){return a[1]-b[1]});
-   h+='<section class="pl-c"><header><h3>Suas notas</h3>'+info('De 0 a 100, pelas suas partidas. 50 é a média.')+'</header><dl class="pl-nt">'+L.map(function(x,i){return '<div'+(i<2?' class="f"':'')+'><dt>'+x[0]+(i<2?'<em>foco</em>':'')+'</dt><dd><span><i style="width:'+x[1]+'%"></i></span><b>'+x[1]+'</b></dd></div>'}).join('')+'</dl><p class="pl-nd">O risco no meio é a média. O seu plano puxa as duas notas mais baixas.</p></section>'}
-  if(mp)h+='<section class="pl-c"><header>'+mapaIc(mp.k)+'<div><h3>Mapa da semana: '+esc(nomeMapa('de_'+mp.k))+'</h3><p>'+(mp.v===1?'1 vitória':mp.v+' vitórias')+' em '+mp.n+' partidas</p></div></header><ul class="pl-li">'+mp.treino.map(function(t,i){return '<li class="'+(t.ok?'ok':'')+'"><button type="button" data-acao="ind-treino" data-v="'+mp.k+':'+i+'" aria-pressed="'+!!t.ok+'" aria-label="Marcar como feito">'+(t.ok?PL_CK:'')+'</button><span>'+esc(t.t)+'</span></li>'}).join('')+'</ul></section>';
+  if(N){var L=[['Mira',N.mira,'mira'],['Utilitária',N.utilitaria,'utilidade'],['Posicionamento',N.posicionamento,'posicionamento'],['First kill',N.abertura,'abertura']].filter(function(x){return x[1]!=null}).sort(function(a,b){return a[1]-b[1]});
+   h+='<section class="pl-c"><header><h3>Suas notas</h3>'+info('De 0 a 100, pelas suas partidas. 50 é a média.')+'</header><dl class="pl-nt">'+L.map(function(x,i){return '<div'+(i<2?' class="f"':'')+'><dt>'+x[0]+(i<2?'<em>foco</em>':'')+'</dt><dd><span><i style="width:'+x[1]+'%"></i></span><b>'+x[1]+'</b></dd></div>'}).join('')+'</dl><p class="pl-nd">O risco no meio é a média.</p>'+(pl.dicas?'<ul class="pl-dn">'+L.slice(0,2).map(function(x){return '<li><b>'+x[0]+'</b><span>'+esc(pl.dicas[x[2]]||'')+'</span></li>'}).join('')+'</ul>':'')+'</section>'}
+  if(mp)h+=plSemana(mp,pl.pov);
   h+='</div>'}
  if(rt.atual!=null&&rt.hist&&rt.hist.length>=2)h+='<section class="pl-ev"><h3>Evolução do Premier Rating</h3>'+evoRating(rt.hist,ro.pretensao==='rank'?p.alvo:null,HX.L)+'</section>';
  return h+'<p class="msg" id="msg-ind" role="status"></p>';
@@ -5584,7 +5684,7 @@ function indAcao(ac,b){
   else F[g]=g==='alvo'?Number(v):v;
   indDesenhar();var nb=document.querySelector('#ind-sec [data-g='+g+'][data-v="'+v+'"]');if(nb)nb.focus({preventScroll:true});return}
  var on=b.getAttribute('aria-pressed')!=='true';
- if(ac==='ind-dia'||ac==='ind-treino'){b.setAttribute('aria-pressed',String(on));b.innerHTML=on?PL_CK:'';b.closest('li').classList.toggle('ok',on);indMarcar(ac==='ind-dia'?'dia':'treino',ac==='ind-dia'?Number(v):v,on,sel);return}
+ if(ac==='ind-dia'||ac==='ind-treino'||ac==='ind-pov'){b.setAttribute('aria-pressed',String(on));b.innerHTML=on?PL_CK:'';b.closest('li').classList.toggle('ok',on);indMarcar(ac==='ind-dia'?'dia':ac==='ind-pov'?'pov':'treino',ac==='ind-dia'?Number(v):v,on,sel);return}
  if(ac==='ind-missao'){if(b.getAttribute('aria-pressed')==='true')return;[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',String(x===b));x.disabled=true});indMarcar('missao',v,true,sel);return}
 }
 function indDesenhar(){
@@ -5623,7 +5723,7 @@ function evoDias(L,alvo){
    +'<span>'+dm(x.d)+'<em>'+n+(n===1?' partida':' partidas')+'</em><em>'+x.v+'V - '+x.l+'D</em></span></div>'}).join('');
  return cab+'<div class="ev-cw" role="img" aria-label="Premier Rating por dia jogado, de '+rtNum(V[0].fim)+' para '+rtNum(at)+'">'
   +(alvo?'<div class="ev-meta" style="bottom:'+(48+(alvo-mn)/(mx-mn)*AH).toFixed(0)+'px"><span>meta '+rtNum(alvo)+'</span></div>':'')+col+'</div>'
-  +'<p class="note" style="margin:10px 0 0">Cada coluna é um dia em que você jogou: o selo é o rating no fim do dia e o número, quanto o dia rendeu. As colunas com fundo são desta semana.</p>';
+  +'';
 }
 function evoRating(h,alvo,L){
  var porDia=evoDias(L||[],alvo);
