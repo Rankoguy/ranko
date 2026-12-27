@@ -2357,8 +2357,15 @@ body{background:var(--bg)}
 .jg-p{margin:-6px 0 18px;color:var(--muted);font:500 15px/1.5 var(--body)}.jg.jg4{margin-bottom:0}
 @media(min-width:761px){.dx-t th:nth-child(2){padding-left:0}}
 @media(min-width:901px){.a2-g>.a2-c:not(.a2-1){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:22px;align-content:start}.a2-g>.a2-c:not(.a2-1) .a2-f{margin-top:0}}
+/* 27/12: caça aos bugs */
+[data-skin="games"] .pin-b{border-radius:0}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){.menu-anda .app{transition:grid-template-columns .38s cubic-bezier(.22,1,.36,1)}}
+@media(min-width:1001px){.po-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0 56px}.po-2:has(>:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pol-t.tbl tbody tr{display:block;padding:14px 16px}.pol-t.tbl tbody tr td,.pol-t.tbl tbody tr+tr td{padding:3px 0;display:block!important;width:auto!important;margin:0!important;text-align:left!important;font-size:14px}.pol-t.tbl tbody tr td:last-child{color:var(--muted);text-align:left!important;justify-self:start}}
+@media(max-width:900px){.m3 li{display:flex;flex-direction:column}}
+@media(min-width:901px){.m3 li{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}}
 .m3{display:block!important;margin:16px 0}#ind-sec>.m3:first-child{margin-top:0}.m3 header{justify-content:space-between}.m3 header>div{display:flex;align-items:center;gap:10px}.m3-n{font:800 16px var(--body);color:var(--muted);white-space:nowrap}.m3-n.g{color:var(--win)}
-.m3 ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.m3 li{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:20px}
+.m3 ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.m3 li{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:20px}
 .m3-t{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px;font:600 15px var(--body);color:var(--muted)}.m3-t em{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--panel2);font-size:14px}
 .m3 li>b{font:800 22px/1.2 var(--disp);margin:10px 0 18px;text-wrap:balance}.m3 li>b b{font:inherit;color:var(--t-text)}.m3-b{height:10px;border-radius:5px;background:var(--line2);overflow:hidden}.m3-b i{display:block;height:100%;background:var(--t);border-radius:5px}
 .m3 li p{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}.m3 li.g{border-color:color-mix(in srgb,var(--win) 55%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--win) 15%,transparent),transparent 60%),var(--panel)}.m3 li.g>b b{color:var(--win)}.m3 li.g .m3-b i{background:var(--win)}
@@ -2377,7 +2384,7 @@ body{background:var(--bg)}
 [data-skin="games"] .side::after{content:"";position:absolute;right:18%;bottom:-4%;width:8px;height:44%;transform:skewX(-27deg);background:var(--sk-cl);pointer-events:none}
 [data-skin="games"] .side>*{position:relative;z-index:1}
 [data-skin="games"] .side nav,[data-skin="games"] .promo{background:var(--sk-esc);border:0;border-radius:0;--text:#f4f1e9;--muted:#b9b6c7;--w:255,255,255;--t-text:var(--t);--panel:#1d1b28;--panel2:#272436;color:#f4f1e9}
-[data-skin="games"] .side nav{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));padding:14px 8px 22px}
+[data-skin="games"] .side nav{border:1px solid #4a4466;padding:8px 8px 14px}
 /* cabeçalho do time e do perfil */
 [data-skin="games"] .cla-topo .clabar,[data-skin="games"] .me-topo .dr-hero{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:0;background:var(--sk-cab);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);--text:#f4f1e9;--muted:#b9b6c7;--w:255,255,255;--line:rgba(217,214,229,.16);--line2:rgba(217,214,229,.3);--panel2:#332e4a;color:#f4f1e9}
 [data-skin="games"] .cla-topo .clabar::after,[data-skin="games"] .me-topo .dr-hero::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:-90px;width:43%;transform:skewX(-27deg);background:linear-gradient(90deg,var(--sk-cl) 0 8px,transparent 8px 22px,var(--t) 22px)}
@@ -4398,13 +4405,13 @@ function telaJogador(id,meu){
    var me2=grupo.filter(function(x){return x.steam64===j.steam64})[0]||me1;
    if(me2!==me1&&!me1.erro&&me1.nota_partidas)['mira','utilidade','posicionamento','abertura','mira_det','nota_partidas','jogo'].forEach(function(k){me2[k]=me1[k]}); /* 26/12 */
    var propria=!!(SES&&SES.sid===j.steam64);
-   montarPerfil(j,me2,propria,grupo);
+   montarPerfil(j,!me1.erro&&me1.hltv!=null?me1:me2,propria,grupo); /* 27/12: os números do perfil são de todas as partidas; antes vinham só as do time */
    if(ehExemplo(j.steam64)){var pp=document.querySelector('.pagina-perfil');if(pp)pp.insertAdjacentHTML('afterbegin','<div class="aviso-ligar aviso-ex"><div><b>Perfil de exemplo.</b><p>Pessoa e números inventados, para você ver como fica um perfil no Ranko. O seu de verdade começa fechado: só você e o seu time veem.</p></div>'+(SES?'':loginBtn('Entrar e ver o meu'))+'</div>')}
   });
  });
 }
 function montarPerfil(j,p,propria,grupo){
- var disp=grupo.filter(function(x){return (x.partidas_analisadas||0)>=MIN_RANK}),pos=disp.indexOf(p)+1,tags='',lado='';
+ var disp=grupo.filter(function(x){return (x.partidas_analisadas||0)>=MIN_RANK}),pos=disp.map(function(x){return x.steam64}).indexOf(p.steam64)+1,tags='',lado='';
  if(p.hltv!=null){
   if(pos&&disp.length>=2)tags+='<span class="tagx">'+pos+'º no time</span>';else if((p.partidas_analisadas||0)<MIN_RANK)tags+='<span class="tagx" title="Precisa de '+MIN_RANK+' partidas para entrar no ranking do time">Em calibração</span>';
   tags+='<span class="tagx">'+p.partidas_analisadas+' partidas</span>';
@@ -6334,7 +6341,7 @@ function plOnde(o,falta){
  var B=(o&&o.bom)||[],R=(o&&o.ruim)||[];
  var b=function(x){return '<li>'+mapaIc(x.m)+'<div><b>'+esc(x.l==='CT'?'Posição CT':x.l)+'</b><small>'+esc(nomeMapa('de_'+x.m))+' de '+x.s+', '+x.n+' rounds</small></div><span class="po-b" role="img" aria-label="'+x.k+' abates e '+x.d+' mortes"><i style="flex:'+x.k+'"></i><i class="r" style="flex:'+x.d+'"></i></span><em>'+x.k+' - '+x.d+'</em></li>'};
  return '<section class="pl-c po"><header><h3>Onde você se dá bem</h3>'+info('Só lugares em que você ficou 20 rounds ou mais. Os números são abates e mortes.')+'</header>'
-  +(B.length||R.length?(B.length?'<p class="po-t g">Jogue mais aqui</p><ul>'+B.map(b).join('')+'</ul>':'')+(R.length?'<p class="po-t r">Aqui você morre mais do que mata</p><ul>'+R.map(b).join('')+'</ul>':'')
+  +(B.length||R.length?'<div class="po-2">'+(B.length?'<div><p class="po-t g">Jogue mais aqui</p><ul>'+B.map(b).join('')+'</ul></div>':'')+(R.length?'<div><p class="po-t r">Aqui você morre mais do que mata</p><ul>'+R.map(b).join('')+'</ul></div>':'')+'</div>'
    :'<p class="po-v">'+(falta?'Somando as suas partidas…':'Aparece quando você tiver 20 rounds no mesmo lugar de um mapa.')+'</p>')+'</section>'}
 function plSemana(mp,pv){
  var nm=esc(nomeMapa('de_'+mp.k)),ok=!!(pv&&pv.ok);
@@ -6603,7 +6610,7 @@ function montarMapas(j){
 (function(){
  function on(){try{return localStorage.getItem('painel_menu_fixo')==='1'}catch(e){return false}}
  function aplicar(){var f=on();document.body.classList.toggle('menu-fixo',f);var b=el('pin-b');if(b){b.setAttribute('aria-pressed',String(f));b.title=b.getAttribute('aria-label');b.setAttribute('aria-label',f?'Soltar o menu':'Fixar o menu aberto');b.title=f?'Soltar o menu':'Fixar o menu aberto'}}
- document.addEventListener('click',function(e){var b=e.target.closest('#pin-b');if(!b)return;e.preventDefault();try{localStorage.setItem('painel_menu_fixo',on()?'0':'1')}catch(x){}aplicar()});
+ document.addEventListener('click',function(e){var b=e.target.closest('#pin-b');if(!b)return;e.preventDefault();try{localStorage.setItem('painel_menu_fixo',on()?'0':'1')}catch(x){}document.body.classList.add('menu-anda');clearTimeout(window._mA);window._mA=setTimeout(function(){document.body.classList.remove('menu-anda')},500);aplicar()});
  aplicar();
 })();
 
