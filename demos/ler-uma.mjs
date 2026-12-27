@@ -593,6 +593,8 @@ try {
     // Ranko Analyst: resumo por round (só eventos; sem posição por tick). Se falhar, a partida segue só com as estatísticas.
     try {
       const an = calcular(lerEventos(libAtual, arq));
+      // coleta v16 (26/12): kills de Desert Eagle em round forçado, para a missão "Qué ota?"
+      if (an) for (const [id, st] of Object.entries(s)) { st.dgf = an.dgf[id] || 0; st.dge = an.dge[id] || 0; st.v16 = 1; }
       if (an) analises.push({ partida: pt.id, t: pt.horario, a: compactar(an) });
       if (an) { // conferência da compra (16/12): só contagens, sem nomes
         const cs = an.rounds.flatMap((r) => [r.compra.A, r.compra.B]), k = (x) => cs.filter((c) => c === x).length;

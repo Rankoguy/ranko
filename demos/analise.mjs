@@ -44,6 +44,7 @@ export function calcular({ ev, amostra, mapa }) {
   for (const r of amostra) if (r.steamid && r.steamid !== '0') nomes[String(r.steamid)] = r.name;
 
   const rounds = [];
+  const dgf = {}, dge = {}; // 26/12: kills de Desert Eagle de cada um em round forçado e em eco (ficam fora do que vai para a tela)
   let grupoDe = null; // steam -> 'A' | 'B' (grupo = lado no round 1)
   for (let i = 0; i < fins.length; i++) {
     const fim = fins[i];
@@ -104,10 +105,12 @@ export function calcular({ ev, amostra, mapa }) {
       }
     };
     marcaClutch();
+    const compraDe = { 2: buy(2), 3: buy(3) };
     for (const m of dr) {
       const v = String(m.user_steamid), a = m.attacker_steamid ? String(m.attacker_steamid) : null;
       const vt = ladoDe(v); if (!vt) continue;
       const at = a && a !== '0' ? ladoDe(a) : null;
+      if (at && at !== vt && /^(weapon_)?deagle$/i.test(String(m.weapon))) { const o = /^forc/.test(compraDe[at]) ? dgf : compraDe[at] === 'eco' ? dge : null; if (o) o[a] = (o[a] || 0) + 1; }
       const vivosAntes = { 2: alive[2].size, 3: alive[3].size };
       alive[vt].delete(v);
       const e = { t: m.tick, v, a: a && a !== '0' ? a : null, vt, at, tk: !!(at && at === vt), pre: vivosAntes, pos: { 2: alive[2].size, 3: alive[3].size } };
@@ -201,7 +204,7 @@ export function calcular({ ev, amostra, mapa }) {
     };
   }
   const banco = amostra.some(p => typeof p.balance === 'number'); // só para a conferência (não vai para o banco de dados)
-  return { mapa, rounds_total: rounds.length, placar, grupos, jogadores: Object.values(jog), coletivo, rounds, banco };
+  return { mapa, rounds_total: rounds.length, placar, grupos, jogadores: Object.values(jog), coletivo, rounds, banco, dgf, dge };
 }
 
 // Versão enxuta para guardar no banco: mortes como [seg, assassino, vítima, flags]
