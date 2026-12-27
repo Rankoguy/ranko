@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ranko: suba no CS, sozinho ou com a galera</title>
-<meta name="description" content="O Ranko lê as suas partidas de CS2, passa uma missão por jogo e mostra onde você e o seu time perdem rounds. Grátis para começar.">
+<meta name="description" content="O Ranko lê as suas partidas de CS2, passa três missões por dia e mostra onde você e o seu time perdem rounds. Grátis para começar.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suba no CS, sozinho ou com a galera">
-<meta property="og:description" content="O Ranko lê as suas partidas de CS2, passa uma missão por jogo e mostra onde você e o seu time perdem rounds.">
+<meta property="og:description" content="O Ranko lê as suas partidas de CS2, passa três missões por dia e mostra onde você e o seu time perdem rounds.">
 <meta property="og:url" content="https://rankoguy.github.io/ranko/">
 <meta property="og:image" content="https://rankoguy.github.io/ranko/entrada/capa.jpg">
 <meta property="og:image:width" content="1200">
@@ -2352,10 +2352,69 @@ body{background:var(--bg)}
 .tn-l{margin:0;background:var(--panel2);border-radius:16px;padding:12px 24px}.tn-l div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}.tn-l div+div{border-top:1px solid var(--line)}.tn-l dt{font:600 14px var(--body)}.tn-l dd{margin:0;font:500 14px var(--body);white-space:nowrap}.tn-l dd span{color:var(--muted)}.tn-l dd b{font:800 16px var(--body)}
 .tn-l dt,.tv-card li,.pl-c .pl-an span{text-wrap:balance}
 @media(max-width:760px){.tv-ind .tv-borrado{display:none}.tv-ind .tv-card{position:static;transform:none;width:auto}.tn-r{grid-template-columns:minmax(0,1fr);gap:22px}.tn-av p.pl-big{font-size:24px}.tn-l{padding:8px 18px}}
+.m3{display:block!important;margin:16px 0}#ind-sec>.m3:first-child{margin-top:0}.m3 header{justify-content:space-between}.m3 header>div{display:flex;align-items:center;gap:10px}.m3-n{font:800 16px var(--body);color:var(--muted);white-space:nowrap}.m3-n.g{color:var(--win)}
+.m3 ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.m3 li{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:20px}
+.m3-t{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px;font:600 15px var(--body);color:var(--muted)}.m3-t em{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--panel2);font-size:14px}
+.m3 li>b{font:800 22px/1.2 var(--disp);margin:10px 0 18px;text-wrap:balance}.m3 li>b b{font:inherit;color:var(--t-text)}.m3-b{height:10px;border-radius:5px;background:var(--line2);overflow:hidden}.m3-b i{display:block;height:100%;background:var(--t);border-radius:5px}
+.m3 li p{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}.m3 li.g{border-color:color-mix(in srgb,var(--win) 55%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--win) 15%,transparent),transparent 60%),var(--panel)}.m3 li.g>b b{color:var(--win)}.m3 li.g .m3-b i{background:var(--win)}
+.m3-ok{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:rgba(var(--win-rgb),.2);color:var(--win)}.m3-ok svg{width:15px;height:15px}
+.m3-tr{margin-top:12px}.m3-tr summary{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;list-style:none;font:600 15px var(--body);text-decoration:underline;text-underline-offset:3px}.m3-tr summary::-webkit-details-marker{display:none}.m3-tr .pl-op{margin:10px 0 0}
+.m3 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}.m3 footer b{color:var(--text)}
+@media(max-width:900px){.m3 ul{grid-template-columns:minmax(0,1fr)}.m3 li>b{font-size:20px;margin:6px 0 14px}}
+.tema-p{max-height:calc(100vh - 80px);overflow-y:auto}.skin-o button span{color:var(--t-text)}.skin-o button[aria-checked=true] span{color:inherit}.skin-n{max-width:240px;margin:0;padding:4px 12px 8px;font-size:14px;line-height:1.4;color:var(--muted)}.skin-n a{color:var(--text);font-weight:700;text-decoration:underline}
+/* ===== skin "Games" (27/12, Juan): o visual da página de entrada dentro do site. Só muda o desenho; a cor de destaque continua sendo a da pessoa ===== */
+:root[data-skin="games"]{--bg:#14131c;--side:#14131c;--bg-rgb:20,19,28;--panel:#1d1b28;--panel2:#272436;--raise:#322e47;--text:#f4f1e9;--muted:#b9b6c7;--dim:#a19db3;--line:rgba(217,214,229,.13);--line2:rgba(217,214,229,.24);--r-sm:0px;--r-md:0px;--r-lg:0px;--r-btn:0px;
+ --sk-cab:#29243c;--sk-esc:#171620;--sk-cl:color-mix(in srgb,var(--t) 26%,#fff);--sk-tr:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 5px);--sk-pt:radial-gradient(currentColor 1.1px,transparent 1.4px) 0 0/6px 6px}
+:root[data-skin="games"][data-modo="claro"]{--bg:#eeebe2;--side:#eeebe2;--bg-rgb:238,235,226;--panel:#faf8f2;--panel2:#efece3;--raise:#e2ded1;--text:#171620;--muted:#4d495e;--dim:#5f5b70;--line:rgba(41,36,60,.15);--line2:rgba(41,36,60,.27)}
+/* barra lateral */
+[data-skin="games"] .side{background:var(--t);overflow:hidden}
+[data-skin="games"] .side::before{content:"";position:absolute;left:-20%;width:70%;bottom:-4%;height:44%;transform:skewX(-27deg);background:var(--sk-pt);color:color-mix(in srgb,var(--on-t) 40%,transparent);pointer-events:none}
+[data-skin="games"] .side::after{content:"";position:absolute;right:18%;bottom:-4%;width:8px;height:44%;transform:skewX(-27deg);background:var(--sk-cl);pointer-events:none}
+[data-skin="games"] .side>*{position:relative;z-index:1}
+[data-skin="games"] .side nav,[data-skin="games"] .promo{background:var(--sk-esc);border:0;border-radius:0;--text:#f4f1e9;--muted:#b9b6c7;--w:255,255,255;--t-text:var(--t);--panel:#1d1b28;--panel2:#272436;color:#f4f1e9}
+[data-skin="games"] .side nav{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));padding:14px 8px 22px}
+/* cabeçalho do time e do perfil */
+[data-skin="games"] .cla-topo .clabar,[data-skin="games"] .me-topo .dr-hero{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:0;background:var(--sk-cab);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);--text:#f4f1e9;--muted:#b9b6c7;--w:255,255,255;--line:rgba(217,214,229,.16);--line2:rgba(217,214,229,.3);--panel2:#332e4a;color:#f4f1e9}
+[data-skin="games"] .cla-topo .clabar::after,[data-skin="games"] .me-topo .dr-hero::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:-90px;width:43%;transform:skewX(-27deg);background:linear-gradient(90deg,var(--sk-cl) 0 8px,transparent 8px 22px,var(--t) 22px)}
+[data-skin="games"] .cla-topo .clabar::before,[data-skin="games"] .me-topo .dr-hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;height:auto;left:auto;right:45%;width:110px;transform:skewX(-27deg);background:var(--sk-tr);color:rgba(217,214,229,.28);border-radius:0;opacity:1}
+[data-skin="games"] .clabar .gr .btn.g,[data-skin="games"] .cab-dir .clachip,[data-skin="games"] .clabar .modo-t{background:var(--sk-esc);color:#f4f1e9;border-color:var(--sk-esc);border-radius:0}
+[data-skin="games"] .cab-dir small{color:var(--on-t);font-weight:700}
+[data-skin="games"] .av.xxl,[data-skin="games"] .cla-img.gr{border-radius:0;outline:0;box-shadow:none;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+[data-skin="games"] .av.xxl img,[data-skin="games"] .cla-img img{border-radius:0}
+[data-skin="games"] .cla-img,[data-skin="games"] .clachip{border-radius:0}
+/* blocos escuros continuam escuros no tema claro */
+[data-skin="games"] :is(.side nav,.side .promo,.cla-topo .clabar,.me-topo .dr-hero,.sp){--bg:#14131c;--bg-rgb:20,19,28;--raise:#3a3553;--panel:#1d1b28;--panel2:#332e4a;--t-text:var(--t);--dim:#a19db3}
+[data-skin="games"] :is(.modo-t,.nmodo) .on{background:#f4f1e9;color:#171620}
+[data-skin="games"] .modo-t .on *{color:inherit}
+/* fichas */
+[data-skin="games"] .abas.fichas a,[data-skin="games"] .per-abas,[data-skin="games"] .per-abas button,[data-skin="games"] .modo-t button,[data-skin="games"] .nmodo,[data-skin="games"] .nmodo *{border-radius:0}
+[data-skin="games"] .abas.fichas a.on{background:var(--t)!important;border-color:var(--t)!important;color:var(--on-t)!important;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%);padding-right:32px}
+[data-skin="games"] .abas.fichas a.on *{color:var(--on-t)!important}
+/* blocos */
+[data-skin="games"] main :is(.cla-folha,.me-card,.vg-box,.vg-bl,.sp,.kpg,.kp,.caixa,.sc,.tbl,.zlist,.hlist,.troll,.comp-c,.pd,.vazio,.gloss,.aviso-ligar,.pl-c,.pm,.pl-meta,.m3 li,.tn-l,.btn,.semana,.tagx,.hist-w,.tv-card,.pf li,.as-c,.as-o,.campo input,select,input,textarea,.pl-op button,.pl-es button,.chips button,.ap-kpis,.ap-kpis>*,.ap-ln,.hx-r,.search,.pt-p),[data-skin="games"] .opc,[data-skin="games"] .tema-p{border-radius:0}
+[data-skin="games"] #painel{border:0;background:none;padding-left:0}
+[data-skin="games"] #painel h1{line-height:.94;letter-spacing:-.01em}
+@media(min-width:1100px){[data-skin="games"] #painel h1{font-size:76px}}
+[data-skin="games"] .sp{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);box-shadow:none;background:var(--sk-esc);border:0;--text:#f4f1e9;--muted:#b9b6c7;--t-text:var(--t);--line:rgba(217,214,229,.16);color:#f4f1e9}
+[data-skin="games"][data-modo="claro"] .sp{background:var(--sk-cab)}
+[data-skin="games"] .sp::before{border-radius:0}
+[data-skin="games"] .dr-sec h4::after,[data-skin="games"] .vg-h::after,[data-skin="games"] .sh::after{height:6px;border-radius:0;transform:skewX(-27deg);transform-origin:0 100%}
+@media(max-width:760px){
+[data-skin="games"] .cla-topo .clabar,[data-skin="games"] .me-topo .dr-hero{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+[data-skin="games"] .cla-topo .clabar::after,[data-skin="games"] .me-topo .dr-hero::after{top:0;bottom:auto;height:16px;right:-20px;width:46%}
+[data-skin="games"] .cla-topo .clabar::before,[data-skin="games"] .me-topo .dr-hero::before{display:none}
+[data-skin="games"] .cab-dir small{color:var(--muted)}
+[data-skin="games"] .abas.fichas a.on{padding-right:24px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}}
+/* 27/12: virou o tema principal, então vale também para quem não entrou e para a página da partida */
+[data-skin="games"] .side nav:empty{display:none}
+[data-skin="games"] .mn-ab button{border-radius:0!important}
+[data-skin="games"] .mn-ab button[aria-selected=true]{background:var(--t)!important;border-color:var(--t)!important;color:var(--on-t)!important;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 100%,0 100%);padding-right:30px}
+[data-skin="games"] .mn-ab button[aria-selected=true] *{color:inherit!important}
 </style>
 <meta name="theme-color" content="#e6af0c">
 <script>(function(){
 try{document.documentElement.setAttribute('data-modo',localStorage.getItem('painel_modo')==='claro'?'claro':'escuro')}catch(e){document.documentElement.setAttribute('data-modo','escuro')}
+document.documentElement.setAttribute('data-skin','games');try{if(localStorage.getItem('painel_skin')==='classico'&&localStorage.getItem('painel_token'))document.documentElement.removeAttribute('data-skin')}catch(e){}
 var TEMAS=[
  {id:'amarelo',nome:'Amarelo',c:'#ffc20e'},
  {id:'laranja',nome:'Laranja',c:'#ff7a1a'},
@@ -2414,6 +2473,7 @@ function montar(){
  host.innerHTML='<button type="button" class="modo-b" id="modo-b" role="switch" aria-checked="'+claroOn()+'" aria-label="Tema claro"><svg class="m-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="m-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="mt" aria-hidden="true"></span></button>'
   +'<button type="button" class="tema-b" id="tema-b" aria-haspopup="true" aria-expanded="false" aria-controls="tema-p"><i class="tema-dot" aria-hidden="true"></i><span>Cor</span></button>'
   +'<div class="tema-p" id="tema-p" role="radiogroup" aria-label="Cor de destaque" hidden>'
+  +'<div class="tema-h">Tema do site</div><div class="fonte-o skin-o" role="radiogroup" aria-label="Tema do site"><button type="button" role="radio" data-skin-v="games">Principal</button><button type="button" role="radio" data-skin-v="classico">Clássico <span aria-hidden="true">★</span></button></div><p class="skin-n" id="skin-n" role="status" hidden></p><div class="tema-sep"></div><div class="tema-h">Cor de destaque</div>'
   +TEMAS.map(function(t){return '<button type="button" role="radio" class="tema-o" data-tema="'+t.id+'" aria-checked="'+(t.id===atual.id)+'"><i style="background:'+t.c+'"></i>'+t.nome+'</button>'}).join('')
   +'<label class="tema-o tema-livre" data-ativo="'+(atual.id==='livre')+'"><input type="color" id="tema-c" value="'+livreHex+'" aria-label="Escolher uma cor personalizada"><span>Personalizada</span><code id="tema-hex">'+livreHex.toUpperCase()+'</code></label>'
   +'<div class="tema-sep"></div><div class="tema-h" id="fonte-h">Cor do texto sobre o destaque</div>'
@@ -2437,6 +2497,17 @@ function montar(){
  var fc=document.getElementById('fonte-c');
  fc.addEventListener('input',function(){fonte='livre:'+fc.value;aplicar(atual);marcarFonte()});fc.addEventListener('change',function(){gravarFonte(fonte)});
  marcarFonte();
+ /* 27/12 (Juan): o tema principal (data-skin=games) é o da página de entrada e vale para todos; o Clássico, o visual de antes, é de quem tem o Up ou o Full. Sem plano ou sem login, volta ao principal */
+ var raiz=document.documentElement;
+ function marcarSkin(){var a=raiz.getAttribute('data-skin')||'classico';[].forEach.call(p.querySelectorAll('[data-skin-v]'),function(x){x.setAttribute('aria-checked',String(x.getAttribute('data-skin-v')===a))})}
+ function verSkin(v){if(v==='classico')raiz.removeAttribute('data-skin');else raiz.setAttribute('data-skin','games')}
+ function porSkin(v){verSkin(v);try{if(v==='classico')localStorage.setItem('painel_skin',v);else localStorage.removeItem('painel_skin')}catch(e){}marcarSkin()}
+ window.PAINEL_SKIN=function(logado,pode){window.PAINEL_SKIN.pode=pode;if(!logado)verSkin('games');else if(pode===false)porSkin('games');marcarSkin()};
+ p.addEventListener('click',function(e){var o=e.target.closest('[data-skin-v]');if(!o)return;var v=o.getAttribute('data-skin-v'),n=document.getElementById('skin-n');
+  if(v==='classico'&&window.PAINEL_SKIN.pode!==true){n.hidden=false;n.innerHTML='O tema Clássico vem com o Ranko Up e o Full. <a href="#/assinar/Up">Ver o Up</a>';return}
+  n.hidden=true;porSkin(v)});
+ marcarSkin();
+ p.addEventListener('click',function(e){if(e.target.closest('#skin-n a'))fechar(false)});
  p.addEventListener('click',function(e){var o=e.target.closest('[data-tema]');if(!o)return;atual=achar(o.getAttribute('data-tema'));aplicar(atual);gravar(atual.id);[].forEach.call(p.querySelectorAll('[data-tema]'),function(x){x.setAttribute('aria-checked',String(x===o))});p.querySelector('.tema-livre').setAttribute('data-ativo','false');marcarFonte();fechar(true)});
  var ci=document.getElementById('tema-c'),hx=document.getElementById('tema-hex'),lv=p.querySelector('.tema-livre');
  function usar(salvar){atual=achar('livre:'+ci.value);aplicar(atual);hx.textContent=ci.value.toUpperCase();lv.setAttribute('data-ativo','true');[].forEach.call(p.querySelectorAll('[data-tema]'),function(x){x.setAttribute('aria-checked','false')});if(salvar)gravar('livre:'+ci.value)}
@@ -2540,7 +2611,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Perfil do jogador"></aside>
 <aside class="drawer opc" id="opcoes" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Opções do time"></aside>
 <div id="ld"></div>
-<template id="ld-t"><style>
+<template id="ld-t"><style>.ms{list-style:none;margin:0;padding:0}.ms li{padding:16px 0}.ms li+li{border-top:1px solid rgba(255,255,255,.12)}.ms li:last-child{padding-bottom:0}.ms li>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}.ms b{font-size:20px;line-height:1.25;color:#f4f1e9}.ms em{font-style:normal;color:#f5c928}.ms .g em{color:#34d399}.ms i.g{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:rgba(52,211,153,.2);color:#34d399}.ms i.g svg{width:15px;height:15px}.ms .mb{height:9px;margin:12px 0 8px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.14)}.ms .mb i{display:block;height:100%;background:#f5c928}.ms .g .mb i{background:#34d399}
 :host{display:block;background:#171620}
 a{color:inherit}a:hover{color:inherit}
 h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
@@ -2666,7 +2737,7 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 </header>
 <section style="padding: clamp(40px, min(7vw, 7vh), 88px) 0 var(--pe)">
 <h1 style="margin: 0; font-weight: 900; font-size: var(--h1); line-height: 0.95; letter-spacing: -0.035em">Suba no CS,<br>sozinho ou<br>com a galera.</h1>
-<p style="margin: clamp(18px, 3.2vh, 28px) 0 clamp(20px, 3.6vh, 32px); max-width: 34ch; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: #d9d6e5">O Ranko lê as suas partidas de CS2, passa uma missão por jogo e mostra onde você e o seu time perdem&nbsp;rounds.</p>
+<p style="margin: clamp(18px, 3.2vh, 28px) 0 clamp(20px, 3.6vh, 32px); max-width: 34ch; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: #d9d6e5">O Ranko lê as suas partidas de CS2, passa três missões por dia e mostra onde você e o seu time perdem&nbsp;rounds.</p>
 <a class="bt am" href="#" data-entrar>Entrar com a Steam</a>
 <p class="erro" role="alert" hidden></p><p style="margin: 20px 0 0; font-size: 16px; color: #d9d6e5">Criar a conta é grátis e não pede cartão.</p>
 </section>
@@ -2678,11 +2749,11 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <h2 style="margin: 40px 0 0; font-weight: 900; font-size: clamp(44px, 8vw, 100px); line-height: 0.96; letter-spacing: -0.03em">Primeiro, você.</h2>
 <div class="tres" style="margin-top: 32px">
 <div><p style="margin: 0; font-size: 22px; line-height: 1.45">As suas notas de mira, utilitária e posicionamento, os seus pontos fortes e as suas conquistas.</p>
-<p style="margin: 18px 0 0; font-size: 22px; line-height: 1.45; font-weight: 700">E uma missão nova a cada partida, conferida sozinha quando o jogo&nbsp;acaba.</p>
+<p style="margin: 18px 0 0; font-size: 22px; line-height: 1.45; font-weight: 700">E três missões por dia, conferidas sozinhas quando o jogo&nbsp;acaba.</p>
 <p style="margin: 18px 0 32px; font-size: 22px; line-height: 1.45">Não precisa de time para&nbsp;usar.</p>
 <a class="bt pt" href="#" data-entrar>Entrar com a Steam</a></div>
 <article class="lv" data-sobe><h3>Perfil de jogo</h3><svg class="radar" viewBox="0 0 300 236" role="img" aria-label="Mira 72, utilitária 59, posicionamento 73, first kill 53 e trades 74"><polygon points="150.0,101.5 169.5,115.7 162.0,138.6 138.0,138.6 130.5,115.7" fill="none" stroke="rgba(255,255,255,.14)"></polygon><polygon points="150.0,81.0 189.0,109.3 174.1,155.2 125.9,155.2 111.0,109.3" fill="none" stroke="rgba(255,255,255,.14)"></polygon><polygon points="150.0,60.5 208.5,103.0 186.1,171.8 113.9,171.8 91.5,103.0" fill="none" stroke="rgba(255,255,255,.14)"></polygon><polygon points="150.0,40.0 228.0,96.7 198.2,188.3 101.8,188.3 72.0,96.7" fill="none" stroke="rgba(255,255,255,.14)"></polygon><path d="M150 122L150.0 40.0" stroke="rgba(255,255,255,.1)"></path><path d="M150 122L228.0 96.7" stroke="rgba(255,255,255,.1)"></path><path d="M150 122L198.2 188.3" stroke="rgba(255,255,255,.1)"></path><path d="M150 122L101.8 188.3" stroke="rgba(255,255,255,.1)"></path><path d="M150 122L72.0 96.7" stroke="rgba(255,255,255,.1)"></path><g data-radar style="transform-origin: 150px 122px"><polygon points="150.0,63.0 196.0,107.0 185.2,170.4 124.5,157.2 92.3,103.2" fill="rgba(245,201,40,.24)" stroke="#f5c928" stroke-width="2.4" stroke-linejoin="round"></polygon><circle cx="150.0" cy="63.0" r="3.6" fill="#f5c928"></circle><circle cx="196.0" cy="107.0" r="3.6" fill="#f5c928"></circle><circle cx="185.2" cy="170.4" r="3.6" fill="#f5c928"></circle><circle cx="124.5" cy="157.2" r="3.6" fill="#f5c928"></circle><circle cx="92.3" cy="103.2" r="3.6" fill="#f5c928"></circle></g><text x="150" y="14" text-anchor="middle" class="rl">Mira</text><text x="150" y="33" text-anchor="middle" class="rn" data-conta="72">72</text><text x="238" y="82" text-anchor="start" class="rl">Utilitária</text><text x="238" y="101" text-anchor="start" class="rn" data-conta="59">59</text><text x="206" y="204" text-anchor="start" class="rl">Posicionamento</text><text x="206" y="223" text-anchor="start" class="rn" data-conta="73">73</text><text x="94" y="204" text-anchor="end" class="rl">First kill</text><text x="94" y="223" text-anchor="end" class="rn" data-conta="53">53</text><text x="62" y="82" text-anchor="end" class="rl">Trades</text><text x="62" y="101" text-anchor="end" class="rn" data-conta="74">74</text></svg><h3 class="sep">Números</h3><dl class="nu"><div class="gg am2"><dd data-conta="1,19">1,19</dd><dt>Rating 2.0</dt></div><div class="gg"><dd data-conta="1,73">1,73</dd><dt>K/D</dt></div><div class=""><dd data-conta="57%">57%</dd><dt>Vitórias</dt></div><div class=""><dd data-conta="46%">46%</dd><dt>Headshots</dt></div><div class=""><dd data-conta="88">88</dd><dt>ADR</dt></div><div class=""><dd data-conta="297">297</dd><dt>Abates</dt></div><div class=""><dd data-conta="172">172</dd><dt>Mortes</dt></div><div class=""><dd data-conta="14">14</dd><dt>Partidas</dt></div></dl></article>
-<div class="desce" style="display: grid; gap: 20px"><article class="lv lv-am" data-sobe><h3>Missão da próxima partida</h3><p class="ok"><i class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i><span><b>Missão cumprida</b> na Mirage: 7&nbsp;trades, a meta era&nbsp;5.</span></p><p class="big">Cause pelo menos <b>200 de dano</b> com HE&nbsp;e&nbsp;molotov</p><p>Na última partida: 230 de dano. Jogue a HE onde o adversário passa no começo do round e use a molotov para tirar alguém do&nbsp;lugar.</p><div class="ult"><span>Nas últimas partidas</span><div role="img" aria-label="Cumpriu 4 das últimas 5"><i class="g" data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i><i class="g" data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i><i class="r" data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></i><i class="g" data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i><i class="g" data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i></div><b>4 de 5</b></div></article><article class="lv" data-sobe><h3>Conquistas</h3><ul class="cq"><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg>Mira de ouro<b>x5</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>Impacto constante<b>x4</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>Bem posicionado<b>x3</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>Dano pesado<b>x3</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg>Cabeça a cabeça<b>x2</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>Abre caminho<b>x1</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>Round épico<b>x1</b></li></ul><p>Cada partida que bate a meta soma uma&nbsp;vez.</p></article></div>
+<div class="desce" style="display: grid; gap: 20px"><article class="lv lv-am" data-sobe><h3>Missões de hoje</h3><ul class="ms"><li class="g"><div><b>Faça <em>35% das suas kills</em> com&nbsp;headshot</b><i class=g data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i></div><div class="mb"><i style="width:100%"></i></div><p>41% na Inferno</p></li><li class=""><div><b>Faça pelo menos <em>3 assistências</em> de&nbsp;flash</b></div><div class="mb"><i style="width:67%"></i></div><p>Seu melhor hoje: 2, na Nuke</p></li><li class=""><div><b>Mate pelo menos <em>2 de Desert&nbsp;Eagle</em></b></div><div class="mb"><i style="width:50%"></i></div><p>Seu melhor hoje: 1, na Inferno</p></li></ul></article><article class="lv" data-sobe><h3>Conquistas</h3><ul class="cq"><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg>Mira de ouro<b>x5</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>Impacto constante<b>x4</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>Bem posicionado<b>x3</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>Dano pesado<b>x3</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg>Cabeça a cabeça<b>x2</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>Abre caminho<b>x1</b></li><li data-pop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>Round épico<b>x1</b></li></ul><p>Cada partida que bate a meta soma uma&nbsp;vez.</p></article></div>
 </div>
 <h2 style="margin: 128px 0 0; font-weight: 900; font-size: clamp(44px, 8vw, 100px); line-height: 0.96; letter-spacing: -0.03em">Depois, a galera.</h2>
 <p style="margin: 24px 0 48px; font-size: 22px; line-height: 1.45; max-width: 50ch">Toda semana sai o Pódio de quem brilhou e o Alastro de quem deu tiro no colega, cegou o time e comprou à toa. A resenha da season também é&nbsp;grátis.</p>
@@ -2774,7 +2845,7 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 </tr></thead>
 <tbody>
 <tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Perfil com notas, pontos fortes e&nbsp;conquistas</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
-<tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Uma missão por&nbsp;partida</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Três missões por&nbsp;dia</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Pódio, Alastro e resenha da&nbsp;season</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Partidas e&nbsp;mapas</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Plano montado pelo Analyst, com meta e&nbsp;treino</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><span aria-label="Não" style="color: #8a8d96">–</span></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><span aria-label="Não" style="color: #8a8d96">–</span></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
@@ -2801,7 +2872,7 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 </div>
 <div data-sobe style="background: #f5c928; color: #171620; border-radius: 24px; padding: clamp(28px, 4vw, 44px); box-shadow: 0 30px 60px rgba(0,0,0,.18)">
 <h3 style="margin: 0; font-size: 44px; line-height: 1; font-weight: 900">Ranko</h3>
-<p style="margin: 20px 0 0; font-size: 20px"><b>Para você, um plano de progresso.</b> A sua meta de rating, o treino de hoje no tempo que você tem, uma missão por partida e os lugares do mapa em que você manda.</p>
+<p style="margin: 20px 0 0; font-size: 20px"><b>Para você, um plano de progresso.</b> A sua meta de rating, o treino de hoje no tempo que você tem, três missões por dia e os lugares do mapa em que você manda.</p>
 <p style="margin: 18px 0 0; font-size: 20px"><b>Para o time, a resposta depois da derrota.</b> Por que vocês perderam os rounds, quantos dava para salvar e o que mudar na próxima partida.</p>
 <p style="margin: 18px 0 0; font-size: 20px"><b>Para o grupo, assunto a semana toda.</b> Quem brilhou, quem alastrou e o cartão pronto para&nbsp;postar.</p>
 </div>
@@ -3426,9 +3497,9 @@ var PER=null,DISP={semana:false,mes:false,geral:true},LASTD=null,IC0=[NAV[0],NAV
 /* ----- assinar e "Sua assinatura" (24/12, telas aprovadas pelo Juan) -----
    O site só mostra e pede: preço, prazo e liberação são decididos no servidor, depois de conferir com o Mercado Pago. */
 var AS={d:null,p:'Full',m:'cartao',e:'',t:null},AS_P={
- Up:{v:15,q:'Para você',f:'Só você',t:['A análise individual de cada partida sua','O plano individual, com meta, treinos e a missão que você escolher']},
+ Up:{v:15,q:'Para você',f:'Só você',t:['A análise individual de cada partida sua','O plano individual, com meta, treinos e as missões que você escolher','O tema Clássico, para trocar o visual do site']},
  Time:{v:20,q:'Para o time todo',f:'Todo o time',t:['O modo Pro, com o ranking por rating','Por que o time ganhou ou perdeu cada partida','O Analyst, com o que o time precisa ajustar']},
- Full:{v:25,q:'Para você e para o time',f:'Você e todo o time',t:['A análise individual e o plano, só para você','O modo Pro e o Analyst, para todo o time','R$ 10 a menos do que os dois separados']}};
+ Full:{v:25,q:'Para você e para o time',f:'Você e todo o time',t:['A análise individual, o plano e o tema Clássico, só para você','O modo Pro e o Analyst, para todo o time','R$ 10 a menos do que os dois separados']}};
 var AS_OK=ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),AS_CT=ic('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>'),AS_PX=ic('<path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M8.5 12l3.5 3.5 3.5-3.5L12 8.5z"/>'),AS_X=ic('<path d="M6 6l12 12M18 6L6 18"/>'),AS_RL=ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
 function asDia(t){return new Date(t).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})}
 function asMes(){var d=new Date(),n=new Date(d.getFullYear(),d.getMonth()+1,1);n.setDate(Math.min(d.getDate(),new Date(n.getFullYear(),n.getMonth()+1,0).getDate()));return asDia(n.getTime())}
@@ -3663,6 +3734,7 @@ function telaPrivacidade(){
  +linha(['painel_modo','Lembrar se você prefere o modo claro ou escuro','Até você limpar os dados do navegador'])
  +linha(['painel_time','Lembrar qual é o seu time, para a página abrir mais rápido','Até você sair da conta'])
  +linha(['ranko_c','Guardar por até 30 minutos as telas que você já abriu, para não carregar tudo de novo','Apagado ao fechar a aba ou ao sair da conta'])
+ +linha(['painel_skin','Lembrar o tema do site que você escolheu','Até você limpar os dados do navegador'])
  +linha(['painel_tema','Lembrar a cor de destaque que você escolheu','Até você limpar os dados do navegador'])
  +linha(['painel_fonte','Lembrar a cor do texto sobre a cor de destaque','Até você limpar os dados do navegador'])
  +linha(['painel_menu_fixo','Lembrar se você fixou o menu lateral aberto','Até você limpar os dados do navegador'])
@@ -3919,6 +3991,7 @@ function desenharMenus(){
  if(ROTA.t==='cla'&&ABA_ATUAL)setActive(ABA_ATUAL);
 }
 function desenharChrome(){
+ if(window.PAINEL_SKIN)PAINEL_SKIN(!!SES,ME?ME.up===true:undefined);
  var nome=ME&&ME.nome?ME.nome:'Conectado';
  if(SES){
   /* engrenagem abre Opções (onde também fica o Sair); a foto leva ao perfil */
@@ -6180,9 +6253,9 @@ function indAmostra(){return '<div class="tv-ind-am"><div><small>Meta</small><b>
  +'<ol><li><b>Aquecimento</b> 10 min de deathmatch</li><li><b>Mira</b> 10 min de mapa de spray</li><li><b>Utilitária</b> 15 min de smokes e flashes da Mirage</li><li><b>Jogar</b> 1 partida de Premier com foco em trade</li></ol></div>'}
 /* 21/12: a aba Plano individual fica apagada para quem não assina */
 function marcarAbaPlano(){var a=document.querySelector('#me-abas a[data-aba="plano"]');if(!a||a._tv)return;a._tv=1;
- var f=function(d){if(d&&!d.pro&&!d.missao){a.classList.add('aba-trava');a.insertAdjacentHTML('afterbegin',CADEADO)}};
+ var f=function(d){if(d&&!d.pro&&!d.missoes){a.classList.add('aba-trava');a.insertAdjacentHTML('afterbegin',CADEADO)}};
  if(IND.dados)f(IND.dados);else chamar('GET','/eu/individual',undefined,true).then(function(r){if(r.ok){IND.dados=IND.dados||r.j;f(r.j)}})}
-/* 23/12 (Juan): plano individual refeito. Caminho até a meta, uma missão por partida (o Ranko confere pela demo), a sessão do dia e o mapa da semana. */
+/* 23/12 (Juan): plano individual refeito. Caminho até a meta, três missões por dia (o Ranko confere pela demo), a sessão do dia e o mapa da semana. */
 var PL_CK='<svg viewBox="0 0 24 24" class="pk" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',PL_DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 var plN=function(n,um,mais){return n+' '+(n===1?um:mais)};
 var PL_MS={trades:{b:'Trades',t:function(n){return 'Faça pelo menos <b>'+plN(n,'trade','trades')+'</b>'},d:'Jogue perto de um colega. Se ele morrer, mate quem matou ele em até 5 segundos.',u:function(p){return plN(p.v,'trade','trades')}},
@@ -6194,16 +6267,18 @@ var PL_MS={trades:{b:'Trades',t:function(n){return 'Faça pelo menos <b>'+plN(n,
  adr:{b:'Dano por round',t:function(n){return 'Cause pelo menos <b>'+n+' de dano por round</b>'},d:'Não matou? O dano também conta. Avise ao time quem ficou com pouca vida.',u:function(p){return p.v+' por round'}},
  cabeca:{b:'Headshot',t:function(n){return 'Faça <b>'+n+'% das suas kills</b> com headshot'},d:'Ande com a mira na altura da cabeça e solte tiros curtos.',m:'%',u:function(p){return p.v+'% de headshot'}},
  ota:{b:'Qué ota?',t:function(n){return 'Mate pelo menos <b>'+n+' de Desert Eagle</b>'},d:'Vale em qualquer round. Uma bala por vez, na cabeça. Espere a mira voltar antes do próximo tiro. Matou? Qué ota?',u:function(p){return plN(p.v,'kill de Desert Eagle','kills de Desert Eagle')}}};
-/* 26/12 (Juan): a missão é grátis para todos. No grátis o Ranko escolhe; quem assina escolhe a própria e o Ranko sugere */
-function plMissao(ms,escolhe){
- if(!ms||!PL_MS[ms.tipo])return '';
- var M=PL_MS[ms.tipo],U=ms.ultimas||[],ult=U[0],an=ms.ant,ok=U.filter(function(x){return x.ok}).length,OP=(ms.op||[]).filter(function(k){return PL_MS[k]});
- if(ms.sug&&OP.indexOf(ms.sug)>-1)OP=[ms.sug].concat(OP.filter(function(k){return k!==ms.sug}));
- return '<section class="pl-c pl-mi"><header><h3>Missão da próxima partida</h3>'+info(ms.esc?'Você escolheu esta missão. Ela fica até você cumprir ou trocar. O Ranko confere sozinho quando a partida é lida.':'O Ranko escolhe pelo que mais faltou na sua última partida, sem repetir as últimas missões, e confere sozinho quando a próxima é lida.')+'</header>'
-  +(an&&PL_MS[an.tipo]?'<p class="pl-an '+(an.ok?'g':'')+'"><i>'+(an.ok?PL_CK:'✕')+'</i><span><b>'+(an.ok?'Missão cumprida':'Não foi dessa vez')+'</b> na '+esc(nomeMapa('de_'+an.mapa)).replace(' ','&nbsp;')+': '+PL_MS[an.tipo].u(an)+', a meta era '+an.meta+(PL_MS[an.tipo].m||'')+'.</span></p>':'')
-  +'<p class="pl-big">'+M.t(ms.meta)+'</p><p>'+(ult?'Na última partida: '+M.u(ult)+'. ':'')+M.d+'</p>'
-  +(escolhe&&OP.length>1?'<details class="pl-tr"><summary>'+(ms.esc?'Você escolheu esta. ':'Sugestão do Ranko. ')+'<u>Escolher outra</u></summary><div class="pl-op" role="group" aria-label="Escolher a missão">'+OP.map(function(k){return '<button type="button" data-acao="ind-missao" data-v="'+k+'" aria-pressed="'+(k===ms.tipo)+'">'+PL_MS[k].b+(k===ms.sug?' <small>sugestão</small>':'')+'</button>'}).join('')+'</div></details>':'')
-  +(U.length?'<div class="pl-hi"><span>Nas últimas partidas</span>'+U.slice().reverse().map(function(x){return '<i class="'+(x.ok?'g':'r')+'" title="'+esc(nomeMapa('de_'+x.mapa))+': '+M.u(x)+'">'+(x.ok?PL_CK:'✕')+'</i>'}).join('')+'<b>'+ok+' de '+U.length+'</b></div>':'')+'</section>'}
+/* 27/12 (Juan): três missões por dia, grátis para todos. Vale a melhor partida do dia; a que não foi cumprida volta no dia seguinte, até a semana virar.
+   No grátis o Ranko escolhe; quem assina pode trocar */
+function plMissoes(MS,troca){
+ if(!MS||!MS.l)return '';
+ var L=MS.l.filter(function(m){return PL_MS[m.tipo]}),ok=L.filter(function(m){return m.hoje&&m.hoje.ok}).length,OP=(MS.op||[]).filter(function(k){return PL_MS[k]}),an=MS.ant;
+ if(!L.length)return '';
+ return '<section class="pl-c pl-mi m3'+(ok===L.length?' feita':'')+'"><header><div><h3>Missões de hoje</h3>'+info('Cumpra em qualquer partida do dia, que vai das 6h às 6h. A que você não cumprir volta no dia seguinte, e no domingo entram três novas.')+'</div><b class="m3-n'+(ok?' g':'')+'">'+ok+' de '+L.length+'</b></header><ul>'
+  +L.map(function(m){var M=PL_MS[m.tipo],h=m.hoje,f=h&&h.ok,x=h?Math.max(0,Math.min(100,h.v/m.meta*100)):0;
+   return '<li'+(f?' class="g"':'')+'><div class="m3-t"><span>'+M.b+(m.rep&&!f?' <em>continua</em>':'')+'</span>'+(f?'<i class="m3-ok" role="img" aria-label="Cumprida">'+PL_CK+'</i>':info(M.d))+'</div><b>'+M.t(m.meta)+'</b>'
+    +'<div class="m3-b" aria-hidden="true"><i style="width:'+x.toFixed(0)+'%"></i></div><p>'+(h?(f?'':'Seu melhor hoje: ')+M.u(h)+(h.mapa?', na&nbsp;'+esc(nomeMapa('de_'+h.mapa)).replace(' ','&nbsp;'):''):'Vale na próxima partida')+'</p>'
+    +(troca&&!f&&OP.length?'<details class="m3-tr"><summary>Trocar</summary><div class="pl-op" role="group" aria-label="Trocar '+M.b+' por">'+OP.map(function(k){return '<button type="button" data-acao="ind-trocar" data-v="'+k+'" data-de="'+m.tipo+'">'+PL_MS[k].b+'</button>'}).join('')+'</div></details>':'')+'</li>'}).join('')
+  +'</ul><footer><span>'+(ok===L.length?'Você zerou as missões de hoje. Amanhã tem mais três.':MS.jogou?'Você jogou <b>'+plN(MS.jogou,'partida','partidas')+'</b> hoje.':'Você ainda não jogou hoje.')+'</span>'+(an?'<span>No último dia: <b>'+an.ok+' de '+an.n+'</b></span>':'')+'</footer></section>'}
 /* 26/12 (Juan): a cada 7 dias, com 10 partidas ou mais, o Ranko compara a mira da semana com a de antes */
 function plAvalia(T){
  if(!T)return '';
@@ -6246,7 +6321,7 @@ function plSomar(n){var p=IND.dados&&IND.dados.plano;if(!p||!p.falta_onde||n>12)
  chamarRede('GET','/eu/individual',undefined,true).then(function(r){if(!r.ok||!r.j.plano||!el('ind-sec')||IND.edit||!IND.dados)return;IND.dados.plano.onde=r.j.plano.onde;IND.dados.plano.falta_onde=r.j.plano.falta_onde;
   var a=document.querySelector('#ind-sec .po');if(a)a.outerHTML=plOnde(r.j.plano.onde,r.j.plano.falta_onde);if(!r.j.plano.falta_onde)limparGuardado();plSomar(n+1)})}
 function indResumo(d){
- var p=d.perfil,ro=d.rotina,rt=d.rating||{},pl=d.plano||{},ms=pl.missao,h='<div class="pl-cab"><h2>Meu plano</h2><button class="btn g sm" type="button" data-acao="ind-editar">Mudar respostas</button></div>';
+ var p=d.perfil,ro=d.rotina,rt=d.rating||{},pl=d.plano||{},h='<div class="pl-cab"><h2>Meu plano</h2><button class="btn g sm" type="button" data-acao="ind-editar">Mudar respostas</button></div>';
  /* caminho até a meta */
  if(rt.atual!=null&&ro.pretensao==='rank'&&p.alvo){
   var ia=indFaixa(rt.atual),px=IND_FAIXAS[ia+1],F0=RT_F[ia],F1=RT_F[ia+1],longe=px&&p.alvo>px[1];
@@ -6256,11 +6331,10 @@ function indResumo(d){
    var bl=function(t,v){return '<div class="pm-x"><span>'+t+'</span>'+selo(v,1)+'</div>'};
    h+='<section class="pm" style="--c0:'+F0[2]+';--c1:'+F1[2]+'"><div class="pm-a">'+bl('Você está em',rt.atual)+'<div class="pm-b" role="img" aria-label="'+Math.round(x)+'% do caminho até '+rtNum(px[1])+'"><i style="width:'+x.toFixed(1)+'%"></i></div>'+bl(longe?'Próxima parada':'A sua meta',px[1])
     +'<p><b>Faltam '+rtNum(falta)+(falta===1?' ponto':' pontos')+' para o '+px[0]+'</b>'+(nv?'<span>'+(nv===1?'Uma vitória sua costuma render '+rtNum(pl.ganho)+'.':'Cerca de '+nv+' vitórias a mais que derrotas')+'</span>':'')+'</p></div>'+(longe?'<div class="pm-g">'+bl('A sua meta',p.alvo)+'</div>':'')+'</section>'}
- }else if(rt.atual!=null)h+='<section class="pl-meta pl-so" style="--c0:'+RT_F[indFaixa(rt.atual)][2]+';--c1:'+RT_F[indFaixa(rt.atual)][2]+'"><div class="pl-m1"><span>Você está em</span>'+selo(rt.atual,1)+'</div><p>'+(ro.pretensao==='divertir'?'O seu plano é se divertir: pouco treino e uma missão por partida.':'O seu plano é jogar melhor: foco no que mais te segura.')+'</p></section>';
+ }else if(rt.atual!=null)h+='<section class="pl-meta pl-so" style="--c0:'+RT_F[indFaixa(rt.atual)][2]+';--c1:'+RT_F[indFaixa(rt.atual)][2]+'"><div class="pl-m1"><span>Você está em</span>'+selo(rt.atual,1)+'</div><p>'+(ro.pretensao==='divertir'?'O seu plano é se divertir: pouco treino e três missões por dia.':'O seu plano é jogar melhor: foco no que mais te segura.')+'</p></section>';
  else h+='<section class="pl-c pl-so"><p>O seu Premier Rating ainda não apareceu. Ele vem depois de 10 vitórias no Premier.</p>'+amizadeAviso(d,'8px 0 0')+'</section>';
- h+=plSessao(d,ro,pl)+plAvalia(pl.treino)+'<div class="pl-2">';
- h+=plMissao(ms,true);
- h+=(pl.onde?plOnde(pl.onde,pl.falta_onde):'')+'</div>';
+ h+=plMissoes(pl.missoes,true)+plSessao(d,ro,pl)+plAvalia(pl.treino);
+ if(pl.onde)h+='<div class="pl-1">'+plOnde(pl.onde,pl.falta_onde)+'</div>';
  /* notas e mapa */
  var N=pl.notas,mp=pl.mapa;
  if(N||mp){h+='<div class="'+(N&&mp?'pl-2':'pl-1')+'">';
@@ -6278,7 +6352,7 @@ function indForm(d){
   F=IND.f={pret:p.pretensao||'',alvo:p.alvo||0,horas:String(p.horas||'60'),quais:q,rating:p.rating_manual!=null?String(p.rating_manual):''}}
  var rat=indRatingAtual();if(rat==null&&F.pret==='rank')F.pret='melhor';
  var h='<div class="pl-cab"><div><h2>'+(d.perfil?'Mude o seu plano':'Monte o seu plano')+'</h2><p>Poucos toques. Dá para mudar quando quiser.</p></div></div><section class="pl-c pl-fo"><h3>O que você quer com o CS2 agora?</h3>'
-  +plEsc('pret',[['rank','Subir de rank',rat==null?'Precisa do seu Premier Rating':'Uma meta de Premier Rating, em etapas'],['melhor','Jogar melhor','Foco no que mais te segura'],['divertir','Me divertir','Pouco treino, uma missão por partida']],F.pret);
+  +plEsc('pret',[['rank','Subir de rank',rat==null?'Precisa do seu Premier Rating':'Uma meta de Premier Rating, em etapas'],['melhor','Jogar melhor','Foco no que mais te segura'],['divertir','Me divertir','Pouco treino, três missões por dia']],F.pret);
  if(rt.origem!=='steam')h+='<div class="campo" style="max-width:300px;margin:0"><label for="ind-rating">Seu Premier Rating atual (opcional)</label><input id="ind-rating" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Ex.: 14500" value="'+esc(F.rating)+'"></div>'+amizadeAviso(d,'0');
  if(F.pret==='rank'){var ia=indFaixa(rat),A=IND_FAIXAS.slice(ia+1);if(A.length&&!A.some(function(x){return x[1]===F.alvo}))F.alvo=A[0][1];
   h+='<h3>Até onde?</h3>'+(A.length?'<div class="pl-rk" role="group">'+A.map(function(x,i){var fl=x[1]-rat,nv=pl.ganho?Math.ceil(fl/pl.ganho):0;return '<button type="button" data-acao="ind-op" data-g="alvo" data-v="'+x[1]+'" aria-pressed="'+(x[1]===F.alvo)+'">'+selo(x[1],1)+'<span>'+(i?'meta longa, em etapas':nv===1?'perto de 1 vitória':'faltam '+rtNum(fl))+'</span></button>'}).join('')+'</div>':'<p>Você já está na última faixa.</p>')}
@@ -6304,8 +6378,8 @@ function indSalvar(b){
   if(!r.ok){dizer('msg-ind',r.j.erro||'Não consegui salvar agora.',false);return}
   IND.dados=r.j;IND.edit=false;IND.f=null;indDesenhar();var s=el('ind-sec');if(s)s.scrollIntoView({block:'start'})});
 }
-function indMarcar(marca,i,on,foco){
- chamar('POST','/eu/individual/marca',{marca:marca,i:i,on:on},true).then(function(r){
+function indMarcar(marca,i,on,foco,de){
+ chamar('POST','/eu/individual/marca',{marca:marca,i:i,on:on,de:de},true).then(function(r){
   if(r.ok){IND.dados=r.j;indDesenhar();var n=foco&&document.querySelector('#ind-sec '+foco);if(n)n.focus({preventScroll:true})}
   else{indDesenhar();dizer('msg-ind',r.j.erro||'Não consegui guardar agora. Tente de novo.',false)}});
 }
@@ -6320,11 +6394,11 @@ function indAcao(ac,b){
   indDesenhar();var nb=document.querySelector('#ind-sec [data-g='+g+'][data-v="'+v+'"]');if(nb)nb.focus({preventScroll:true});return}
  var on=b.getAttribute('aria-pressed')!=='true';
  if(ac==='ind-dia'||ac==='ind-treino'||ac==='ind-pov'){b.setAttribute('aria-pressed',String(on));b.innerHTML=on?PL_CK:'';b.closest('li').classList.toggle('ok',on);indMarcar(ac==='ind-dia'?'dia':ac==='ind-pov'?'pov':'treino',ac==='ind-dia'?Number(v):v,on,sel);return}
- if(ac==='ind-missao'){if(b.getAttribute('aria-pressed')==='true')return;[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',String(x===b));x.disabled=true});indMarcar('missao',v,true,sel);return}
+ if(ac==='ind-trocar'){[].forEach.call(b.parentNode.children,function(x){x.disabled=true});indMarcar('missao',v,true,'.m3 h3',b.getAttribute('data-de'));return}
 }
 function indDesenhar(){
  var box=el('ind-sec'),d=IND.dados;if(!box||!d)return;
- if(!d.pro){var mg=plMissao(d.missao,false);box.innerHTML=(mg?mg+'<h4 class="pl-gr">Plano individual</h4>':'<h4>Plano individual</h4>')+'<div class="tv-sec tv-ind"><div class="tv-borrado" aria-hidden="true">'+indAmostra()+'</div>'+cartaoTrava('Assine o Ranko Up para ter a sua meta e a sua rotina de treino',['O caminho do seu Premier Rating até a sua meta','Você escolhe a missão, e o Ranko sugere','A cada 7 dias, se o treino melhorou a sua mira','A sessão do dia, pelo tempo que você tem','O mapa da semana e a análise individual de cada partida'],'Up','R$ 15/mês')+'</div>';return} /* 21/12: aba bloqueada com prévia */
+ if(!d.pro){var mg=plMissoes(d.missoes,false);box.innerHTML=(mg?mg+'<h4 class="pl-gr">Plano individual</h4>':'<h4>Plano individual</h4>')+'<div class="tv-sec tv-ind"><div class="tv-borrado" aria-hidden="true">'+indAmostra()+'</div>'+cartaoTrava('Assine o Ranko Up para ter a sua meta e a sua rotina de treino',['O caminho do seu Premier Rating até a sua meta','Trocar as missões do dia pelas que você quiser','A cada 7 dias, se o treino melhorou a sua mira','A sessão do dia, pelo tempo que você tem','O mapa da semana e a análise individual de cada partida'],'Up','R$ 15/mês')+'</div>';return} /* 21/12: aba bloqueada com prévia */
  if(d.perfil&&d.rotina&&!IND.edit)box.innerHTML=indResumo(d);
  else box.innerHTML=indForm(d);
 }
