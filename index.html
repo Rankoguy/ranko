@@ -46,7 +46,7 @@
   color-scheme:dark;
 }
 :root[data-modo="claro"]{
-  --win:#0b7a53;--win-rgb:11,122,83;--tr-text:#a86400;
+  --ref-claro:#dadbd3;--win:#085f41;--win-rgb:8,95,65;--tr-text:#865000;
   --bg:#f3f3ef;--side:#f3f3ef;--panel:#ffffff;--panel2:#f0f0ea;--raise:#e7e7e0;
   --line:rgba(0,0,0,.11);--line2:rgba(0,0,0,.2);
   --text:#17181b;--muted:#4d5058;--dim:#666972;
@@ -2022,8 +2022,8 @@ body:not(.modo-pro) #ranking{display:none}
  .ab-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .ab-c{display:inline}
 }
-:root[data-modo="claro"] .vg .los,:root[data-modo="claro"] .vg-pill.d,:root[data-modo="claro"] .vg-n{color:#c62f24}
-:root[data-modo="claro"] .vg .gold,:root[data-modo="claro"] .vg-tag,:root[data-modo="claro"] .vg-lnk,:root[data-modo="claro"] .vg-seta,:root[data-modo="claro"] .vg-vir,:root[data-modo="claro"] .vg-mais{color:#a86400}
+:root[data-modo="claro"] .vg .los,:root[data-modo="claro"] .vg-pill.d,:root[data-modo="claro"] .vg-n{color:var(--red-text)}
+:root[data-modo="claro"] .vg .gold,:root[data-modo="claro"] .vg-tag,:root[data-modo="claro"] .vg-lnk,:root[data-modo="claro"] .vg-seta,:root[data-modo="claro"] .vg-vir,:root[data-modo="claro"] .vg-mais{color:var(--t-text)}
 @media(max-width:900px){
  .vg-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
  .vg-g3,.vg-g2,.vg-eq{grid-template-columns:minmax(0,1fr)}
@@ -2358,6 +2358,18 @@ body{background:var(--bg)}
 @media(min-width:761px){.dx-t th:nth-child(2){padding-left:0}}
 @media(min-width:901px){.a2-g>.a2-c:not(.a2-1){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:22px;align-content:start}.a2-g>.a2-c:not(.a2-1) .a2-f{margin-top:0}}
 /* 27/12: caça aos bugs */
+/* foco do teclado: no claro, a cor de destaque some no fundo; em cima da cor de destaque, também */
+[data-modo="claro"] :focus-visible{outline-color:var(--t-text)}
+[data-skin="games"] :is(.pin-b,.brand a,.clabar .gr a,.clabar .gr button,.cab-dir a,.cab-dir button):focus-visible{outline:2px solid #171620;outline-offset:3px}
+[data-skin="games"] :is(.fichas a.on,.mn-ab button[aria-selected=true],.side nav a.on):focus-visible{outline:2px solid var(--on-t);outline-offset:-5px;border-radius:0}
+/* números na mesma letra do tema; o brilho do líder da season FICA (Juan, 27/12): mostra quem está na frente */
+[data-skin="games"] :is(.vg-vd,.vg-plc,.vg-frac,.vg-n,.vg-kv em){font-family:var(--body);font-variant-numeric:tabular-nums}
+[data-skin="games"] .side nav>a.on,[data-skin="games"] .side nav>a.on .nl{opacity:1!important}
+[data-modo="claro"] #painel h1 :is(em,b,span,u,i){color:color-mix(in srgb,var(--t) 62%,#000)!important}
+:is(.vg-ult-tag,.vg-tag,#podio .pill,.zn .pill){color:color-mix(in srgb,var(--t-text) 72%,var(--text))}#zoeira .pill{color:var(--red-text)}.fx-pos:not(.vazio){color:color-mix(in srgb,var(--ct-tx) 80%,var(--text))}
+/* toque no celular */
+.pl-li button,.pt-l>li>button{position:relative}.pl-li button::after,.pt-l>li>button::after{content:"";position:absolute;inset:-8px}
+@media(max-width:760px){.m3-tr summary{min-height:44px!important}.dx-rkm{filter:brightness(1.35) saturate(.85)}[data-modo="claro"] .dx-rkm{filter:brightness(.7)}}
 [data-skin="games"] .pin-b{border-radius:0}
 @media(min-width:901px) and (prefers-reduced-motion:no-preference){.menu-anda .app{transition:grid-template-columns .38s cubic-bezier(.22,1,.36,1)}}
 @media(min-width:1001px){.po-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0 56px}.po-2:has(>:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2377,7 +2389,7 @@ body{background:var(--bg)}
 /* ===== skin "Games" (27/12, Juan): o visual da página de entrada dentro do site. Só muda o desenho; a cor de destaque continua sendo a da pessoa ===== */
 :root[data-skin="games"]{--bg:#14131c;--side:#14131c;--bg-rgb:20,19,28;--panel:#1d1b28;--panel2:#272436;--raise:#322e47;--text:#f4f1e9;--muted:#b9b6c7;--dim:#a19db3;--line:rgba(217,214,229,.13);--line2:rgba(217,214,229,.24);--r-sm:0px;--r-md:0px;--r-lg:0px;--r-btn:0px;
  --sk-cab:#29243c;--sk-esc:#171620;--sk-cl:color-mix(in srgb,var(--t) 26%,#fff);--sk-tr:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 5px);--sk-pt:radial-gradient(currentColor 1.1px,transparent 1.4px) 0 0/6px 6px}
-:root[data-skin="games"][data-modo="claro"]{--bg:#eeebe2;--side:#eeebe2;--bg-rgb:238,235,226;--panel:#faf8f2;--panel2:#efece3;--raise:#e2ded1;--text:#171620;--muted:#4d495e;--dim:#5f5b70;--line:rgba(41,36,60,.15);--line2:rgba(41,36,60,.27)}
+:root[data-skin="games"][data-modo="claro"]{--ref-claro:#dcd7c9;--win:#075c3e;--win-rgb:7,92,62;--tr-text:#7d4a00;--bg:#eeebe2;--side:#eeebe2;--bg-rgb:238,235,226;--panel:#faf8f2;--panel2:#efece3;--raise:#e2ded1;--text:#171620;--muted:#4d495e;--dim:#5f5b70;--line:rgba(41,36,60,.15);--line2:rgba(41,36,60,.27)}
 /* barra lateral */
 [data-skin="games"] .side{background:var(--t);overflow:hidden}
 [data-skin="games"] .side::before{content:"";position:absolute;left:-20%;width:70%;bottom:-4%;height:44%;transform:skewX(-27deg);background:var(--sk-pt);color:color-mix(in srgb,var(--on-t) 40%,transparent);pointer-events:none}
@@ -2478,7 +2490,7 @@ function favicon(c){
  }catch(e){}
 }
 function aplicar(t){
- var s=document.documentElement.style,c=t.c,pos=t.pos||'#4aa3ff',neg=t.neg||'#ff5a4e',cl=claroOn(),base=cl?'#f3f3ef':'#0c0d0f',painel=cl?'#ffffff':'#141518';
+ var s=document.documentElement.style,c=t.c,pos=t.pos||'#4aa3ff',neg=t.neg||'#ff5a4e',cl=claroOn(),base=cl?'#f3f3ef':'#0c0d0f',painel=cl?(getComputedStyle(document.documentElement).getPropertyValue('--ref-claro').trim()||'#ffffff'):'#141518';
  s.setProperty('--t',c);s.setProperty('--gold',c);s.setProperty('--t-rgb',rgb(c).join(','));
  favicon(c);
  s.setProperty('--t-hi',mix(c,'#ffffff',.16));s.setProperty('--t-lo',mix(c,'#000000',.1));
@@ -2497,7 +2509,7 @@ function livre(h){h=legivel(h);var m=matiz(h),t={id:'livre',nome:'Personalizada'
 function achar(id){if(id&&id.indexOf('livre:')===0&&/^#[0-9a-f]{6}$/i.test(id.slice(6)))return livre(id.slice(6).toLowerCase());for(var i=0;i<TEMAS.length;i++)if(TEMAS[i].id===id)return TEMAS[i];return TEMAS[0]}
 function ler(){try{return localStorage.getItem('painel_tema')}catch(e){return null}}
 function gravar(id){try{localStorage.setItem('painel_tema',id)}catch(e){}}
-window.PAINEL_TEMAS=TEMAS;window.PAINEL_APLICAR=aplicar;
+window.PAINEL_TEMAS=TEMAS;window.PAINEL_APLICAR=aplicar;window.PAINEL_REFAZ=function(){aplicar(achar(ler()))};
 var bruto=ler(),atual=achar(bruto),livreHex=bruto&&bruto.indexOf('livre:')===0?bruto.slice(6):'#ff4fa3';aplicar(atual);
 function montar(){
  var host=document.getElementById('tema');if(!host)return;
@@ -2531,7 +2543,7 @@ function montar(){
  /* 27/12 (Juan): o tema principal (data-skin=games) é o da página de entrada e vale para todos; o Clean (classico no código), o visual de antes, é de quem paga qualquer plano. Sem plano ou sem login, volta ao principal */
  var raiz=document.documentElement;
  function marcarSkin(){var a=raiz.getAttribute('data-skin')||'classico';[].forEach.call(p.querySelectorAll('[data-skin-v]'),function(x){x.setAttribute('aria-checked',String(x.getAttribute('data-skin-v')===a))})}
- function verSkin(v){if(v==='classico')raiz.removeAttribute('data-skin');else raiz.setAttribute('data-skin','games')}
+ function verSkin(v){if(v==='classico')raiz.removeAttribute('data-skin');else raiz.setAttribute('data-skin','games');if(window.PAINEL_REFAZ)window.PAINEL_REFAZ()}
  function porSkin(v){verSkin(v);try{if(v==='classico')localStorage.setItem('painel_skin',v);else localStorage.removeItem('painel_skin')}catch(e){}marcarSkin()}
  window.PAINEL_SKIN=function(logado,pode){window.PAINEL_SKIN.pode=pode;if(!logado)verSkin('games');else if(pode===false)porSkin('games');marcarSkin()};
  p.addEventListener('click',function(e){var o=e.target.closest('[data-skin-v]');if(!o)return;var v=o.getAttribute('data-skin-v'),n=document.getElementById('skin-n');
