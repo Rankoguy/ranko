@@ -81,7 +81,7 @@ function estatisticas(arquivo, ids) {
       vida.set(ch, hv != null ? Math.min(hv, h) : h - e._ef);
     } }
   const cegos = etapa('cegueira', () => parseEvent(arquivo, 'player_blind', ['team_num']));
-  const S = new Map(ids.map((id) => [id, { r: rounds, k: 0, d: 0, a: 0, hs: 0, dmg: 0, m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, ff: 0, fa: 0, fl: 0, fas: 0, he: 0, ot: 0, og: 0, um: null, w: null, awp: 0, sm: 0, eb: 0, tk: 0, ud: 0, v2: 1,
+  const S = new Map(ids.map((id) => [id, { r: rounds, k: 0, d: 0, a: 0, hs: 0, dmg: 0, m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, ff: 0, fa: 0, fl: 0, fas: 0, he: 0, ot: 0, og: 0, um: null, w: null, awp: 0, dg: 0, v16: 1, sm: 0, eb: 0, tk: 0, ud: 0, v2: 1,
     // coleta v3 (14/11): precisão, granadas que funcionaram, rounds de 2+ abates vivo e o alastro em contagens
     v3: 1, tf: 0, ta: 0, heb: 0, mob: 0, ks2: 0, ffx: 0, fax: 0, hex: 0, uct: 0, ugn: 0,
     // coleta v4 (14/11): mira no modelo do Leetify. hc = acertos na cabeça; sp/sa = tiros em spray e os que acertaram;
@@ -108,6 +108,7 @@ function estatisticas(arquivo, ids) {
     if (a && e.attacker_steamid !== e.user_steamid && e.attacker_team_num !== e.user_team_num) {
       a.k++; if (e.headshot) a.hs++;
       if (/awp/i.test(String(e.weapon))) a.awp++; // abates com a AWP (ajuda a sugerir a função)
+      if (/^(weapon_)?deagle$/i.test(String(e.weapon))) a.dg++; // 26/12: kills de Desert Eagle, em qualquer round (missão "Qué ota?")
       const rd = e.total_rounds_played ?? 0; a._r[rd] = (a._r[rd] || 0) + 1;
     }
     // coleta v8 (18/11): morreu para inimigo varado (o tiro atravessou parede/objeto) ou através da smoke
@@ -593,8 +594,6 @@ try {
     // Ranko Analyst: resumo por round (só eventos; sem posição por tick). Se falhar, a partida segue só com as estatísticas.
     try {
       const an = calcular(lerEventos(libAtual, arq));
-      // coleta v16 (26/12): kills de Desert Eagle em round forçado, para a missão "Qué ota?"
-      if (an) for (const [id, st] of Object.entries(s)) { st.dgf = an.dgf[id] || 0; st.dge = an.dge[id] || 0; st.v16 = 1; }
       if (an) analises.push({ partida: pt.id, t: pt.horario, a: compactar(an) });
       if (an) { // conferência da compra (16/12): só contagens, sem nomes
         const cs = an.rounds.flatMap((r) => [r.compra.A, r.compra.B]), k = (x) => cs.filter((c) => c === x).length;
