@@ -4849,7 +4849,7 @@ function carregarPartidasTime(slug){
  chamar('GET','/cla/'+encodeURIComponent(slug)+'/partidas').then(function(r){
   box=el('pt-c');if(!box)return;
   if(!r.ok){PT_ERRO=true;desenharVG();box.innerHTML='<div class="vazio">Não consegui carregar as partidas agora. <button type="button" class="btn-retry" data-retry>Tentar de novo</button></div>';return}
-  PT_ERRO=false;PT={L:r.j.partidas||[],mn:r.j.minimo||3,slug:slug,sp:!!r.j.so_premier};
+  PT_ERRO=false;PT={L:r.j.partidas||[],mn:r.j.minimo||3,slug:slug};
   desenharPartidasTime();desenharVG();
  });
 }
@@ -4881,8 +4881,8 @@ function desenharPartidasTime(){
   tr.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.target.closest('button,a,.ii'))ir()});
  });
 }
-/* 21/12 (decisão do Juan): só o Premier pontua; o competitivo com o time fica visível, com a análise, mas não conta */
-function textoModoComp(){return 'Partida do modo Competitivo. Partidas de patente com o time ficam visíveis aqui, com a análise, porque fazem parte da história do time. '+(PT&&PT.sp?'Elas não contam pontos':'A partir da Season 6, elas não vão contar pontos')+' no Pódio, no Alastro nem nos rankings, porque no Competitivo o adversário costuma ser mais fácil que no Premier.'}
+/* 27/12 (decisão do Juan): competitivo conta igual ao Premier; a etiqueta só diz o modo */
+function textoModoComp(){return 'Partida do modo Competitivo, o de patente. Ela conta normalmente no painel do time, no Pódio, no Alastro e no perfil de quem jogou. Só o rating Premier não muda, porque ele vem do modo Premier.'}
 function seloModo(m){if(!m||m.md!=='c')return '';return ' <span class="pt-modo">Competitivo '+info(textoModoComp())+'</span>'}
 function chipRound(r,j){
  var nm=function(s){var x=null;(j||[]).forEach(function(p){if(p.steam64===s)x=p});return x?x.nome:'?'};
