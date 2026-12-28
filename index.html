@@ -2908,7 +2908,7 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px 40px"><li><b>1. Entre com a Steam.</b><br><span style="color: #d9d6e5">A sua conta é criada na hora.</span></li><li><b>2. Cole os dois códigos.</b><br><span style="color: #d9d6e5">Eles ligam a leitura das suas partidas.</span></li><li><b>3. Pague com Pix ou cartão.</b><br><span style="color: #d9d6e5">O plano que você escolheu já está lá esperando.</span></li></ol>
 
 <p style="margin: 40px 0 0; font-size: 20px; font-weight: 700">Não gostou? Em até 7 dias, devolvemos o valor inteiro.</p>
-<p style="margin: 6px 0 0; color: #b3b0c2">Dá para começar no grátis e assinar depois.<span data-antes hidden> As assinaturas abrem em&nbsp;11/01.</span></p>
+<p style="margin: 6px 0 0; color: #b3b0c2">Dá para começar no grátis e assinar depois.</p>
 </div></section>
 
 <section id="outros" class="folha" style="background: #f4f1e9; color: #171620"><div class="orn" aria-hidden="true"><i></i><i></i><i></i></div><div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 96px 24px 136px">
@@ -3593,7 +3593,7 @@ function asSeguir(){
  }
  if(!AS.d.aberta){
   if(AS.t==='codigos'){location.hash='#/jogador/'+SES.sid;return}
-  asMostrar(asAviso('esp',AS_RL,'As assinaturas abrem em 11/01','É o dia do lançamento do Ranko. Até lá, nada é cobrado, e o que é grátis continua grátis.'+(AS.ligada?'':' Enquanto isso, ligue as suas partidas: o Ranko já começa a contar.'),(AS.ligada?'':asBt('as-codigos','Ligar minhas partidas','btn y'))+asLink(asCasa(),AS.ligada?'Voltar':'Ir para o meu perfil')));return}
+  asMostrar(asAviso('esp',AS_RL,'As assinaturas estão pausadas','Volte mais tarde. Enquanto isso, nada é cobrado, e o que é grátis continua grátis.'+(AS.ligada?'':' Enquanto isso, ligue as suas partidas: o Ranko já começa a contar.'),(AS.ligada?'':asBt('as-codigos','Ligar minhas partidas','btn y'))+asLink(asCasa(),AS.ligada?'Voltar':'Ir para o meu perfil')));return}
  if(a&&a.viva&&a.situacao==='ativa'){location.replace('#/assinatura');return}
  if(AS.p==='Time'&&!(t&&t.mando))AS.p=p==='Time'?'Full':AS.p;
  if(t&&t.pro&&t.renova&&!t.sou_eu&&(p==='Time'||p==='Full')&&!AS.mesmo){asMostrar(asAviso('esp',AS_OK,'O seu time já tem o Pro',(t.por?esc(t.por)+' assinou, e vale para todos. ':'Ele vale para todos do time. ')+'Se quiser a parte individual, o Ranko Up basta.',asBt('as-plano','Ver o Ranko Up','btn y',' data-v="Up"')+asBt('as-mesmo','Assinar mesmo assim')));return}
@@ -4373,7 +4373,6 @@ function telaHome(){
  var h=el('ld'),r=h.shadowRoot||h.attachShadow({mode:'open'});
  r.innerHTML='';r.appendChild(el('ld-t').content.cloneNode(true));
  [].forEach.call(r.querySelectorAll('[data-entrar],[data-plano]'),function(a){a.href=loginHref()});
- if(Date.now()<Date.UTC(2027,0,11,3))[].forEach.call(r.querySelectorAll('[data-antes]'),function(a){a.hidden=false});
  var er=r.querySelector('.erro');
  if(ERRO_LOGIN){er.hidden=false;er.textContent=ERRO_LOGIN==='cancelado'?'Login cancelado. Tente de novo quando quiser.':'Não consegui confirmar o seu login com a Steam. Tente de novo.'}
  ERRO_LOGIN='';h.className='on';window.scrollTo(0,0);
@@ -6560,11 +6559,11 @@ function ofertaTime(tit,itens){
  return '<div class="tv-card tv-ti"><span class="tv-k">'+CADEADO+'<span>Faz parte do Pro do time</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
   +(manda?'<p class="tv-q">Você assina uma vez, e vale para todos do time.</p><div class="tv-ops">'+opPlano('Time',20,'O Pro do time inteiro.','g')+opPlano('Full',25,'O Pro do time inteiro e o Ranko Up para você.','y')+'</div>'
    :'<p class="tv-q"><b>Quem liga o Pro é o dono ou um administrador.</b> '+(n?'Peça para '+esc(n)+' assinar':'Peça para um deles assinar')+' o Ranko Time ou o Ranko Full: vale para todos do time, inclusive você.</p>'+(ME&&ME.temas?'':'<div class="tv-ops tv-o1">'+opPlano('Up',15,'Só para você: a análise individual de cada partida, a sua meta e o seu treino.','y')+'</div>'))
-  +'<small class="tv-msg" role="status" hidden>As assinaturas abrem no lançamento do Ranko, em 11/01. Até lá, nada é cobrado.</small></div>'}
+  +'<small class="tv-msg" role="status" hidden>As assinaturas estão pausadas no momento. Nada foi cobrado.</small></div>'}
 function desenharOferta(){
  var b=el('oferta');if(!b)return;var on=proOn()&&!!ANL&&ANL.pro===false;
  b.classList.toggle('of-on',on);b.innerHTML=on?'<div class="tv-faixa">'+ofertaTime('Assine para ver por que o time ganha ou perde rounds',['Rounds vencidos por tipo de compra: pistol, armado, forçado e eco','Os erros que mais se repetem de uma partida para outra','O desempenho em cada mapa, de TR e de CT','A análise de cada partida do time'])+'</div>':''}
-function cartaoTrava(tit,itens,plano,preco){if(plano==='Time')return ofertaTime(tit,itens);return '<div class="tv-card"><span class="tv-k">'+CADEADO+'<span>Ranko '+plano+', '+preco+'</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button" class="btn y sm tv-bt" data-acao="assinar" data-p="'+plano+'">Assinar o Ranko '+plano+'</button><small class="tv-msg" role="status" hidden>As assinaturas abrem no lançamento do Ranko, em 11/01. Até lá, nada é cobrado.</small><p class="tv-full"><b>Ranko Full, R$ 25/mês:</b> o Ranko Up e o Ranko Time juntos.</p></div>'}
+function cartaoTrava(tit,itens,plano,preco){if(plano==='Time')return ofertaTime(tit,itens);return '<div class="tv-card"><span class="tv-k">'+CADEADO+'<span>Ranko '+plano+', '+preco+'</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button" class="btn y sm tv-bt" data-acao="assinar" data-p="'+plano+'">Assinar o Ranko '+plano+'</button><small class="tv-msg" role="status" hidden>As assinaturas estão pausadas no momento. Nada foi cobrado.</small><p class="tv-full"><b>Ranko Full, R$ 25/mês:</b> o Ranko Up e o Ranko Time juntos.</p></div>'}
 /* 23/12 (Juan): a aba paga avisa antes do clique */
 function marcarAbasPagas(){var t=!!(ANL&&ANL.pro===false&&!ANL.exemplo);[].forEach.call(document.querySelectorAll('#cla-abas a[data-aba=pro]'),function(a){var c=a.querySelector('.ic-cad');if(t&&!c){a.insertAdjacentHTML('afterbegin',CADEADO.replace('class="ic"','class="ic ic-cad"'));a.title='Faz parte do Ranko Time'}else if(!t&&c){c.remove();a.removeAttribute('title')}})}
 /* 23/12 (Juan): Mapas é de todo mundo, com ou sem plano (o "Mapa a mapa" da análise continua pago).
