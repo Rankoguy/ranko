@@ -2418,7 +2418,7 @@ body{background:var(--bg)}
 [data-skin="games"] .abas.fichas a.on{background:var(--t)!important;border-color:var(--t)!important;color:var(--on-t)!important;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%);padding-right:32px}
 [data-skin="games"] .abas.fichas a.on *{color:var(--on-t)!important}
 /* blocos */
-[data-skin="games"] main :is(.cla-folha,.me-card,.vg-box,.vg-bl,.sp,.kpg,.kp,.caixa,.sc,.tbl,.zlist,.hlist,.troll,.comp-c,.pd,.vazio,.gloss,.aviso-ligar,.pl-c,.pm,.pl-meta,.m3 li,.tn-l,.btn,.semana,.tagx,.hist-w,.tv-card,.pf li,.as-c,.as-o,.campo input,select,input,textarea,.pl-op button,.pl-es button,.chips button,.ap-kpis,.ap-kpis>*,.ap-ln,.hx-r,.search,.pt-p),[data-skin="games"] .opc,[data-skin="games"] .tema-p{border-radius:0}
+[data-skin="games"] main :is(.cla-folha,.me-card,.vg-box,.vg-bl,.sp,.kpg,.kp,.caixa,.sc,.tbl,.zlist,.hlist,.troll,.comp-c,.pd,.vazio,.gloss,.aviso-ligar,.pl-c,.pm,.pl-meta,.m3 li,.tn-l,.btn,.semana,.tagx,.hist-w,.tv-card,.pf li,.as-c,.as-o,.campo input,select,input,textarea,.pl-op button,.pl-es button,.chips button,.ap-kpis,.ap-kpis>*,.ap-ln,.hx-r,.search,.pt-p),[data-skin="games"] .opc,[data-skin="games"] .tema-p{border-radius:0}[data-skin="games"] main :is(.vg-at,.vg-mc,.vg-ins,.vg-fora-d,.pl-rk button,.pl-sm i,.dia){border-radius:0}
 [data-skin="games"] #painel{border:0;background:none;padding-left:0}
 [data-skin="games"] #painel h1{line-height:.94;letter-spacing:-.01em}
 @media(min-width:1100px){[data-skin="games"] #painel h1{font-size:76px}}
@@ -2765,6 +2765,9 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 @media(max-width:760px){.esc-t{position:static;gap:0 32px;margin-bottom:8px}.esc-t p{max-width:none}.esc-t b{font-size:32px}.esc canvas{height:190px}.volta b{font-size:48px;min-width:2.9ch}.volta p{font-size:19px;gap:14px}.volta button{width:100%}}
 .erro{margin:24px 0 0;padding:14px 18px;border-radius:8px;background:#3a1513;color:#ffb4ac;font-weight:700;max-width:46ch}
 [hidden]{display:none!important}
+
+/* 28/12: canto reto e números inclinados, como no tema padrão do site */
+.lv,.nu,.lv .ok,.lu li>i{border-radius:0}.rl,.rn{font-style:italic}.trilho .tela{outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
 </style><div data-r="raiz" style="font-family: Overpass, system-ui, sans-serif; color: #f4f1e9; background: #171620; font-size: 18px; line-height: 1.5; overflow-x: clip; container-type: inline-size">
 
 <div class="hero" style="position: relative; overflow: hidden">
@@ -2811,10 +2814,10 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <div class="carro" data-carro data-sobe style="--on: #171620; --sob: #f5c928; margin-top: 88px">
 <div class="abas" role="group" aria-label="Telas grátis do time"><button type="button" aria-pressed="true">Resenha da season</button><button type="button" aria-pressed="false">Partidas da season</button><button type="button" aria-pressed="false" class="so-pc">Pódio completo</button><button type="button" aria-pressed="false" class="so-pc">Alastro completo</button></div>
 <div class="trilho" tabindex="0" role="region" aria-label="Telas grátis do time">
-<figure><img class="tela pc" src="entrada/w-geral.webp" width="2126" height="1558" decoding="async" loading="lazy" alt="Resumo da season: ZZZ carregando, Coringa alastrando, mapa da sorte, mapa maldito e dupla inseparável"><img class="tela cel" src="entrada/m-geral.webp" width="754" height="1069" decoding="async" loading="lazy" alt="Resumo da season: ZZZ carregando, Coringa alastrando, mapa da sorte, mapa maldito e dupla inseparável"></figure>
-<figure><img class="tela pc" src="entrada/w-jogos.webp" width="2126" height="1246" decoding="async" loading="lazy" alt="Partidas da season: 25 partidas, 15 vitórias, 10 derrotas e quem jogou cada uma"><img class="tela cel" src="entrada/m-jogos.webp" width="754" height="1471" decoding="async" loading="lazy" alt="Partidas da season: 25 partidas, 15 vitórias, 10 derrotas e quem jogou cada uma"></figure>
-<figure class="so-pc"><img class="tela pc" src="entrada/w-podio.webp" width="2022" height="1180" decoding="async" loading="lazy" alt="Pódio completo, com seis categorias"><img class="tela cel" src="entrada/m-podio.webp" width="606" height="788" decoding="async" loading="lazy" alt="Pódio completo, com seis categorias"></figure>
-<figure class="so-pc"><img class="tela pc" src="entrada/w-alastro.webp" width="2022" height="1208" decoding="async" loading="lazy" alt="Ranking do alastro completo, com sete categorias"><img class="tela cel" src="entrada/m-alastro.webp" width="606" height="788" decoding="async" loading="lazy" alt="Ranking do alastro completo, com sete categorias"></figure>
+<figure><img class="tela pc" src="entrada/w-geral.webp" width="2374" height="1388" decoding="async" loading="lazy" alt="Resumo da season: ZZZ carregando, Coringa alastrando, mapa da sorte, mapa maldito e dupla inseparável"><img class="tela cel" src="entrada/m-geral.webp" width="666" height="1503" decoding="async" loading="lazy" alt="Resumo da season: ZZZ carregando, Coringa alastrando, mapa da sorte, mapa maldito e dupla inseparável"></figure>
+<figure><img class="tela pc" src="entrada/w-jogos.webp" width="2374" height="1254" decoding="async" loading="lazy" alt="Partidas da season: 25 partidas, 15 vitórias, 10 derrotas e quem jogou cada uma"><img class="tela cel" src="entrada/m-jogos.webp" width="666" height="1480" decoding="async" loading="lazy" alt="Partidas da season: 25 partidas, 15 vitórias, 10 derrotas e quem jogou cada uma"></figure>
+<figure class="so-pc"><img class="tela pc" src="entrada/w-podio.webp" width="2374" height="1297" decoding="async" loading="lazy" alt="Pódio completo, com seis categorias"><img class="tela cel" src="entrada/m-podio.webp" width="526" height="938" decoding="async" loading="lazy" alt="Pódio completo, com seis categorias"></figure>
+<figure class="so-pc"><img class="tela pc" src="entrada/w-alastro.webp" width="2374" height="1324" decoding="async" loading="lazy" alt="Ranking do alastro completo, com sete categorias"><img class="tela cel" src="entrada/m-alastro.webp" width="526" height="938" decoding="async" loading="lazy" alt="Ranking do alastro completo, com sete categorias"></figure>
 </div>
 </div>
 <p style="margin: 0; font-size: 18px">Com 2 partidas na semana você já aparece. No mês e na season, são&nbsp;5.</p>
@@ -2831,8 +2834,8 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <div class="carro" data-carro data-sobe style="--on: #171620; --sob: #f5c928; margin-top: 56px">
 <div class="abas" role="group" aria-label="Como o plano funciona"><button type="button" aria-pressed="true">Você responde</button><button type="button" aria-pressed="false">O Analyst monta</button></div>
 <div class="trilho" tabindex="0" role="region" aria-label="Como o plano funciona">
-<figure><img class="tela pc" src="entrada/w-form.webp" width="2110" height="1641" decoding="async" loading="lazy" alt="Mude o seu plano: subir de rank até 30.000, 3 horas por dia, quatro dias na semana"><img class="tela cel" src="entrada/m-form2.webp" width="746" height="1400" decoding="async" loading="lazy" alt="Mude o seu plano: subir de rank até 30.000, 3 horas por dia, quatro dias na semana"></figure>
-<figure><img class="tela pc" src="entrada/w-sessao.webp" width="2006" height="1654" decoding="async" loading="lazy" alt="Sessão de hoje, com o motivo de cada treino"><img class="tela cel" src="entrada/m-sessao2.webp" width="682" height="1262" decoding="async" loading="lazy" alt="Sessão de hoje, com o motivo de cada treino"></figure>
+<figure><img class="tela pc" src="entrada/w-form.webp" width="2358" height="1649" decoding="async" loading="lazy" alt="Mude o seu plano: subir de rank até 30.000, 3 horas por dia, quatro dias na semana"><img class="tela cel" src="entrada/m-form2.webp" width="658" height="1504" decoding="async" loading="lazy" alt="Mude o seu plano: subir de rank até 30.000, 3 horas por dia, quatro dias na semana"></figure>
+<figure><img class="tela pc" src="entrada/w-sessao.webp" width="2246" height="1651" decoding="async" loading="lazy" alt="Sessão de hoje, com o motivo de cada treino"><img class="tela cel" src="entrada/m-sessao2.webp" width="582" height="1397" decoding="async" loading="lazy" alt="Sessão de hoje, com o motivo de cada treino"></figure>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 64px; margin-top: 24px">
@@ -2856,9 +2859,9 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <div class="carro" data-carro data-sobe style="--on: #f5c928; --sob: #171620; margin-top: 32px">
 <div class="abas" role="group" aria-label="Telas do modo Pro"><button type="button" aria-pressed="true">Por compra</button><button type="button" aria-pressed="false">Padrões</button><button type="button" aria-pressed="false">Mapa a mapa</button></div>
 <div class="trilho" tabindex="0" role="region" aria-label="Telas do modo Pro">
-<figure><img class="tela pc" src="entrada/w-compra.webp" width="2126" height="894" decoding="async" loading="lazy" alt="Rounds vencidos por tipo de compra: 92% de anti-eco e 4% de eco"><img class="tela cel" src="entrada/m-compra.webp" width="754" height="1128" decoding="async" loading="lazy" alt="Rounds vencidos por tipo de compra: 92% de anti-eco e 4% de eco"></figure>
-<figure><img class="tela pc" src="entrada/w-padroes.webp" width="2126" height="694" decoding="async" loading="lazy" alt="Pontos de atenção que mais se repetiram e a first kill"><img class="tela cel" src="entrada/m-padroes.webp" width="674" height="1208" decoding="async" loading="lazy" alt="Pontos de atenção que mais se repetiram e a first kill"></figure>
-<figure><img class="tela pc" src="entrada/w-mapas.webp" width="2126" height="1284" decoding="async" loading="lazy" alt="Desempenho do time em cada mapa"><img class="tela cel" src="entrada/m-mapas.webp" width="682" height="1192" decoding="async" loading="lazy" alt="Desempenho do time em cada mapa"></figure>
+<figure><img class="tela pc" src="entrada/w-compra.webp" width="2374" height="978" decoding="async" loading="lazy" alt="Rounds vencidos por tipo de compra: 92% de anti-eco e 4% de eco"><img class="tela cel" src="entrada/m-compra.webp" width="666" height="1176" decoding="async" loading="lazy" alt="Rounds vencidos por tipo de compra: 92% de anti-eco e 4% de eco"></figure>
+<figure><img class="tela pc" src="entrada/w-padroes.webp" width="2374" height="738" decoding="async" loading="lazy" alt="Pontos de atenção que mais se repetiram e a first kill"><img class="tela cel" src="entrada/m-padroes.webp" width="666" height="1410" decoding="async" loading="lazy" alt="Pontos de atenção que mais se repetiram e a first kill"></figure>
+<figure><img class="tela pc" src="entrada/w-mapas.webp" width="2374" height="1328" decoding="async" loading="lazy" alt="Desempenho do time em cada mapa"><img class="tela cel" src="entrada/m-mapas.webp" width="666" height="1272" decoding="async" loading="lazy" alt="Desempenho do time em cada mapa"></figure>
 </div>
 </div>
 <h3 style="margin: 24px 0 0; font-weight: 900; font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing: -0.02em">E ganha o Ranko Analyst do time</h3>
