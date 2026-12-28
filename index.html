@@ -3,14 +3,16 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
+<script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ranko: suba no CS, sozinho ou com a galera</title>
 <meta name="description" content="O Ranko lê as suas partidas de CS2, passa três missões por dia e mostra onde você e o seu time perdem rounds. Grátis para começar.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suba no CS, sozinho ou com a galera">
 <meta property="og:description" content="O Ranko lê as suas partidas de CS2, passa três missões por dia e mostra onde você e o seu time perdem rounds.">
-<meta property="og:url" content="https://rankoguy.github.io/ranko/">
-<meta property="og:image" content="https://rankoguy.github.io/ranko/entrada/capa.jpg">
+<meta property="og:url" content="https://ranko.app.br/">
+<link rel="canonical" href="https://ranko.app.br/">
+<meta property="og:image" content="https://ranko.app.br/entrada/capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
@@ -2241,7 +2243,7 @@ body{background:var(--bg)}
 .as-r{border:1px solid var(--ln);background:var(--panel);border-radius:16px;padding:24px;position:sticky;top:90px}.as-r h3{font:800 24px var(--disp);margin:0 0 12px}.as dl{margin:0}.as dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:16px}.as dt{color:var(--muted)}.as dd{margin:0;text-align:right;font-weight:600}
 .as-tt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ln);margin:10px 0 20px;padding-top:18px}.as-tt b{font:800 32px/1 var(--disp)}
 .as-ps{list-style:none;display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 32px;padding:0;font:600 16px var(--body);color:var(--muted)}.as-ps li{display:flex;align-items:center;gap:10px}.as-ps i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font:700 15px var(--body);background:color-mix(in srgb,var(--text) 10%,transparent)}.as-ps .ic{width:18px!important;height:18px!important}.as-ps .on{color:var(--text);font-weight:700}.as-ps .on i{background:var(--t);color:var(--on-t)}.as-ps .ok i{background:rgba(var(--win-rgb),.16);color:var(--win)}
-.tm-c{border:1px solid var(--ln);background:var(--panel);border-radius:16px;padding:28px}.tm-c h5{font-size:20px}.tm-c .cla-vazio p{font-size:16px;margin-bottom:18px}[data-ligar]:not([hidden]):not(.aviso-ligar){display:grid;gap:16px;justify-items:start;padding-bottom:12px}[data-ligar] .lg-t>b{display:block;font-size:18px}[data-ligar] .lg-t p{margin:6px 0 0;color:var(--muted);max-width:60ch}.aviso-ligar[hidden]{display:none}.as-dp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.as-dp span{font-size:14px;color:var(--muted)}.as-gr{margin-top:10px;text-decoration:none}.as-gc{display:none;margin-top:16px;text-decoration:none}@media(max-width:760px){.as-gc{display:inline-flex}}
+.tm-c{border:1px solid var(--ln);background:var(--panel);border-radius:16px;padding:28px}.tm-c h5{font-size:20px}.tm-c .cla-vazio p{font-size:16px;margin-bottom:18px}[data-ligar]:not([hidden]):not(.aviso-ligar){display:grid;gap:16px;justify-items:start;padding-bottom:12px}[data-ligar] .lg-t>b{display:block;font-size:18px;text-wrap:balance}[data-ligar] .lg-t p{margin:6px 0 0;color:var(--muted);max-width:60ch;text-wrap:pretty}.me-card [data-ligar]{padding:10px 0 22px;gap:22px!important}.me-card [data-ligar] .lg-t>b{font-size:26px;line-height:1.2}.me-card [data-ligar] .lg-t p{margin-top:10px;font-size:16px;line-height:1.55}.me-card [data-ligar] .lg-t p.lg-ck{font-size:14px;margin-top:18px}@media(max-width:760px){.me-card [data-ligar] .lg-t>b{font-size:22px}}.lg-fn{display:grid;gap:14px;justify-items:start;border-top:1px solid var(--line);padding-top:22px;width:100%}.lg-fn p{margin:0;font-size:16px;text-wrap:pretty}.fn-brilho #me-abas a[data-aba=funcoes]:not(.on),.fn-brilho #nav a[data-ns=funcoes]:not(.on){color:var(--t-text)!important;animation:fnb 1.9s ease-in-out infinite}.fn-brilho #nav a[data-ns=funcoes]:not(.on) *{color:inherit!important}@keyframes fnb{0%,100%{background-color:rgba(var(--t-rgb),.07);text-shadow:none}50%{background-color:rgba(var(--t-rgb),.3);text-shadow:0 0 14px rgba(var(--t-rgb),.75)}}@media(prefers-reduced-motion:reduce){.fn-brilho #me-abas a[data-aba=funcoes]:not(.on),.fn-brilho #nav a[data-ns=funcoes]:not(.on){animation:none;background-color:rgba(var(--t-rgb),.24)}}.aviso-ligar[hidden]{display:none}.as-dp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.as-dp span{font-size:14px;color:var(--muted)}.as-gr{margin-top:10px;text-decoration:none}.as-gc{display:none;margin-top:16px;text-decoration:none}@media(max-width:760px){.as-gc{display:inline-flex}}
 .as.as-cd{max-width:680px;margin-left:0}.as-dp{margin-top:20px!important}.as-dp .as-lk{padding:0}.as-cd .aceite{margin:20px 0}.as-cd .aceite~.note{margin-top:20px}.as-cd .note{font-size:14px}
 @media(max-width:760px){.as-ps{gap:8px 18px;font-size:14px;margin-bottom:24px}.as-ps li{gap:8px}}
 .as-m{max-width:560px;padding:44px 0;text-align:left}.as-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;margin-bottom:24px;background:color-mix(in srgb,var(--text) 10%,transparent)}.as-ic .ic{width:32px!important;height:32px!important}.ok .as-ic{background:rgba(var(--win-rgb),.16);color:var(--win)}.no .as-ic{background:rgba(var(--red-rgb),.16);color:var(--red-text)}
@@ -2934,7 +2936,7 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <ol style="margin: 0; padding: 0 0 0 26px; display: grid; gap: 16px; font-size: 20px"><li><b>Entre e crie o time.</b> Leva um minuto.</li><li><b>Mande o convite no grupo.</b> Cada um entra com a própria Steam.</li><li><b>Joguem juntos.</b> Com 3 ou mais na mesma partida, ela conta para o Pódio e para o Alastro.</li></ol>
 </div>
 </div>
-<p class="ver"><span>Quer ver antes de entrar?</span><a href="#/cla/exemplo">Time de exemplo</a><a href="#/jogador/76561190000000001">Perfil de exemplo</a></p>
+<p class="ver"><span>Quer ver antes de entrar?</span><a href="#/time/exemplo">Time de exemplo</a><a href="#/jogador/76561190000000001">Perfil de exemplo</a></p>
 </div></section>
 
 <section id="entrar" class="folha f-fim" style="background: #f5c928; color: #171620"><img class="vulto" src="entrada/dupla2.webp" width="1579" height="1219" decoding="async" loading="lazy" alt=""><div class="orn" aria-hidden="true"><i></i><i></i><i></i></div><div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 104px 24px 112px">
@@ -3548,7 +3550,7 @@ function asDia(t){return new Date(t).toLocaleDateString('pt-BR',{timeZone:'Ameri
 function asMes(){var d=new Date(),n=new Date(d.getFullYear(),d.getMonth()+1,1);n.setDate(Math.min(d.getDate(),new Date(n.getFullYear(),n.getMonth()+1,0).getDate()));return asDia(n.getTime())}
 function asBt(ac,txt,c,x){return '<button type="button" class="'+(c||'btn g')+'" data-acao="'+ac+'"'+(x||'')+'>'+txt+'</button>'}
 function asLink(h,txt,c){return '<a class="'+(c||'btn g')+'" href="'+h+'">'+txt+'</a>'}
-function asCasa(){return ME&&ME.cla?'#/cla/'+encodeURIComponent(ME.cla.slug):'#/jogador/'+(SES?SES.sid:'')}
+function asCasa(){return ME&&ME.cla?'#/time/'+encodeURIComponent(ME.cla.slug):'#/jogador/'+(SES?SES.sid:'')}
 function asAviso(c,i,t,p,b,x){return '<div class="as as-m '+c+'" role="status"><span class="as-ic">'+i+'</span><h2>'+t+'</h2><p>'+p+'</p>'+(x||'')+'<div class="as-bt">'+b+'</div><p class="msg" id="as-msg"></p></div>'}
 function asRadio(n,k,on,h){return '<label class="as-op'+(on?' on':'')+'"><input type="radio" name="'+n+'" value="'+k+'"'+(on?' checked':'')+'><i class="as-rd"></i>'+h+'</label>'}
 function asMostrar(h){view(h)}
@@ -3574,12 +3576,14 @@ var K_COD='ranko_visto_codigos';
 function telaComecar(id,meu){
  setCtx('Começar');document.title='Ligue as suas partidas — Ranko';
  if(!SES){location.replace('#/');return}
+ var denovo=id==='codigos';
  if(id==='entrada'&&jaViu(K_COD)){asSair();return} /* na entrada, só na primeira vez */
  AS.via=id==='time'?'convite':id==='plano'?'plano':'gratis';AS.depois=false;AS.mesmo=false;AS.t='';AS.d=null;AS.p=AS.pedido='Up';AS.m='cartao';
  view(esq('jogador'));
  Promise.all([chamar('GET','/eu/fonte',undefined,true),AS.via==='convite'?chamar('GET','/eu/assinatura',undefined,true):null]).then(function(x){
   if(meu!==TOK)return;
   AS.ligada=!x[0].ok||!!x[0].j.ativa;AS.d=x[1]&&x[1].ok?x[1].j:{aberta:false};
+  if(denovo){asCodigos();return}
   asSeguir();
  });
 }
@@ -3745,9 +3749,9 @@ function telaPrivacidade(){
    '<b>Sua assinatura:</b> só você. No time, quem administra vê o nome de quem assina o Pro, e o dono vê quem do time tem um plano que serve para todos. Os valores e os dados do pagamento, ninguém vê.',
    '<b>Time de exemplo:</b> as pessoas e os números são inventados.'])+'</section>'
  +'<section id="pol-terceiros"><h2>Com quem os dados passam</h2><p>O Ranko usa serviços de terceiros para funcionar. Eles tratam os dados só para isso, e os servidores ficam fora do Brasil (transferência internacional, art. 33 da LGPD):</p>'+L([
-   '<b>Cloudflare</b> (Estados Unidos): roda o servidor do Ranko e guarda o banco de dados.',
+   '<b>Cloudflare</b> (Estados Unidos): hospeda o site, roda o servidor do Ranko e guarda o banco de dados.',
    '<b>Mercado Pago</b> (Brasil): recebe os pagamentos de quem assina, na página dele e com as regras dele.',
-   '<b>GitHub</b> (Estados Unidos): hospeda o site e roda a leitura das partidas.',
+   '<b>GitHub</b> (Estados Unidos): guarda o código do site e roda a leitura das partidas.',
    '<b>Valve / Steam</b>: faz o login, fornece as partidas e as fotos de perfil. As fotos são carregadas direto dos servidores da Steam, que recebem o seu endereço IP ao exibi-las.'])
  +'<p>Não vendemos nem alugamos dados para ninguém.</p></section>'
  +'<section id="pol-tempo"><h2>Por quanto tempo</h2>'+L([
@@ -3852,7 +3856,7 @@ function mudou(c,r){
  },250);
 }
 function refazerTela(){var a=el('novo-d');if(a)a.remove();PAG=null;MEXEU=false;rotear(true)}
-function avisoNovo(){if(el('novo-d'))return;document.body.insertAdjacentHTML('beforeend','<button type="button" class="novo-d" id="novo-d">Chegaram dados novos <b>Atualizar</b></button>');el('novo-d').addEventListener('click',function(){window.scrollTo(0,0);refazerTela()})}
+function avisoNovo(ir){if(el('novo-d'))return;document.body.insertAdjacentHTML('beforeend','<button type="button" class="novo-d" id="novo-d">Chegaram dados novos <b>Atualizar</b></button>');el('novo-d').addEventListener('click',function(){window.scrollTo(0,0);if(ir){limparGuardado();history.replaceState(null,'',ir)}refazerTela()})}
 /* esqueletos com o formato da tela que vem */
 function esq(t){
  var b=function(h,c){return '<i class="esq '+(c||'')+'" style="height:'+h+'px"></i>'};
@@ -3988,12 +3992,12 @@ function itensMenu(){
  var voce=[],sec=[];
  if(ME&&SES)voce.push({t:'Meu perfil',b:'Perfil',n:0,h:'#/jogador/'+SES.sid,on:ROTA.t==='jogador'&&ROTA.id===SES.sid});
  var naMinha=ROTA.t==='cla'&&ME&&ME.cla&&ME.cla.slug===ROTA.id;
- if(ME&&ME.cla)voce.push({t:'Meu time',b:'Time',n:5,h:'#/cla/'+ME.cla.slug,on:naMinha});
- else if(ME&&SES)voce.push({t:'Criar time ou entrar',b:'Time',n:5,h:'#/time',on:ROTA.t==='time'||ROTA.t==='criar'});
+ if(ME&&ME.cla)voce.push({t:'Meu time',b:'Time',n:5,h:'#/time/'+ME.cla.slug,on:naMinha});
+ else if(ME&&SES)voce.push({t:'Meu time',b:'Time',n:5,h:'#/time',on:ROTA.t==='time'||ROTA.t==='criar'});
  return{voce:voce,sec:sec};
 }
 function linkMenu(x,curto){
- return '<a '+(x.s?'href="#/cla/'+esc(ROTA.id)+'/'+x.s+'" data-sec="'+x.s+'"':'href="'+x.h+'"')+(x.on?' class="on"':'')+'><i>'+ic(IC0[x.n])+'</i>'+(curto?'<span>'+(x.b||x.t)+'</span>':'<span class="nl">'+x.t+'</span>'+(x.em?'<em id="nb">'+NB+'</em>':''))+'</a>';
+ return '<a '+(x.s?'href="#/time/'+esc(ROTA.id)+'/'+x.s+'" data-sec="'+x.s+'"':'href="'+x.h+'"')+(x.on?' class="on"':'')+'><i>'+ic(IC0[x.n])+'</i>'+(curto?'<span>'+(x.b||x.t)+'</span>':'<span class="nl">'+x.t+'</span>'+(x.em?'<em id="nb">'+NB+'</em>':''))+'</a>';
 }
 function desenharPromo(){
  var p=el('promo'),dono=mandaNoTime();
@@ -4015,12 +4019,12 @@ function navLateral(){
  var pa=[['desempenho','Meu desempenho'],['partidas','Partidas'],['funcoes','Minhas funções'],['plano','Plano individual']];
  h+=subMenu('#/jogador/'+SES.sid,pa,noPerfil?(ABA_ATUAL&&ROTA.t==='jogador'?ABA_ATUAL:(ROTA.id2||'desempenho')):'');
  if(ME.cla){
-  var base='#/cla/'+encodeURIComponent(ME.cla.slug),pro=proOn();
+  var base='#/time/'+encodeURIComponent(ME.cla.slug),pro=proOn();
   h+=linkMenu({t:'Meu time',n:5,h:base,on:naMinha});
   var ab=naMinha&&ABA_ATUAL?ABA_ATUAL:'geral',abS=['geral','partidas','mapas','podio','alastro'].indexOf(ab)>-1?ab:'geral',abP=['geral','partidas','mapas','pro'].indexOf(ab)>-1?ab:'geral';
   h+='<div class="nmodo" role="group" aria-label="Modo do time"><a href="'+base+'/'+abS+'" data-mt="simples"'+(pro?'':' class="on"')+'>Simples</a><a href="'+base+'/'+abP+'" data-mt="pro"'+(pro?' class="on"':'')+'>★ Pro</a></div>';
   h+=subMenu(base,abasCla(),naMinha?(ABA_ATUAL&&ROTA.t==='cla'?ABA_ATUAL:(ROTA.id2||abasCla()[0][0])):'');
- }else h+=linkMenu({t:'Criar time ou entrar',n:5,h:'#/time',on:ROTA.t==='time'||ROTA.t==='criar'});
+ }else h+=linkMenu({t:'Meu time',n:5,h:'#/time',on:ROTA.t==='time'||ROTA.t==='criar'});
  return h;
 }
 function desenharMenus(){
@@ -4081,18 +4085,19 @@ function pagina(titulo,html){return '<div class="pagina"><div class="caixa">'+ti
 function fecharTudo(){closeProfile()}
 function lerRota(){
  var p=location.hash.replace(/^#\/?/,'').split('/');
- var t=p[0]||'home',id='',id2='',cla='';try{id=p[1]?decodeURIComponent(p[1]):'';id2=p[2]?decodeURIComponent(p[2]):'';if(p[3]==='cla'&&p[4])cla=decodeURIComponent(p[4])}catch(e){}
+ var t=p[0]||'home',id='',id2='',cla='';if(t==='time'&&p[1])t='cla';try{id=p[1]?decodeURIComponent(p[1]):'';id2=p[2]?decodeURIComponent(p[2]):'';if((p[3]==='cla'||p[3]==='time')&&p[4])cla=decodeURIComponent(p[4])}catch(e){}
  if(['jogador','cla','convite','criar','partida','privacidade','assinar','assinatura','comecar','time'].indexOf(t)<0)t='home';
  return{t:t,id:id,id2:id2,cla:cla};
 }
 function rotear(manter){
+ if(/^#\/cla\//.test(location.hash))history.replaceState(null,'',location.hash.replace('#/cla/','#/time/')); /* links antigos */
  var r=lerRota();
  if(r.t==='home'&&SES){history.replaceState(null,'','#/jogador/'+SES.sid);r=lerRota()}
  if(r.t==='jogador'&&r.id==='eu'){if(SES){history.replaceState(null,'','#/jogador/'+SES.sid);r=lerRota()}else r={t:'home',id:''}}
  if(ERRO_LOGIN&&r.t!=='home'){r={t:'home',id:''}}
  if(PAG&&PAG.t===r.t&&PAG.id===r.id&&(r.t==='jogador'||r.t==='cla')&&el(r.t==='cla'?'cla-abas':'me-abas')){ROTA=r;fecharTudo();mostrarAba(r.id2);desenharMenus();return}
  PAG=null;
- ROTA=r;MEXEU=false;var meu=++TOK;var nd=el('novo-d');if(nd)nd.remove();
+ document.body.classList.remove('fn-brilho');ROTA=r;MEXEU=false;var meu=++TOK;var nd=el('novo-d');if(nd)nd.remove();
  if(!manter)fecharTudo();
  document.body.className=document.body.className.replace(/\brota-\S+|\bso-dono\b/g,'').trim();
  document.body.classList.add('rota-'+r.t);
@@ -4428,8 +4433,8 @@ function montarPerfil(j,p,propria,grupo){
   if(pos&&disp.length>=2)tags+='<span class="tagx">'+pos+'º no time</span>';else if((p.partidas_analisadas||0)<MIN_RANK)tags+='<span class="tagx" title="Precisa de '+MIN_RANK+' partidas para entrar no ranking do time">Em calibração</span>';
   tags+='<span class="tagx">'+p.partidas_analisadas+' partidas</span>';
  }else if(p.so_steam){tags+='<span class="tagx">Sem dados</span>'+((p.steam&&p.steam.horas_cs2!=null)?'<span class="tagx">'+f(p.steam.horas_cs2,0)+' h de CS2</span>':'')}
- else tags+='<span class="tagx">Aguardando dados</span>';
- if(j.cla)lado='<div class="cla-lado"><small>'+(propria?'Meu time':'Time')+'</small><a class="clachip" href="#/cla/'+esc(j.cla.slug)+'">'+claImg(j.cla,'sm')+esc(j.cla.nome)+'</a></div>';
+ else tags+='<span class="tagx">Nenhuma partida ainda</span>';
+ if(j.cla)lado='<div class="cla-lado"><small>'+(propria?'Meu time':'Time')+'</small><a class="clachip" href="#/time/'+esc(j.cla.slug)+'">'+claImg(j.cla,'sm')+esc(j.cla.nome)+'</a></div>';
  else tags+='<span class="tagx">Sem time</span>';
  var temC=p.hltv!=null&&!p.erro;
  /* baixar o cartão para postar: botão redondo no canto da foto */
@@ -4447,14 +4452,13 @@ function montarPerfil(j,p,propria,grupo){
    +'</div>';
  }else corpo='<div class="dr-sec" style="padding-bottom:6px"><p class="note" style="margin:0">'+(propria?'</p><div data-ligar></div><p>':'Esse jogador ainda não ligou a leitura das partidas, então não há números dele por aqui.')+'</p></div>';
  if(propria)setTimeout(mostrarLigar,0);
- var claSec=(propria&&!(ME&&ME.cla)&&(p.hltv==null||p.erro))?'<div class="cla-sec" id="clasec">'+claCardHtml()+'</div>':'';
  var temD=p.hltv!=null&&!p.erro,base='#/jogador/'+p.steam64;
  var abas=[['desempenho',propria?'Meu desempenho':'Desempenho']];if(temD)abas.push(['partidas','Partidas']);abas.push(['funcoes',propria?'Minhas funções':'Funções']);if(propria)abas.push(['plano','Plano individual',0,1]);
  var acoes=temD?'<div class="cab-acoes"><span class="msg" id="msg-cartao"></span></div>':'';
  // cabeçalho num bloco próprio; as abas são fichas presas ao conteúdo logo abaixo
  view('<div class="pagina-perfil"><div class="me-topo"><div class="dr-hero">'+cab+(lado||acoes?'<div class="cab-dir">'+lado+acoes+'</div>':'')+'</div>'
   +navAbas('me-abas',base,abas)+'</div><div class="me-card">'
-  +'<div class="aba-p" data-aba="desempenho">'+corpo+(temD?'<div class="dr-sec wide" id="evo-sec" style="display:none"></div>':'')+(propria?'<div class="dr-sec wide" id="jogo-sec" style="display:none"></div>':'')+claSec+(temD?'<div class="dr-sec wide" style="padding-bottom:26px">'+glossario()+'</div>':'')+'</div>'
+  +'<div class="aba-p" data-aba="desempenho">'+corpo+(temD?'<div class="dr-sec wide" id="evo-sec" style="display:none"></div>':'')+(propria?'<div class="dr-sec wide" id="jogo-sec" style="display:none"></div>':'')+(temD?'<div class="dr-sec wide" style="padding-bottom:26px">'+glossario()+'</div>':'')+'</div>'
   +(temD?'<div class="aba-p" data-aba="partidas"><div class="dr-sec wide hist-sec" id="hist-sec"></div></div>':'')
   +'<div class="aba-p" data-aba="funcoes"><div class="dr-sec wide func-sec" id="func-sec"></div></div>'
   +(propria?'<div class="aba-p" data-aba="plano"><div class="dr-sec wide func-sec" id="ind-sec"></div></div>':'')+'</div></div>');
@@ -4468,7 +4472,7 @@ function claCardHtml(){
  var c=ME&&ME.cla;
  if(c){
   return '<h4>Meu time</h4><div class="cla-row">'+claFoto(c,'lg')+'<div><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros'+(c.eu_sou_dono?' - você é o dono':c.eu_sou_admin?' - você é administrador':'')+'</small></div><div class="gr">'
-   +'<a class="btn y sm" href="#/cla/'+esc(c.slug)+'">Abrir página do time</a>'
+   +'<a class="btn y sm" href="#/time/'+esc(c.slug)+'">Abrir página do time</a>'
    +btnTime()
    +'</div></div><p class="msg" id="msg-cla"></p>';
  }
@@ -4487,22 +4491,44 @@ function amizadeAviso(j,mt){
   :'Para o Ranko ler o seu Premier Rating, o Ranko precisa ser seu amigo na Steam.'+(lk||' O convite chega em alguns minutos.');
  return '<p class="note" style="margin:'+(mt||'14px 0 0')+'">'+t+'</p>';
 }
-/* quem ainda não tem partidas: o botão para ligar, ou o aviso de que a leitura já está ligada */
+/* quem ainda não tem partidas: diz o que falta. 28/12 (Juan): direto, sem botão de checar, porque o Ranko confere sozinho */
+function vazioTxt(j){
+ if(!j)return['Não deu para conferir as suas partidas','Atualize a página daqui a pouco.',''];
+ if(!j.ativa)return['Ligue as suas partidas','Leva 2 minutos, uma vez só. Depois disso, o Ranko lê cada partida nova sozinho.','<a class="btn y" href="#/comecar">Ligar minhas partidas</a>'];
+ if(/recusado/i.test(j.erro||''))return['A Steam recusou o seu código','Gere outro código de autenticação na Steam e cole aqui. Leva 1 minuto.','<a class="btn y" href="#/comecar/codigos">Colar os códigos de novo</a>'];
+ if(j.partidas>0)return['A sua primeira partida chegou','Atualize a página para ver os seus números.',''];
+ if(!j.lido_em||j.erro)return['Buscando as suas partidas','Costuma levar poucos minutos. Pode fechar a página: os números aparecem aqui sozinhos.',''];
+ return['Falta uma partida para o seu perfil começar','Ainda não há partida sua para o Ranko ler. A Steam apaga as gravações depois de uns 30 dias. Jogue uma de Premier ou competitivo: ela entra sozinha, poucos minutos depois de acabar.',''];
+}
+var VZ_T=0;
 function mostrarLigar(){
+ clearTimeout(VZ_T);
  if(!document.querySelector('[data-ligar]')||!SES)return;
- chamar('GET','/eu/fonte',undefined,true).then(function(r){
-  var on=r.ok&&r.j.ativa;
-  [].forEach.call(document.querySelectorAll('[data-ligar]'),function(b){b.hidden=false;
-   b.innerHTML=on?'<div class="lg-t"><b>As suas partidas estão ligadas.</b><p>O Ranko está buscando as últimas que a Steam guarda. Elas aparecem aqui em alguns minutos.</p>'+amizadeAviso(r.j,'8px 0 0')+'</div>'
-    :'<div class="lg-t"><b>'+(b.className?'Os seus números ainda não aparecem aqui.':'O seu perfil ainda está vazio.')+'</b><p>Ligue as suas partidas: leva 2 minutos, uma vez só, e o Ranko já puxa as últimas que a Steam guarda (até 8).</p></div><a class="btn y" href="#/comecar">Ligar minhas partidas</a>'})
+ chamarRede('GET','/eu/fonte',undefined,true).then(function(r){
+  var L=document.querySelectorAll('[data-ligar]');if(!L.length)return;
+  if(r.ok&&r.j.partidas>0&&ROTA.t==='jogador'){
+   /* os números chegaram: quem está no meio de marcar as funções termina e salva primeiro */
+   var ed=ABA_ATUAL==='funcoes'&&FF&&!!(FF.tr||FF.conf.length||FF.evit.length||Object.keys(FF.ct).length>1);
+   if(!ed){if(!MEXEU&&!VZ_R){VZ_R=1;limparGuardado();refazerTela();return}avisoNovo('#/jogador/'+ROTA.id)}
+  }
+  var x=vazioTxt(r.ok?r.j:null),on=r.ok&&r.j.ativa;
+  /* 28/12 (Juan): enquanto as partidas não chegam, a aba Minhas funções brilha até a pessoa preencher */
+  var falta=on&&!/recusado/i.test(r.j.erro||'')&&ROTA.t==='jogador'&&!!FUNC_CTX&&FUNC_CTX.propria&&funcaoVazia(FUNC_CTX.j.funcao);
+  document.body.classList.toggle('fn-brilho',falta);
+  if(falta&&!(r.j.partidas>0))x[2]='<div class="lg-fn"><p>Enquanto isso, conte ao Ranko como você joga. Leva 1 minuto.</p><a class="btn y" href="#/jogador/'+ROTA.id+'/funcoes">Marcar minhas funções</a></div>';
+  [].forEach.call(L,function(b){b.hidden=false;
+   b.innerHTML='<div class="lg-t"><b>'+x[0]+'</b><p>'+x[1]+'</p>'+(on&&r.j.lido_em?'<p class="lg-ck">Última checagem '+haQuanto(r.j.lido_em)+'</p>':'')+'</div>'+x[2]});
+  /* com a página aberta, confere de novo a cada minuto */
+  if(on)VZ_T=setTimeout(function(){if(document.visibilityState==='visible')mostrarLigar();else document.addEventListener('visibilitychange',mostrarLigar,{once:true})},60000);
  })
 }
+var VZ_R=0;
 function haQuanto(ms){if(!ms)return 'ainda não checou';var m=Math.round((Date.now()-ms)/60000);if(m<2)return 'agora há pouco';if(m<60)return 'há '+m+' min';var h=Math.round(m/60);if(h<24)return 'há '+h+' h';return 'há '+Math.round(h/24)+(Math.round(h/24)===1?' dia':' dias')}
 function fonteForm(){return ''
-   +'<ol class="passos"><li>Abra <a href="'+LINK_CODIGOS+'" target="_blank" rel="noopener">esta página da Steam</a> e entre na sua conta.</li><li>Copie o <b>código de autenticação</b> (ele tem o formato <b>XXXX-XXXXX-XXXX</b>) e cole no primeiro campo.</li><li>Na mesma página, copie o <b>código da partida mais recente</b> (ele começa com <b>CSGO-</b>) e cole no segundo campo.</li><li>Clique em <b>Ligar</b>.</li></ol>'
-   +'<div class="campo"><label for="f-auth">1. Código de autenticação</label><input id="f-auth" type="text" placeholder="XXXX-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'
-   +'<div class="campo"><label for="f-part">2. Código da partida mais recente</label><input id="f-part" type="text" placeholder="CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off" spellcheck="false"></div>'
-   +'<details class="mais-f"><summary>Opcional: puxar também as partidas anteriores (até 8)</summary><p class="note" style="margin:10px 0">No CS2, abra <b>Assistir</b>, depois <b>Suas partidas</b>, escolha a partida <b>mais antiga</b> da lista e copie o código de compartilhamento dela. Se preferir, deixe em branco: o Ranko começa da partida mais recente e segue a partir daí. Você pode voltar aqui e fazer isso depois.</p>'
+   +'<ol class="passos"><li>Abra <a href="'+LINK_CODIGOS+'" target="_blank" rel="noopener">esta página da Steam</a> e entre na sua conta.</li><li>Copie o <b>código da sua partida mais recente</b> (ele começa com <b>CSGO-</b>) e cole no primeiro campo.</li><li>Logo abaixo, copie o <b>código de autenticação</b> (ele tem o formato <b>XXXX-XXXXX-XXXX</b>) e cole no segundo campo.</li><li>Clique em <b>Ligar</b>.</li></ol>'
+   +'<div class="campo"><label for="f-part">1. Código da partida mais recente</label><input id="f-part" type="text" placeholder="CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off" spellcheck="false"></div>'
+   +'<div class="campo"><label for="f-auth">2. Código de autenticação</label><input id="f-auth" type="text" placeholder="XXXX-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'
+   +'<details class="mais-f"><summary>Quer começar com até 8 partidas? Cole mais um código</summary><p class="note" style="margin:10px 0">No CS2, abra <b>Assistir</b>, depois <b>Suas partidas</b>, escolha a partida <b>mais antiga</b> da lista e copie o código de compartilhamento dela. Se preferir, deixe em branco: o Ranko começa da partida mais recente e segue a partir daí. Você pode voltar aqui e fazer isso depois.</p>'
    +'<div class="campo"><label for="f-hist">Código da partida mais antiga da lista</label><input id="f-hist" type="text" placeholder="CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off" spellcheck="false"></div></details>'
    +'<label class="aceite"><input type="checkbox" id="f-aceite"><span>Autorizo o Ranko a usar esses códigos para ler as minhas partidas e guardar os números delas, como explica a <a href="#/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>. Posso desligar e apagar quando quiser.</span></label>'
    +'<button class="btn y" type="button" data-acao="fonte-ligar">Ligar</button><p class="msg" id="msg-fonte"></p>'
@@ -4516,7 +4542,7 @@ function carregarFonte(){
    box.innerHTML='<h4>Minhas partidas</h4><div class="fonte-on"><div><b>Leitura ligada</b><small>'+(j.partidas?j.partidas+(j.partidas===1?' partida lida':' partidas lidas'):'Nenhuma partida lida ainda')+' - última checagem '+haQuanto(j.lido_em)+'</small></div>'
     +'<span class="fonte-bt"><button class="btn g sm" type="button" data-acao="fonte-atualizar">Atualizar agora</button></span></div>'
     +amizadeAviso(j,'10px 0 0')
-    +(j.erro?'<p class="msg err" style="display:block">'+esc(j.erro)+'</p>':'')
+    +(j.erro?'<p class="msg err" style="display:block">'+esc(j.erro)+'</p>'+(/recusado/i.test(j.erro)?'<p style="margin:10px 0 0"><a class="btn y sm" href="#/comecar/codigos" data-acao="as-fechar">Colar os códigos de novo</a></p>':''):'')
     +'<p class="note">Novas partidas de Premier e competitivo entram sozinhas, em poucos minutos depois de acabarem. Para parar, use a Zona de perigo, no fim desta tela.</p><p class="msg" id="msg-fonte"></p>';
    var pz=el('pz-fonte');if(pz)pz.innerHTML=zonaDesligar();
    return;
@@ -4536,7 +4562,7 @@ function telaCla(slug,meu){
  chamar('GET','/cla/'+encodeURIComponent(slug)).then(function(r){
   if(meu!==TOK)return;
   if(r.status===404){view(pagina('<h2>Time <u>não achado</u></h2>','<p>Esse time não existe ou foi desfeito.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':loginBtn())));return}
-  if(r.j&&r.j.fechado){view(pagina('<h2>Time <u>fechado</u></h2>','<p>Só quem é do time consegue ver esta página. Se você recebeu um convite, abra o link que a galera mandou.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':loginBtn()+' <a class="btn g" href="#/cla/'+CLA_PADRAO+'">Ver o time de exemplo</a>')));return}
+  if(r.j&&r.j.fechado){view(pagina('<h2>Time <u>fechado</u></h2>','<p>Só quem é do time consegue ver esta página. Se você recebeu um convite, abra o link que a galera mandou.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':loginBtn()+' <a class="btn g" href="#/time/'+CLA_PADRAO+'">Ver o time de exemplo</a>')));return}
   if(!r.ok){view(pagina('<h2>Algo <u>deu errado</u></h2>','<p>'+esc(r.j.erro||'Não consegui carregar o time.')+'</p>'));return}
   CLA_ATUAL=r.j;
   if(r.j.season){SEASON_N=r.j.season.n;SEASON_INI=r.j.season.inicio;SEASON_FIM=r.j.season.fim||null;SEASON_ANT=r.j.season.ant||null}ETAPAS=r.j.etapas||null;
@@ -4548,7 +4574,7 @@ function telaCla(slug,meu){
   var eu1=SES&&(r.j.membros||[]).filter(function(m){return m.steam64===SES.sid})[0];
   var dEu=eu1?membroDados(eu1):null,avisoLigar=(eu1&&!(((dEu.partidas_pessoais!=null)?dEu.partidas_pessoais:dEu.partidas_analisadas)>0))?'<div class="aviso-ligar" data-ligar hidden></div>':'';
   if(slug===CLA_PADRAO)avisoLigar='<div class="aviso-ligar aviso-ex"><div><b>Time de exemplo.</b><p>Pessoas e números inventados, só para você ver como o Ranko funciona. Os times de verdade só aparecem para quem é do time. Clique em alguém do ranking para ver um perfil de exemplo.</p></div>'+(SES?'':loginBtn('Entrar e criar o meu'))+'</div>';
-  setTimeout(mostrarLigar,0);view(avisoLigar+avisoPlano(r.j,manda,dono)+cartaoConvite(c,manda)+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/cla/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
+  setTimeout(mostrarLigar,0);view(avisoLigar+avisoPlano(r.j,manda,dono)+cartaoConvite(c,manda)+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/time/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
   var psec=el('partidas');if(psec)psec.insertAdjacentHTML('beforebegin','<section id="mapas"></section>');
   var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML);pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section><section id="visao" class="vg"></section>');var fcs=faixaCampeaoSeason(r.j);if(fcs)pnl.insertAdjacentHTML('beforebegin',fcs)}
   aplicarModoTime();
@@ -4625,7 +4651,7 @@ var PRO_HTML='<section id="pro" class="pro-sec"><div class="sh menor"><div><h2>A
  +'<div id="an-box" class="an-box"><div class="vazio">Carregando a análise do time…</div></div></section>';
 function aplicarModoTime(){
  var pro=proOn();
- var na=el('cla-abas');if(na&&CLA_ATUAL){na.outerHTML=navAbas('cla-abas','#/cla/'+encodeURIComponent(CLA_ATUAL.cla.slug),abasCla());if(PAG&&PAG.t==='cla')setTimeout(function(){mostrarAba(ABA_ATUAL);desenharMenus()},0)}
+ var na=el('cla-abas');if(na&&CLA_ATUAL){na.outerHTML=navAbas('cla-abas','#/time/'+encodeURIComponent(CLA_ATUAL.cla.slug),abasCla());if(PAG&&PAG.t==='cla')setTimeout(function(){mostrarAba(ABA_ATUAL);desenharMenus()},0)}
  document.body.classList.toggle('modo-pro',pro);
  if(el('visao'))desenharVG();
  if(el('spot')&&typeof P!=='undefined'&&P&&P.length)try{spotlight()}catch(x){} /* 21/12: o destaque do Pro é o rating */
@@ -4668,7 +4694,7 @@ function vgIr(m){
  if(!m.p)return '';
  var foco='';(m.jogadores||[]).forEach(function(x){if(SES&&x.steam64===SES.sid)foco=x.steam64});
  if(!foco&&m.jogadores&&m.jogadores[0])foco=m.jogadores.slice().sort(function(a,b){return (b.k||0)-(a.k||0)})[0].steam64;
- return '#/partida/'+m.p+'/'+foco+(PT&&PT.slug?'/cla/'+encodeURIComponent(PT.slug):'');
+ return '#/partida/'+m.p+'/'+foco+(PT&&PT.slug?'/time/'+encodeURIComponent(PT.slug):'');
 }
 function vgPlacar(m){return m.pl?m.pl[0]+' - '+m.pl[1]:'–'}
 /* 24/12: empate = partida com placar igual (sem vencedor); sem placar, continua "–" */
@@ -4869,8 +4895,8 @@ function desenharPartidasTime(){
    if(comp)q+='<span class="pt-comp" title="Jogadores de fora do time completaram a partida">+'+comp+(comp>1?' completes':' complete')+'</span>';
    var foco='';(m.jogadores||[]).forEach(function(x){if(SES&&x.steam64===SES.sid)foco=x.steam64});
    if(!foco&&m.jogadores&&m.jogadores[0])foco=m.jogadores.slice().sort(function(a,b){return (b.k||0)-(a.k||0)})[0].steam64;
-   var abre=m.p?' class="pt-lk" data-ir="#/partida/'+m.p+'/'+foco+(PT.slug?'/cla/'+encodeURIComponent(PT.slug):'')+'" tabindex="0" title="Ver a partida"':'';
-   var cel=temAn?(m.p?'<td><a class="an-bt" href="#/partida/'+m.p+'/'+foco+(PT.slug?'/cla/'+encodeURIComponent(PT.slug):'')+'">'+estrela()+'Ver análise</a></td>':'<td class="an-sem">sem análise</td>'):'',det=''; /* 23/12 (Juan): abre a página da partida, igual a clicar na linha */
+   var abre=m.p?' class="pt-lk" data-ir="#/partida/'+m.p+'/'+foco+(PT.slug?'/time/'+encodeURIComponent(PT.slug):'')+'" tabindex="0" title="Ver a partida"':'';
+   var cel=temAn?(m.p?'<td><a class="an-bt" href="#/partida/'+m.p+'/'+foco+(PT.slug?'/time/'+encodeURIComponent(PT.slug):'')+'">'+estrela()+'Ver análise</a></td>':'<td class="an-sem">sem análise</td>'):'',det=''; /* 23/12 (Juan): abre a página da partida, igual a clicar na linha */
    return '<tr'+abre+'><td>'+dt+'</td><td>'+esc(nomeMapa(m.mapa))+seloModo(m)+(m.p?' <span class="pt-seta" aria-hidden="true">'+ic('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</td><td>'+res+'</td><td class="qj">'+q+'</td>'+cel+'</tr>'+det}).join('')
   +'</tbody></table></div>'
   +(LT.length>L.length?'<button type="button" class="vg-mais pt-mais" data-acao="pt-mais">Mostrar mais partidas ('+(LT.length-L.length)+' restantes)</button>':'')
@@ -5520,7 +5546,7 @@ function desenharHist(){
  var mais=box.querySelector('.hx-mais');if(mais)mais.addEventListener('click',function(){HX.n+=15;desenharHist()});
 }
 
-/* ----- tela da partida (#/partida/<id>/<jogador>[/cla/<slug>]) ----- */
+/* ----- tela da partida (#/partida/<id>/<jogador>[/time/<slug>]) ----- */
 // aberta pela lista do time: mostra a análise do time (Time Pro), a mesma do botão "Ver análise" da lista
 function analiseDoTimeNaPartida(box,cla,pa,meu){
  var h='<h3>Análise da partida</h3>';
@@ -5579,7 +5605,7 @@ function desenharPartida(j,volta,meu,cla){
  var nomeCla=cla&&ME&&ME.cla&&ME.cla.slug===cla?ME.cla.nome:'';
  var top=cabPartida({id:'dx-cab',k:eqF==null?'':(nomeCla?rot1:''),nome:eqF==null?'Time 1':(nomeCla||rot1),nos:gm,eles:go,res:eqF==null?'':(res||'e'),rounds:pa.rounds,mapa:pa.mapa,data:dataHoraBR(pa.t)});
  var nm=foco?foco.nome:'';
- var vt=cla?'<a class="dx-volta" href="#/cla/'+encodeURIComponent(cla)+'">'+ic('<path d="M15 6l-6 6 6 6"/>')+'Voltar ao time</a>':'<a class="dx-volta" href="#/jogador/'+esc(volta||'')+'">'+(volta?ic('<path d="M15 6l-6 6 6 6"/>')+'Voltar ao perfil'+(nm?' de '+esc(nm):''):'')+'</a>';
+ var vt=cla?'<a class="dx-volta" href="#/time/'+encodeURIComponent(cla)+'">'+ic('<path d="M15 6l-6 6 6 6"/>')+'Voltar ao time</a>':'<a class="dx-volta" href="#/jogador/'+esc(volta||'')+'">'+(volta?ic('<path d="M15 6l-6 6 6 6"/>')+'Voltar ao perfil'+(nm?' de '+esc(nm):''):'')+'</a>';
  var abas=!!(SES&&(euSou||cla));
  view('<div class="pagina-perfil dx">'+vt+top
   +(abas?'<div class="mn-ab" role="tablist" aria-label="Partes da partida">'+[['placar','Placar'],['analise',cla?'Análise do time':'Análise da partida',1,cla?'Do time':'Análise']].concat(euSou?[['minha','Análise individual',1,'Individual']]:[]).map(function(a,i){return '<button type="button" role="tab" data-acao="mn-aba" data-v="'+a[0]+'" aria-controls="mn-'+a[0]+'" aria-selected="'+!i+'">'+(a[2]?estrela()+'<span class="ab-l">'+a[1]+'</span><span class="ab-c" aria-hidden="true">'+a[3]+'</span>':a[1])+'</button>'}).join('')+'</div>':'')
@@ -5757,7 +5783,7 @@ function regraDestaque(){
 /* 26/12 (Juan): quem não tem time acha isto na barra lateral; no perfil, o bloco só aparece enquanto ele está vazio */
 function telaTime(){
  if(!SES){location.replace('#/');return}
- if(ME&&ME.cla){location.replace('#/cla/'+encodeURIComponent(ME.cla.slug));return}
+ if(ME&&ME.cla){location.replace('#/time/'+encodeURIComponent(ME.cla.slug));return}
  setCtx('Time');document.title='Criar ou entrar em um time — Ranko';
  view('<div class="as tm-n"><header class="as-h"><h2>Jogue com a galera</h2><p>O time é grátis. Crie o seu ou entre com o convite de um amigo.</p></header><div class="tm-c">'+claCardHtml().replace('<h4>Meu time</h4>','')+'</div></div>');
 }
@@ -5920,7 +5946,7 @@ document.addEventListener('click',function(e){
   b.disabled=true;dizer('msg-criar','Criando…',true);
   chamar('POST','/cla',{nome:(el('novo-nome')||{}).value},true).then(function(r){
    if(!r.ok){b.disabled=false;dizer('msg-criar',r.j.erro||'Não consegui criar o time.',false);return}
-   refazerEu().then(function(){location.hash='#/cla/'+r.j.slug});
+   refazerEu().then(function(){location.hash='#/time/'+r.j.slug});
   });return;
  }
  if(ac==='aceitar'){
@@ -5968,7 +5994,7 @@ document.addEventListener('click',function(e){
   var cd=lerCodigos(va+' '+vp);
   var auth=cd.auth||va.trim().toUpperCase();
   var part=extrairCodigo(vh)||cd.part||extrairCodigo(vp);
-  if(!/^CSGO(-[A-Za-z0-9]{5}){5}$/.test(part)||!/^[A-Z0-9]{4}-[A-Z0-9]{5}-[A-Z0-9]{4}$/.test(auth)){b.disabled=false;dizer('msg-fonte','Confira os dois códigos: o de autenticação tem o formato XXXX-XXXXX-XXXX e o da partida começa com CSGO-. Cole cada um no seu campo.',false);return}
+  if(!/^CSGO(-[A-Za-z0-9]{5}){5}$/.test(part)||!/^[A-Z0-9]{4}-[A-Z0-9]{5}-[A-Z0-9]{4}$/.test(auth)){b.disabled=false;dizer('msg-fonte','Confira os dois códigos: o da partida começa com CSGO- e o de autenticação tem o formato XXXX-XXXXX-XXXX. Cole cada um no seu campo.',false);return}
   if(!(el('f-aceite')||{}).checked){b.disabled=false;dizer('msg-fonte','Marque a caixa de autorização para o Ranko poder ler as suas partidas.',false);return}
   chamar('POST','/eu/fonte',{codigo_auth:auth,codigo_partida:part,aceite:true},true).then(function(r){
    if(!r.ok){b.disabled=false;dizer('msg-fonte',r.j.erro||'Não consegui ligar agora.',false);return}
@@ -6254,7 +6280,7 @@ function salvarFuncao(b){
   b.disabled=false;
   if(!r.ok){dizer('msg-func',r.j.erro||'Não consegui salvar agora.',false);return}
   FUNC_EDIT=false;FF=null;
-  if(CARTAO_P&&SES)chamar('GET','/jogador/'+SES.sid).then(function(x){if(x.ok&&el('func-sec')){montarFuncao(x.j,CARTAO_P,true);dizer('msg-func','Funções salvas.',true)}});
+  if(CARTAO_P&&SES)chamar('GET','/jogador/'+SES.sid).then(function(x){if(x.ok&&el('func-sec')){montarFuncao(x.j,CARTAO_P,true);dizer('msg-func','Funções salvas.',true);mostrarLigar()}});
  });
 }
 document.addEventListener('click',function(e){
