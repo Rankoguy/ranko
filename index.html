@@ -2100,7 +2100,7 @@ body{background:var(--bg)}
 /* planos */
 #cla-abas a:has(.ic-cad) .ic:not(.ic-cad){display:none}
 .tv-faixa .tv-card{position:static;transform:none;inset:auto;width:auto;max-width:none;margin:0;box-shadow:none}
-.tv-full{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.tv-full b{display:inline;font:700 14px var(--body);color:var(--text)}
+#oferta:not(.of-on){display:none!important}.tv-ti{width:min(600px,calc(100% - 32px))}.tv-q{margin:0 0 14px;font:500 15px/1.45 var(--body);color:var(--muted);text-wrap:balance}.tv-q b{display:inline;font:700 15px var(--body);color:var(--text)}.tv-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tv-o1{grid-template-columns:minmax(0,1fr)}.tv-op{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:6px 12px;align-items:baseline;padding:16px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--panel2)}.tv-op>b{font:800 18px var(--disp)}.tv-pr{font:700 16px var(--body);white-space:nowrap}.tv-pr small{font:500 14px var(--body);color:var(--muted)}.tv-op p{grid-column:1/-1;margin:0 0 8px;font:500 15px/1.4 var(--body);color:var(--muted);text-wrap:balance}.tv-op .btn{grid-column:1/-1;justify-content:center}@media(max-width:760px){.tv-ops{grid-template-columns:minmax(0,1fr)}.tv-ti{padding:18px 16px}.an-pago:has(.tv-ti),.tv-ana:has(.tv-ti){min-height:0;overflow:visible}:is(.an-pago,.tv-ana):has(.tv-ti) .tv-borrado{display:none}:is(.an-pago,.tv-ana) .tv-ti{position:static;transform:none;width:auto;box-shadow:none}}@media(min-width:761px){.an-pago:has(.tv-ti){min-height:480px}.an-pago:has(.tv-ti) .tv-borrado{max-height:480px}}.tv-full{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.tv-full b{display:inline;font:700 14px var(--body);color:var(--text)}
 #cla-abas a .ic-cad{fill:none;stroke:currentColor;stroke-width:2}
 /* celular: o nome inteiro no ranking */
 @media(max-width:640px){
@@ -2378,7 +2378,8 @@ body{background:var(--bg)}
 @media(max-width:700px){.pol-t.tbl tbody tr{display:block;padding:14px 16px}.pol-t.tbl tbody tr td,.pol-t.tbl tbody tr+tr td{padding:3px 0;display:block!important;width:auto!important;margin:0!important;text-align:left!important;font-size:14px}.pol-t.tbl tbody tr td:last-child{color:var(--muted);text-align:left!important;justify-self:start}}
 @media(max-width:900px){.m3 li{display:flex;flex-direction:column}}
 @media(min-width:901px){.m3 li{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}}
-.m3{display:block!important;margin:16px 0}#ind-sec>.m3:first-child{margin-top:0}.m3 header{justify-content:space-between}.m3 header>div{display:flex;align-items:center;gap:10px}.m3-n{font:800 16px var(--body);color:var(--muted);white-space:nowrap}.m3-n.g{color:var(--win)}
+.m3{display:block!important;margin:16px 0}#dia-sec[hidden]{display:none}#dia-sec .msg:empty{display:none}.dia{border:1px solid rgba(var(--t-rgb),.3);border-radius:var(--r-lg);background:radial-gradient(70% 90% at 90% 0,rgba(var(--t-rgb),.2),transparent 70%),linear-gradient(0deg,rgba(var(--t-rgb),.05),rgba(var(--t-rgb),.05)),var(--panel);padding:28px 32px}#dia-sec .dia-m,#dia-sec .dia .m3{background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}.dia-m~.m3::before{content:"";display:block;height:1px;background:var(--line);margin:24px 0}.pm-t{grid-template-columns:auto minmax(0,1fr);align-items:center}.pm-t p{grid-column:auto}
+.dia-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:18px 0 0;font:500 16px/1.45 var(--body);color:var(--muted)}.dia-p b{color:var(--text)}.dia-p span{flex:1 1 280px;text-wrap:balance}.dia-p a:not(.btn){color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}.dia-up{padding:16px 20px;background:rgba(var(--t-rgb),.12);border-left:4px solid var(--t);border-radius:var(--r-md)}@media(max-width:760px){.dia{padding:20px 16px}.dia-up{padding:16px}.dia-up .btn{width:100%}.pm-t{grid-template-columns:1fr}.dia-p span{flex-basis:100%}}.m3 header{justify-content:space-between}.m3 header>div{display:flex;align-items:center;gap:10px}.m3-n{font:800 16px var(--body);color:var(--muted);white-space:nowrap}.m3-n.g{color:var(--win)}
 .m3 ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.m3 li{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:20px}
 .m3-t{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px;font:600 15px var(--body);color:var(--muted)}.m3-t em{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--panel2);font-size:14px}
 .m3 li>b{font:800 22px/1.2 var(--disp);margin:10px 0 18px;text-wrap:balance}.m3 li>b b{font:inherit;color:var(--t-text)}.m3-b{height:10px;border-radius:5px;background:var(--line2);overflow:hidden}.m3-b i{display:block;height:100%;background:var(--t);border-radius:5px}
@@ -2793,7 +2794,7 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-weight: 900; font-size: clamp(21px, 5.8vw, 28px)"><span>Grátis</span><i class="risca" aria-hidden="true"></i><span>R$ 0</span></div>
 <h2 style="margin: 40px 0 0; font-weight: 900; font-size: clamp(44px, 8vw, 100px); line-height: 0.96; letter-spacing: -0.03em">Primeiro, você.</h2>
 <div class="tres" style="margin-top: 32px">
-<div><p style="margin: 0; font-size: 22px; line-height: 1.45">As suas notas de mira, utilitária e posicionamento, os seus pontos fortes e as suas conquistas.</p>
+<div><p style="margin: 0; font-size: 22px; line-height: 1.45">As suas notas de mira, utilitária e posicionamento, as suas conquistas e quanto falta para a próxima faixa do&nbsp;Premier.</p>
 <p style="margin: 18px 0 0; font-size: 22px; line-height: 1.45; font-weight: 700">E três missões por dia, conferidas sozinhas quando o jogo&nbsp;acaba.</p>
 <p style="margin: 18px 0 32px; font-size: 22px; line-height: 1.45">Não precisa de time para&nbsp;usar.</p>
 <a class="bt pt" href="#" data-entrar>Entrar com a Steam</a></div>
@@ -2889,7 +2890,7 @@ div:has(>.risca)>span{white-space:nowrap}.risca{flex:1;align-self:center;height:
 <th scope="col" style="width: 16%; text-align: center; border-bottom: 1px solid rgba(255,255,255,.16); background: #f5c928; color: #171620">Full<br><span style="font-weight: 400">R$ 25</span></th>
 </tr></thead>
 <tbody>
-<tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Perfil com notas, pontos fortes e&nbsp;conquistas</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Perfil com notas, conquistas e&nbsp;próxima&nbsp;faixa</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Três missões por&nbsp;dia</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Pódio, Alastro e resenha da&nbsp;season</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.1)">Partidas e&nbsp;mapas</th><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td style="text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,.1); background: #2c2715"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
@@ -3331,24 +3332,7 @@ function conquistasSolo(p){
      :'<span class="cq-trava ii-h" tabindex="0" data-tip="'+esc(dica)+'">'+cad+esc(x.c.t)+'</span>'}).join('')
   +'</div><p class="note" style="margin:12px 0 0">'+(tot?'Cada partida que bate a meta soma uma vez. Toque em cada uma para ver a meta.':'Nenhuma conquista ainda. Cada partida que bate a meta soma uma vez; toque em cada uma para ver a meta.')+'</p></div>';
 }
-/* pontos fortes e pontos a melhorar comparando a pessoa com ela mesma (notas de 0 a 100) */
-var DICA={
- 'Mira':'Faça 10 a 15 minutos de aquecimento antes de jogar (deathmatch ou mapa de mira), pare o boneco antes de atirar (contra-strafe) e atire em rajadas curtas, mirando na altura da cabeça.',
- 'Utilitária':'Aprenda 2 smokes e 1 flash certeiras nos mapas que você mais joga, e evite morrer com granada sobrando, a não ser que seja um round de guardar dinheiro.',
- 'Posicionamento':'Jogue perto de alguém que possa trocar a sua morte e cheque um ângulo por vez, sem se expor a dois de uma vez.',
- 'KAST':'Participe de mais rounds: jogue perto do time para trocar ou ser trocado, ajude com flash para render assistência e evite morrer sozinho sem levar ninguém.'
-};
-/* 21/12 (Juan): Vitórias não entra aqui: vencer depende dos cinco, não é ponto forte nem fraco de uma pessoa */
-function forcasSolo(p){ /* 23/12 (Juan): KAST sai daqui (é porcentagem, não nota). Forte = acima de 50, a média dos jogadores */
- var A=eixos(p).slice(0,3).filter(function(a){return !a[2]}).map(function(a){return {t:a[0],v:Math.round(a[1])}});
- if(A.length<3)return '';
- A.sort(function(a,b){return b.v-a.v});
- var F=A.filter(function(x){return x.v>50}).slice(0,2),W=A.slice(F.length).reverse();
- function li(x,dica){return '<li><div class="pf-l"><span>'+x.t+'</span><b>'+x.v+'</b></div><i class="pf-bar" style="--w:'+x.v+'%"></i>'+(dica?'<p class="pf-d">'+DICA[x.t]+'</p>':'')+'</li>'}
- if(!F.length)return '';
- return '<div class="dr-sec wide"><h4>Pontos fortes</h4><div class="pf pf-solo pf-so1"><div class="f"><ul>'+F.map(function(x){return li(x,0)}).join('')+'</ul></div></div></div>';
-}
-function perfilSecoes(p,solo){
+function perfilSecoes(p,solo,propria){
  var kd=p.mortes?p.abates/p.mortes:null;
  var ach=[];
  if(!solo){
@@ -3360,7 +3344,7 @@ function perfilSecoes(p,solo){
  return '<div class="dr-sec"><h4>Perfil de jogo</h4>'+radar(p,solo)+'<div class="leg"><span><i></i>'+esc(p.apelido)+'</span>'+(grupo?'<span><i class="g"></i>Média do grupo</span>':'')+'</div>'+(solo&&p.nota_partidas?'<p class="note" style="margin:10px 0 0;text-align:center">'+(p.nota_partidas>=30?'As notas são das últimas 30 partidas.':'As notas são das partidas lidas até aqui.')+'</p>':'')+'</div>'
   +'<div class="dr-sec"><h4>Números</h4><div class="kpg"><div class="kb"><b>'+(p.hltv==null?'–':f(p.hltv,2))+'</b><span>'+(eh10(p)?'Rating 1.0 <small class="kb-cal">muda para o 2.0 na próxima partida lida</small>':rot2())+'</span></div><div class="kb"><b>'+(kd==null?'–':f(kd,2))+'</b><span>K/D</span></div></div>'
   +'<div class="kp">'+kp.map(function(x){return '<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('')+'</div></div>'
-  +(solo?forcasSolo(p)+conquistasSolo(p):forcasHtml(p)
+  +(solo?(propria?'<div class="dr-sec wide" id="dia-sec" hidden></div>':'')+conquistasSolo(p):forcasHtml(p)
   +(P.length>=3?'<div class="dr-sec wide"><h4>Conquistas</h4>'+(ach.length?'<div class="ach">'+ach.join('')+'</div>':'<p class="note" style="margin:0">Nenhum título neste período.</p>')+'</div>':''));
 }
 function openProfile(id){
@@ -4124,7 +4108,7 @@ function rotear(manter){
 }
 /* ----- abas do perfil e do time (troca o conteúdo em vez de rolar a página) ----- */
 var PAG=null;
-var ABA_CLA={geral:['painel','fechamento','visao','ranking','conquistas','steam'],partidas:['partidas'],mapas:['mapas'],alastro:['zoeira'],podio:['podio'],pro:['pro']};
+var ABA_CLA={geral:['oferta','painel','fechamento','visao','ranking','conquistas','steam'],partidas:['partidas'],mapas:['mapas'],alastro:['zoeira'],podio:['podio'],pro:['pro']};
 function abasCla(){return proOn()?[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['pro','Analyst',7,1]]:[['geral','Visão geral',1],['partidas','Partidas',6],['mapas','Mapas',2],['podio','Pódio',3],['alastro','Alastro',3]]} /* 21/12 (Juan): Mapas e funções passou para o Pro */
 function navAbas(id,base,lista){return '<nav class="abas fichas" id="'+id+'" aria-label="Seções">'+lista.map(function(a){return '<a href="'+base+'/'+a[0]+'" data-aba="'+a[0]+'"'+(a[3]?' class="f-pro"':'')+'>'+(a[3]?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>':'')+(ABA_CURTA[a[1]]?'<span class="ab-l">'+esc(a[1])+'</span><span class="ab-c" aria-hidden="true">'+esc(ABA_CURTA[a[1]])+'</span>':esc(a[1]))+'</a>'}).join('')+'</nav>'}
 /* 19/12: no celular, nomes curtos para as abas caberem sem cortar o "Alastro" */
@@ -4441,7 +4425,7 @@ function montarPerfil(j,p,propria,grupo){
  var cab=perfilCab(p,pos,tags,temC?'<button class="av-cartao" type="button" data-acao="cartao" title="Baixar cartão para postar" aria-label="Baixar cartão para postar">'+ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')+'</button>':'');CARTAO_P=p;
  setCtx(propria?'Meu perfil':p.apelido);
  var corpo;
- if(p.hltv!=null&&!p.erro)corpo='<div class="me-body">'+perfilSecoes(p,true)+'</div>';
+ if(p.hltv!=null&&!p.erro)corpo='<div class="me-body">'+perfilSecoes(p,true,propria)+'</div>';
  else if(p.so_steam){
   var st=p.steam||{},c=st.carreira,k=[];
   if(st.horas_cs2!=null)k.push('<div><b>'+f(st.horas_cs2,0)+' h</b><span>de CS2</span></div>');
@@ -4509,7 +4493,8 @@ function mostrarLigar(){
   if(r.ok&&r.j.partidas>0&&ROTA.t==='jogador'){
    /* os números chegaram: quem está no meio de marcar as funções termina e salva primeiro */
    var ed=ABA_ATUAL==='funcoes'&&FF&&!!(FF.tr||FF.conf.length||FF.evit.length||Object.keys(FF.ct).length>1);
-   if(!ed){if(!MEXEU&&!VZ_R){VZ_R=1;limparGuardado();refazerTela();return}avisoNovo('#/jogador/'+ROTA.id)}
+   /* sem nada a perder na tela (funções salvas ou outra aba), abre direto em Meu desempenho; com o formulário aberto ou uma janela por cima, só avisa */
+   if(!ed){if(!VZ_R&&!(ABA_ATUAL==='funcoes'&&FF)&&!document.body.classList.contains('lock')){VZ_R=1;limparGuardado();window.scrollTo(0,0);history.replaceState(null,'','#/jogador/'+ROTA.id);refazerTela();return}avisoNovo('#/jogador/'+ROTA.id)}
   }
   var x=vazioTxt(r.ok?r.j:null),on=r.ok&&r.j.ativa;
   /* 28/12 (Juan): enquanto as partidas não chegam, a aba Minhas funções brilha até a pessoa preencher */
@@ -4576,7 +4561,7 @@ function telaCla(slug,meu){
   if(slug===CLA_PADRAO)avisoLigar='<div class="aviso-ligar aviso-ex"><div><b>Time de exemplo.</b><p>Pessoas e números inventados, só para você ver como o Ranko funciona. Os times de verdade só aparecem para quem é do time. Clique em alguém do ranking para ver um perfil de exemplo.</p></div>'+(SES?'':loginBtn('Entrar e criar o meu'))+'</div>';
   setTimeout(mostrarLigar,0);view(avisoLigar+avisoPlano(r.j,manda,dono)+cartaoConvite(c,manda)+'<div class="cla-pg"><div class="cla-topo">'+bar+'<div class="abas-linha">'+navAbas('cla-abas','#/time/'+encodeURIComponent(c.slug),abasCla())+'<div class="per per-abas" id="per" role="group" aria-label="Período do ranking"></div></div></div><div class="cla-folha">'+CLA_TPL+'</div></div>');posPer();
   var psec=el('partidas');if(psec)psec.insertAdjacentHTML('beforebegin','<section id="mapas"></section>');
-  var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML);pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section><section id="visao" class="vg"></section>');var fcs=faixaCampeaoSeason(r.j);if(fcs)pnl.insertAdjacentHTML('beforebegin',fcs)}
+  var pnl=el('painel');if(pnl){pnl.insertAdjacentHTML('beforebegin',PRO_HTML+'<section id="oferta"></section>');pnl.insertAdjacentHTML('afterend','<section id="fechamento"></section><section id="visao" class="vg"></section>');var fcs=faixaCampeaoSeason(r.j);if(fcs)pnl.insertAdjacentHTML('beforebegin',fcs)}
   aplicarModoTime();
   PAG={t:'cla',id:ROTA.id};mostrarAba(ROTA.id2);
   document.title=c.nome+' — Ranko';
@@ -4851,6 +4836,7 @@ function vgProHTML(P,VS,VA){
   +'<div class="vg-vista" role="tabpanel">'+(v==='padroes'?vgPadroesHTML(P,VS):v==='mapas'?vgMapasHTML(P,VS):vgRoundsHTML(P,VS,VA))+'</div>';
 }
 function desenharVG(){
+ desenharOferta();
  var box=el('visao');if(!box)return;
  if(!PT){box.innerHTML='<div class="vg-box vg-vazio">'+(PT_ERRO?'Não consegui carregar as partidas do time agora. Atualize a página daqui a pouco.':'Carregando as partidas do time…')+'</div>';return}
  var P=vgPeriodo(),L=vgNoPeriodo(PT.L,P.ini,P.fim);
@@ -4865,7 +4851,6 @@ function desenharVG(){
    if(P.k==='season'){var SS=VS.slice().sort(function(a,b){return b.t-a.t});VS=SS.slice(0,20);VA=SS.length>20?SS.slice(20,40):null}
    if(!VS.length)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="vg-box vg-vazio">Nenhuma partida analisada '+P.nesta+' ainda. A análise aparece a partir da primeira partida do time analisada no período.</div></div>';
    else h+='<div class="vg-bl">'+vgProHTML(P,VS,VA&&VA.length?VA:null)+'</div>'}
-  else if(ANL&&ANL.pro===false)h+='<div class="vg-bl">'+vgCab('Análise '+P.de,'',true)+'<div class="tv-faixa">'+cartaoTrava('Veja por que o time ganha ou perde rounds',['Rounds vencidos por tipo de compra: pistol, armado, forçado e eco','Os erros que mais se repetem de uma partida para outra','O desempenho em cada mapa, de TR e de CT'],'Time','R$ 20/mês')+'</div></div>';
  }
  if(proOn())h+=partidasH;
  box.innerHTML=h;
@@ -5253,7 +5238,7 @@ function desenharAnalise(){
   box.innerHTML=h+'<h3>Análise do time</h3><p>Entre com a sua conta Steam e participe do time para ver a análise.</p></article>';return}
  if(!ANL.pro){
   box.innerHTML='<div class="tv-sec tv-ana"><div class="tv-borrado" aria-hidden="true">'+painelAnalyst(panoramaDe(amostraAnalyst()),amostraAnalyst(),'')+'</div>'
-   +cartaoTrava('O Ranko Analyst faz parte do Ranko Time',['Onde o time perde rounds, do maior problema para o menor','Rounds vencidos de TR e de CT, partida a partida','First kills, trades e vantagens desperdiçadas','O que cada jogador está trazendo para o time'],'Time','R$ 20/mês')+'</div>';return}
+   +cartaoTrava('Assine para ligar o Ranko Analyst',['Onde o time perde rounds, do maior problema para o menor','Rounds vencidos de TR e de CT, partida a partida','First kills, trades e vantagens desperdiçadas','O que cada jogador está trazendo para o time'],'Time','R$ 20/mês')+'</div>';return}
  var per=vgPeriodo(),VS=vgNoPeriodo(ANL.partidas,per.ini,per.fim).sort(function(a,b){return b.t-a.t});
  if(per.k==='season')VS=VS.slice(0,20); /* na season, as 20 mais recentes: a mesma base da Visão geral */
  if(!VS.length){box.innerHTML='<div class="vazio">Nenhuma partida do time analisada '+per.nesta+' ainda. A análise aparece a partir da primeira partida com 3 ou mais do time juntos.</div>';return}
@@ -5927,7 +5912,7 @@ document.addEventListener('click',function(e){
  var ac=b.getAttribute('data-acao');
  if(ac.indexOf('as-')===0){if(ac==='as-membros'){abrirOpcoes('membros');return}if(ac==='as-fechar'){fecharTudo();return}asAcao(ac,b);return}
  if(ac==='assinar'&&ME&&ME.cobranca){location.hash='#/assinar/'+b.getAttribute('data-p');return}
- if(ac==='assinar'){var ms=b.parentNode.querySelector('.tv-msg');if(ms)ms.removeAttribute('hidden');return} /* 21/12: enquanto a cobrança não existe */
+ if(ac==='assinar'){var ms=b.closest('.tv-card').querySelector('.tv-msg');if(ms)ms.removeAttribute('hidden');return} /* 21/12: enquanto a cobrança não existe */
  if(ac==='mp-aba'){mpAba(b.getAttribute('data-v'),true);return}
  if(ac==='mn-aba'){mnAba(b.getAttribute('data-v'));return}
  if(ac==='mn-pos'){try{localStorage.setItem('ranko_pos_'+b.getAttribute('data-p'),b.getAttribute('data-v'))}catch(e){}if(MN&&MN.m&&el('mn-q')){el('mn-q').outerHTML=mnPergunta(MN.m,MN.id);var nb=document.querySelector('#mn-q [data-v='+b.getAttribute('data-v')+']');if(nb)nb.focus()}return}
@@ -6324,7 +6309,7 @@ function indAmostra(){return '<div class="tv-ind-am"><div><small>Meta</small><b>
  +'<ol><li><b>Aquecimento</b> 10 min de deathmatch</li><li><b>Mira</b> 10 min de mapa de spray</li><li><b>Utilitária</b> 15 min de smokes e flashes da Mirage</li><li><b>Jogar</b> 1 partida de Premier com foco em trade</li></ol></div>'}
 /* 21/12: a aba Plano individual fica apagada para quem não assina */
 function marcarAbaPlano(){var a=document.querySelector('#me-abas a[data-aba="plano"]');if(!a||a._tv)return;a._tv=1;
- var f=function(d){if(d&&!d.pro&&!d.missoes){a.classList.add('aba-trava');a.insertAdjacentHTML('afterbegin',CADEADO)}};
+ var f=function(d){if(d&&!d.pro){a.classList.add('aba-trava');a.insertAdjacentHTML('afterbegin',CADEADO)}};
  if(IND.dados)f(IND.dados);else chamar('GET','/eu/individual',undefined,true).then(function(r){if(r.ok){IND.dados=IND.dados||r.j;f(r.j)}})}
 /* 23/12 (Juan): plano individual refeito. Caminho até a meta, três missões por dia (o Ranko confere pela demo), a sessão do dia e o mapa da semana. */
 var PL_CK='<svg viewBox="0 0 24 24" class="pk" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',PL_DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -6404,7 +6389,7 @@ function indResumo(d){
     +'<p><b>Faltam '+rtNum(falta)+(falta===1?' ponto':' pontos')+' para o '+px[0]+'</b>'+(nv?'<span>'+(nv===1?'Uma vitória sua costuma render '+rtNum(pl.ganho)+'.':'Cerca de '+nv+' vitórias a mais que derrotas')+'</span>':'')+'</p></div>'+(longe?'<div class="pm-g">'+bl('A sua meta',p.alvo)+'</div>':'')+'</section>'}
  }else if(rt.atual!=null)h+='<section class="pl-meta pl-so" style="--c0:'+RT_F[indFaixa(rt.atual)][2]+';--c1:'+RT_F[indFaixa(rt.atual)][2]+'"><div class="pl-m1"><span>Você está em</span>'+selo(rt.atual,1)+'</div><p>'+(ro.pretensao==='divertir'?'O seu plano é se divertir: pouco treino e três missões por dia.':'O seu plano é jogar melhor: foco no que mais te segura.')+'</p></section>';
  else h+='<section class="pl-c pl-so"><p>O seu Premier Rating ainda não apareceu. Ele vem depois de 10 vitórias no Premier.</p>'+amizadeAviso(d,'8px 0 0')+'</section>';
- h+=plMissoes(pl.missoes,true)+plSessao(d,ro,pl)+plAvalia(pl.treino);
+ h+=plSessao(d,ro,pl)+plAvalia(pl.treino);
  if(pl.onde)h+='<div class="pl-1">'+plOnde(pl.onde,pl.falta_onde)+'</div>';
  /* notas e mapa */
  var N=pl.notas,mp=pl.mapa;
@@ -6451,12 +6436,13 @@ function indSalvar(b){
 }
 function indMarcar(marca,i,on,foco,de){
  chamar('POST','/eu/individual/marca',{marca:marca,i:i,on:on,de:de},true).then(function(r){
-  if(r.ok){IND.dados=r.j;indDesenhar();var n=foco&&document.querySelector('#ind-sec '+foco);if(n)n.focus({preventScroll:true})}
-  else{indDesenhar();dizer('msg-ind',r.j.erro||'Não consegui guardar agora. Tente de novo.',false)}});
+  if(r.ok){IND.dados=r.j;indDesenhar();var n=foco&&document.querySelector((marca==='missao'?'#dia-sec ':'#ind-sec ')+foco);if(n)n.focus({preventScroll:true})}
+  else{indDesenhar();dizer(marca==='missao'?'msg-dia':'msg-ind',r.j.erro||'Não consegui guardar agora. Tente de novo.',false)}});
 }
 function indAcao(ac,b){
  var v=b.getAttribute('data-v'),sel='[data-acao='+ac+'][data-v="'+v+'"]';
  if(ac==='ind-salvar'){indSalvar(b);return}
+ if(ac==='ind-meta'){IND.edit=true;IND.f=null;indDesenhar();return} /* o link leva para a aba do plano, já no formulário */
  if(ac==='ind-editar'||ac==='ind-cancelar'){IND.edit=(ac==='ind-editar');IND.f=null;indDesenhar();return}
  if(ac==='ind-op'){var g=b.getAttribute('data-g'),F=IND.f;if(!F)return;
   if(g==='quais'){var n=Number(v),k=F.quais.indexOf(n);if(k>-1)F.quais.splice(k,1);else F.quais.push(n);F.quais.sort()}
@@ -6465,11 +6451,29 @@ function indAcao(ac,b){
   indDesenhar();var nb=document.querySelector('#ind-sec [data-g='+g+'][data-v="'+v+'"]');if(nb)nb.focus({preventScroll:true});return}
  var on=b.getAttribute('aria-pressed')!=='true';
  if(ac==='ind-dia'||ac==='ind-treino'||ac==='ind-pov'){b.setAttribute('aria-pressed',String(on));b.innerHTML=on?PL_CK:'';b.closest('li').classList.toggle('ok',on);indMarcar(ac==='ind-dia'?'dia':ac==='ind-pov'?'pov':'treino',ac==='ind-dia'?Number(v):v,on,sel);return}
- if(ac==='ind-trocar'){[].forEach.call(b.parentNode.children,function(x){x.disabled=true});indMarcar('missao',v,true,'.m3 h3',b.getAttribute('data-de'));return}
+ if(ac==='ind-trocar'){[].forEach.call(b.parentNode.children,function(x){x.disabled=true});indMarcar('missao',v,true,'.m3-tr summary',b.getAttribute('data-de'));return}
+}
+/* 28/12 (Juan): a próxima faixa é automática e grátis (só o Premier Rating, sem escolher nada); quem assina o Up vê também a meta que escolheu */
+function proximaFaixa(r,d){
+ var pf=d.perfil,ro=d.rotina,alvo=d.pro&&pf&&ro&&ro.pretensao==='rank'?pf.alvo:0,pl='#/jogador/'+esc((SES&&SES.sid)||ROTA.id)+'/plano';
+ var ia=indFaixa(r),px=IND_FAIXAS[ia+1],F0=RT_F[ia],F1=RT_F[ia+1]||F0,bl=function(t,v){return '<div class="pm-x"><span>'+t+'</span>'+selo(v,1)+'</div>'},h;
+ if(px){var ini=IND_FAIXAS[ia][1],x=Math.max(2,Math.min(100,(r-ini)/(px[1]-ini)*100)),falta=px[1]-r;
+  h='<div class="pm dia-m" style="--c0:'+F0[2]+';--c1:'+F1[2]+'"><div class="pm-a">'+bl('Você está em',r)+'<div class="pm-b" role="img" aria-label="'+Math.round(x)+'% do caminho até '+rtNum(px[1])+'"><i style="width:'+x.toFixed(1)+'%"></i></div>'+bl(alvo===px[1]?'A sua meta':'Próxima parada',px[1])
+   +'<p><b>'+(falta===1?'Falta 1 ponto':'Faltam '+rtNum(falta)+' pontos')+' para o '+px[0]+'</b>'+(alvo&&r>=alvo?'<span>Você já passou da sua meta de '+rtNum(alvo)+'</span>':'')+'</p></div>'+(alvo>px[1]?'<div class="pm-g">'+bl('A sua meta',alvo)+'</div>':'')+'</div>'}
+ else h='<div class="pm dia-m" style="--c0:'+F0[2]+';--c1:'+F0[2]+'"><div class="pm-a pm-t">'+bl('Você está em',r)+'<p><b>Você chegou ao '+IND_FAIXAS[ia][0]+', a última faixa do Premier.</b></p></div></div>';
+ if(!px&&d.pro)return h;
+ return h+(d.pro?'<p class="dia-p">'+(alvo?'<a href="'+pl+'" data-acao="ind-meta">Mudar a minha meta</a>':'<span>Escolha até onde você quer chegar e receba o treino para isso.</span><a href="'+pl+'">Personalizar a minha meta</a>')+'</p>'
+  :'<p class="dia-p dia-up"><span>'+(px?'<b>Quer personalizar a sua meta?</b> Com o Ranko Up você escolhe até onde quer chegar e recebe o treino para isso.':'<b>Quer continuar subindo?</b> Com o Ranko Up você recebe um treino montado para o seu jogo.')+'</span><a class="btn y sm" href="#/assinar/Up">Assinar o Ranko Up</a></p>');
+}
+function diaDesenhar(){
+ var b=el('dia-sec'),d=IND.dados;if(!b||!d)return;
+ var r=d.rating&&d.rating.atual>0?d.rating.atual:(CARTAO_P&&CARTAO_P.rating)||0,m=plMissoes(d.pro?d.plano&&d.plano.missoes:d.missoes,!!d.pro),g=r>0?proximaFaixa(r,d):'';
+ b.hidden=!(m||g);b.innerHTML=(m||g)?'<div class="dia">'+g+m+'</div><p class="msg" id="msg-dia" role="status"></p>':'';
 }
 function indDesenhar(){
+ diaDesenhar();
  var box=el('ind-sec'),d=IND.dados;if(!box||!d)return;
- if(!d.pro){var mg=plMissoes(d.missoes,false);box.innerHTML=(mg?mg+'<h4 class="pl-gr">Plano individual</h4>':'<h4>Plano individual</h4>')+'<div class="tv-sec tv-ind"><div class="tv-borrado" aria-hidden="true">'+indAmostra()+'</div>'+cartaoTrava('Assine o Ranko Up para ter a sua meta e a sua rotina de treino',['O caminho do seu Premier Rating até a sua meta','Trocar as missões do dia pelas que você quiser','A cada 7 dias, se o treino melhorou a sua mira','A sessão do dia, pelo tempo que você tem','O mapa da semana e a análise individual de cada partida'],'Up','R$ 15/mês')+'</div>';return} /* 21/12: aba bloqueada com prévia */
+ if(!d.pro){box.innerHTML='<h4>Plano individual</h4><div class="tv-sec tv-ind"><div class="tv-borrado" aria-hidden="true">'+indAmostra()+'</div>'+cartaoTrava('Assine o Ranko Up para ter a sua meta e a sua rotina de treino',['Escolher até onde você quer chegar no Premier Rating','Trocar as missões do dia pelas que você quiser','A cada 7 dias, se o treino melhorou a sua mira','A sessão do dia, pelo tempo que você tem','O mapa da semana e a análise individual de cada partida'],'Up','R$ 15/mês')+'</div>';return} /* 21/12: aba bloqueada com prévia */
  if(d.perfil&&d.rotina&&!IND.edit)box.innerHTML=indResumo(d);
  else box.innerHTML=indForm(d);
 }
@@ -6539,7 +6543,19 @@ function ratingSomas(m){
 var AMOSTRA_AN={"t":1798005600000,"mapa":"de_anubis","n":19,"placar":{"nos":13,"eles":6},"venceu":true,"coletivo":{"nos":{"aberturas_positivas":11,"aberturas_negativas":8,"venceu_apos_abertura_positiva":0,"venceu_apos_abertura_negativa":0,"mortes_tradaveis":53,"mortes_sem_trade":38,"mortes_trocadas":15,"vantagens_desperdicadas":0,"clutches":2,"clutches_ganhos":1},"eles":{"aberturas_positivas":8,"aberturas_negativas":11,"mortes_tradaveis":53,"mortes_trocadas":16,"mortes_sem_trade":38}},"lados":{"T":{"g":8,"n":12},"CT":{"g":5,"n":7}},"pistolas":{"g":1,"n":2},"jogadores":[],"rounds":[{"n":1,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"pistola","eles":"pistola"},"pi":true,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":2,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":3,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"forcado"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":4,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"meia","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":5,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"eco","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":6,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"eco","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":7,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":8,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"forcado"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":9,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":10,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":11,"v":"nos","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":12,"v":"eles","l":{"nos":"T","eles":"CT"},"c":{"nos":"full","eles":"heroi"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":13,"v":"eles","l":{"nos":"CT","eles":"T"},"c":{"nos":"pistola","eles":"pistola"},"pi":true,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":14,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"forcado","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":15,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"full","eles":"full"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":16,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"full","eles":"meia"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":17,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"meia","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]},{"n":18,"v":"eles","l":{"nos":"CT","eles":"T"},"c":{"nos":"meia","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"eles","k":null,"v":null},"cl":[],"semTrade":[]},{"n":19,"v":"nos","l":{"nos":"CT","eles":"T"},"c":{"nos":"eco","eles":"eco"},"pi":false,"pl":0,"dp":null,"ab":{"por":"nos","k":null,"v":null},"cl":[],"semTrade":[]}],"erros":[{"id":"trade","titulo":"Falta de trade","peso":0.4339622641509433,"texto":"38 de 53 mortes ficaram sem troca."}],"relatorio":[]};
 var CADEADO='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg>';
 /* 21/12 (Juan): planos Ranko Up (individual, R$ 15), Ranko Time (R$ 20) e Ranko Full (os dois, R$ 25) */
-function cartaoTrava(tit,itens,plano,preco){return '<div class="tv-card"><span class="tv-k">'+CADEADO+'<span>Ranko '+plano+', '+preco+'</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button" class="btn y sm tv-bt" data-acao="assinar" data-p="'+plano+'">Assinar o Ranko '+plano+'</button><small class="tv-msg" role="status" hidden>As assinaturas abrem no lançamento do Ranko, em 11/01. Até lá, nada é cobrado.</small><p class="tv-full"><b>Ranko Full, R$ 25/mês:</b> o Ranko Up e o Ranko Time juntos.</p></div>'}
+/* 28/12 (Juan): a oferta do time mostra os dois planos que ligam o Pro. O Ranko Time só pode ser assinado por dono ou administrador (o servidor recusa os outros), e o Full de quem não administra não liga o time: por isso o membro vê a quem pedir */
+function opPlano(p,preco,txt,cls){return '<div class="tv-op"><b>Ranko '+p+'</b><span class="tv-pr">R$ '+preco+' <small>por mês</small></span><p>'+txt+'</p><button type="button" class="btn '+cls+' sm" data-acao="assinar" data-p="'+p+'">Assinar o Ranko '+p+'</button></div>'}
+function donoDoTime(){var c=CLA_ATUAL&&CLA_ATUAL.cla;if(!c||!ME||!ME.cla||ME.cla.slug!==c.slug)return '';var m=(CLA_ATUAL.membros||[]).filter(function(x){return x.steam64===c.dono})[0],n=m&&(m.apelido||m.nome||(m.dados&&m.dados.apelido));return n?String(n):''}
+function ofertaTime(tit,itens){
+ var manda=mandaNoTime(),n=donoDoTime();if(!manda)tit=tit.replace('Assine para ver','Veja').replace('Assine para ligar o Ranko Analyst','O Ranko Analyst faz parte do Pro do time');
+ return '<div class="tv-card tv-ti"><span class="tv-k">'+CADEADO+'<span>Faz parte do Pro do time</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
+  +(manda?'<p class="tv-q">Você assina uma vez, e vale para todos do time.</p><div class="tv-ops">'+opPlano('Time',20,'O Pro do time inteiro.','g')+opPlano('Full',25,'O Pro do time inteiro e o Ranko Up para você.','y')+'</div>'
+   :'<p class="tv-q"><b>Quem liga o Pro é o dono ou um administrador.</b> '+(n?'Peça para '+esc(n)+' assinar':'Peça para um deles assinar')+' o Ranko Time ou o Ranko Full: vale para todos do time, inclusive você.</p>'+(ME&&ME.temas?'':'<div class="tv-ops tv-o1">'+opPlano('Up',15,'Só para você: a análise individual de cada partida, a sua meta e o seu treino.','y')+'</div>'))
+  +'<small class="tv-msg" role="status" hidden>As assinaturas abrem no lançamento do Ranko, em 11/01. Até lá, nada é cobrado.</small></div>'}
+function desenharOferta(){
+ var b=el('oferta');if(!b)return;var on=proOn()&&!!ANL&&ANL.pro===false;
+ b.classList.toggle('of-on',on);b.innerHTML=on?'<div class="tv-faixa">'+ofertaTime('Assine para ver por que o time ganha ou perde rounds',['Rounds vencidos por tipo de compra: pistol, armado, forçado e eco','Os erros que mais se repetem de uma partida para outra','O desempenho em cada mapa, de TR e de CT','A análise de cada partida do time'])+'</div>':''}
+function cartaoTrava(tit,itens,plano,preco){if(plano==='Time')return ofertaTime(tit,itens);return '<div class="tv-card"><span class="tv-k">'+CADEADO+'<span>Ranko '+plano+', '+preco+'</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button" class="btn y sm tv-bt" data-acao="assinar" data-p="'+plano+'">Assinar o Ranko '+plano+'</button><small class="tv-msg" role="status" hidden>As assinaturas abrem no lançamento do Ranko, em 11/01. Até lá, nada é cobrado.</small><p class="tv-full"><b>Ranko Full, R$ 25/mês:</b> o Ranko Up e o Ranko Time juntos.</p></div>'}
 /* 23/12 (Juan): a aba paga avisa antes do clique */
 function marcarAbasPagas(){var t=!!(ANL&&ANL.pro===false&&!ANL.exemplo);[].forEach.call(document.querySelectorAll('#cla-abas a[data-aba=pro]'),function(a){var c=a.querySelector('.ic-cad');if(t&&!c){a.insertAdjacentHTML('afterbegin',CADEADO.replace('class="ic"','class="ic ic-cad"'));a.title='Faz parte do Ranko Time'}else if(!t&&c){c.remove();a.removeAttribute('title')}})}
 /* 23/12 (Juan): Mapas é de todo mundo, com ou sem plano (o "Mapa a mapa" da análise continua pago).
