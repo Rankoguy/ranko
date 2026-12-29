@@ -62,7 +62,10 @@ async function proximoCodigo(f, conhecido) {
   return !n || n === 'n/a' ? { fim: true } : { codigo: n };
 }
 // número da partida dentro do código. Código estragado devolve null, em vez de derrubar o robô para todo mundo
-const idDe = (codigo) => { try { return String(decodeMatchShareCode(codigo).matchId); } catch { return null; } };
+// o código também não pode carregar um número maior que o de uma partida de verdade (seria um segundo nome para a mesma partida)
+const LETRAS = 'ABCDEFGHJKLMNOPQRSTUVWXYZabcdefhijkmnopqrstuvwxyz23456789';
+const cabe = (codigo) => { let n = 0n; for (const c of [...codigo.replace(/CSGO|-/g, '')].reverse()) { const i = LETRAS.indexOf(c); if (i < 0) return false; n = n * 57n + BigInt(i); } return n < 1n << 144n; };
+const idDe = (codigo) => { try { return cabe(codigo) ? String(decodeMatchShareCode(codigo).matchId) : null; } catch { return null; } };
 const pessoas = []; // { f, ini, fila:[codigo...], erro }  ini = a partida do código colado, enquanto não entra
 async function buscarFila(f) {
   const p = { f, ini: null, fila: [], erro: null };
@@ -79,6 +82,7 @@ async function buscarFila(f) {
       if (x.fim || !idDe(x.codigo)) break;
       p.fila.push(x.codigo); atual = x.codigo;
     }
+    if (p.erro) p.ini = null; // a Steam recusou o código da pessoa: não lê a partida colada
   } catch (e) { p.erro = 'Não deu para consultar a Steam agora.'; log('aviso:', e.message); }
   return p;
 }
@@ -88,6 +92,8 @@ async function buscarFila(f) {
   await Promise.all(Array.from({ length: 5 }, async () => { while (i < fontes.length) { const k = i++; resp[k] = await buscarFila(fontes[k]); } }));
   pessoas.push(...resp);
 }
+// todos recusados de uma vez: o defeito é da chave do Ranko, não do código de cada pessoa. Não avisa ninguém e termina com erro
+if (pessoas.length >= 3 && pessoas.every((p) => /recusado/.test(p.erro || ''))) { console.error('A Steam recusou a chave do Ranko (STEAM_API_KEY). Nada foi alterado.'); process.exit(1); }
 const total = pessoas.reduce((a, p) => a + p.fila.length + (p.ini ? 1 : 0), 0);
 log(`Partidas novas encontradas: ${total}`);
 
@@ -106,8 +112,11 @@ const porPartida = new Map(); // matchId -> { codigo, donos: [[steam64, posiçã
 for (const p of pessoas) [p.ini, ...p.fila].forEach((codigo, k) => {
   if (!codigo) return;
   const id = idDe(codigo), i = k - 1; // a partida do código colado fica na posição -1, a mais antiga
-  if (!porPartida.has(id)) porPartida.set(id, { id, codigo, donos: [] });
-  porPartida.get(id).donos.push([p.f.steam64, i]);
+  if (!porPartida.has(id)) porPartida.set(id, { id, codigo, codigos: [], donos: [] });
+  const pt = porPartida.get(id);
+  // o mesmo jogo pode vir com códigos diferentes: os que a Steam entregou vêm antes dos colados à mão
+  if (!pt.codigos.includes(codigo)) i >= 0 ? pt.codigos.unshift(codigo) : pt.codigos.push(codigo);
+  pt.donos.push([p.f.steam64, i]);
 });
 
 // 3) login da conta-robô
@@ -148,15 +157,17 @@ function rankingsDaPartida(m) {
 // só baixa de endereços da Valve/Steam (a mesma regra da leitura normal)
 const DEMO_HOST = (u) => /^https?:\/\/[a-z0-9.-]+\.(valve\.net|steamcontent\.com|steamserver\.net|steamcdn-a\.akamaihd\.net)\//i.test(u);
 let esperandoValve = 0; // pedidos de endereço em aberto
+let valveRespondeu = 0; // respostas recebidas: com a Valve muda, nenhuma partida é dada como expirada
+csgo.on('disconnectedFromGC', () => { valveRespondeu = 0; });
 function urlDaDemo(codigo, id, prazo = 45000) {
   let solta = () => {};
   esperandoValve++;
   return comTempo(new Promise((res) => {
     const aoReceber = (matches) => {
       const L = matches || [];
-      // com vários pedidos ao mesmo tempo, a resposta tem que ser desta partida
-      let m = L.find((x) => String(x.matchid) === id);
-      if (!m && esperandoValve === 1 && L[0] && !porPartida.has(String(L[0].matchid))) m = L[0];
+      if (L.length) valveRespondeu++;
+      // a resposta tem que ser desta partida, sempre
+      const m = L.find((x) => String(x.matchid) === id);
       const url = acharUrlDemo(m);
       if (url) res({ url, horario: Number(m.matchtime) ? Number(m.matchtime) * 1000 : Date.now(), rkGC: rankingsDaPartida(m) });
     };
@@ -236,7 +247,11 @@ async function cuidar(pt, n) {
   const t0 = Date.now();
   let horario = 0;
   try {
-    const dados = await urlDaDemo(pt.codigo, pt.id);
+    let dados = null;
+    for (const [k, c] of pt.codigos.slice(0, 3).entries()) {
+      try { dados = await urlDaDemo(c, pt.id, k ? 15000 : 45000); pt.codigo = c; break; }
+      catch (e) { if (k + 1 >= Math.min(3, pt.codigos.length)) throw e; }
+    }
     horario = dados.horario;
     const tEnd = Date.now() - t0;
     const r = await lerEmProcesso(pt, n, dados);
@@ -248,7 +263,7 @@ async function cuidar(pt, n) {
   } catch (e) {
     const msg = String((e && e.message) || e), semDemo = msg === 'DEMO_INDISPONIVEL' || msg === 'SEM_RESPOSTA';
     // sem demo: se a partida é recente, a Valve pode estar atrasada. Sem resposta e sem data, vale para a última partida da pessoa.
-    const recente = horario ? Date.now() - horario < ATRASO_VALVE_MS : vez(pt) === 0;
+    const recente = horario ? Date.now() - horario < ATRASO_VALVE_MS : vez(pt) === 0 || !valveRespondeu;
     ruins.set(pt.id, semDemo && !recente ? 'indisponivel' : 'falha');
     // o motivo vai para o log sem endereços nem números longos (códigos e ids), que o log é público
     const motivo = msg.replace(/https?:\/\/\S+/g, '[endereço]').replace(/\d{9,}/g, '#').replace(/\s+/g, ' ').slice(0, 110);
@@ -289,7 +304,7 @@ try {
     const rel = Number((steam.myFriends || {})[f.steam64] || 0);
     if (rel === REL.Friend) estados[f.steam64] = 'amigo';
     else if (rel === REL.RequestInitiator) estados[f.steam64] = 'convidado';
-    else if (rel === REL.None && convites < 5 && !semConvite) {
+    else if (rel === REL.None && conhecidos.has(String(f.steam64)) && convites < 5 && !semConvite) {
       try { await steam.addFriend(f.steam64); convites++; estados[f.steam64] = 'convidado'; await espera(1500); }
       catch (e) {
         const msg = String((e && e.message) || e);
@@ -387,6 +402,7 @@ try {
       ok++;
     } catch (e) {
       const m = String((e && e.message) || e);
+      if (m === 'SEM_RESPOSTA') { log('  (a Valve não respondeu: a releitura para aqui, sem contar tentativa)'); break; }
       if (m === 'DEMO_INDISPONIVEL') {
         envio.sem.push(String(x.partida)); sem++;
         // partida com mais de 5 dias e sem demo não volta: conta como definitiva, para não perguntar de novo (2 + 1 = 3 tentativas)
