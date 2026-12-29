@@ -3515,13 +3515,15 @@ var PER=null,DISP={semana:false,mes:false,geral:true},LASTD=null,IC0=[NAV[0],NAV
  try{
   var h=location.hash;
   if(h.indexOf('#token=')===0){
-   localStorage.setItem('painel_token',h.slice(7));
+   /* 29/12: o número sorteado antes de sair tem que voltar igual. Link pronto de outra pessoa não troca a conta */
+   var pt=h.slice(7).split('&n='),ida=localStorage.getItem('painel_ida');localStorage.removeItem('painel_ida');
+   if(ida&&pt[1]===ida)localStorage.setItem('painel_token',pt[0]);else ERRO_LOGIN='link';
    var v=localStorage.getItem('painel_volta');localStorage.removeItem('painel_volta');
    history.replaceState(null,'',location.pathname+location.search+(v&&v.indexOf('#/')===0?v:''));
   }else if(h.indexOf('#erro=')===0){ERRO_LOGIN=h.slice(6);history.replaceState(null,'',location.pathname+location.search)}
   var t=localStorage.getItem('painel_token');
   if(t){var b=JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));
-   if(b.exp>Date.now()/1000)SES={sid:String(b.sid),token:t};else localStorage.removeItem('painel_token')}
+   if(b.exp>Date.now()/1000){SES={sid:String(b.sid),token:t};if(ERRO_LOGIN==='link')ERRO_LOGIN=''}else localStorage.removeItem('painel_token')}
  }catch(e){}
 })();
 
@@ -3764,6 +3766,7 @@ function telaPrivacidade(){
  +'<section id="pol-cookies"><h2>Cookies e armazenamento no navegador</h2><p>O Ranko <b>não usa cookies</b> e não tem nenhum rastreador ou ferramenta de análise de visitas. O site guarda poucas coisas no próprio navegador (armazenamento local), todas necessárias para ele funcionar ou para lembrar as suas escolhas:</p>'
  +'<div class="tbl pol-t"><table><thead><tr><th>Nome</th><th>Para quê</th><th>Por quanto tempo</th></tr></thead><tbody>'
  +linha(['painel_token','Manter você conectado depois do login','30 dias, ou até você clicar em Sair'])
+ +linha(['painel_ida','Conferir que o login começou neste navegador, para ninguém trocar a sua conta com um link','Apagado logo depois do login'])
  +linha(['painel_volta','Voltar para a página em que você estava depois do login','Apagado logo depois do login'])
  +linha(['painel_modo','Lembrar se você prefere o modo claro ou escuro','Até você limpar os dados do navegador'])
  +linha(['painel_time','Lembrar qual é o seu time, para a página abrir mais rápido','Até você sair da conta'])
@@ -3861,7 +3864,8 @@ function chamarRede(m,c,corpo,auth){
   return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,status:r.status,j:j}})
  }).catch(function(){return{ok:false,status:0,j:{erro:'Não consegui falar com o servidor. Tente de novo.'}}});
 }
-function loginHref(){return WORKER+'/login?r='+encodeURIComponent(SITE)}
+function loginHref(){var n='';try{n=localStorage.getItem('painel_ida')||'';if(!/^[a-f0-9]{32}$/.test(n)){n=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return('0'+x.toString(16)).slice(-2)}).join('');localStorage.setItem('painel_ida',n)}}catch(e){}
+ return WORKER+'/login?r='+encodeURIComponent(SITE)+(n?'&n='+n:'')}
 function sairConta(){limparGuardado();try{localStorage.removeItem('painel_token');localStorage.removeItem('painel_time')}catch(e){}SES=null;ME=null;location.hash='#/';location.reload()}
 function iniciais(n){var w=String(n||'?').trim().split(/\s+/);return (w[0].charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()}
 /* 23/12 (Juan): foto do time maior, e quem clica vê ela aberta */
@@ -4374,7 +4378,7 @@ function telaHome(){
  r.innerHTML='';r.appendChild(el('ld-t').content.cloneNode(true));
  [].forEach.call(r.querySelectorAll('[data-entrar],[data-plano]'),function(a){a.href=loginHref()});
  var er=r.querySelector('.erro');
- if(ERRO_LOGIN){er.hidden=false;er.textContent=ERRO_LOGIN==='cancelado'?'Login cancelado. Tente de novo quando quiser.':'Não consegui confirmar o seu login com a Steam. Tente de novo.'}
+ if(ERRO_LOGIN){er.hidden=false;er.textContent=ERRO_LOGIN==='cancelado'?'Login cancelado. Tente de novo quando quiser.':ERRO_LOGIN==='link'?'Por segurança, este login não foi aceito, porque não começou neste navegador. Entre de novo pelo botão.':'Não consegui confirmar o seu login com a Steam. Tente de novo.'}
  ERRO_LOGIN='';h.className='on';window.scrollTo(0,0);
  LD=new Entrada();[].forEach.call(r.querySelectorAll('[data-r]'),function(e){LD[e.getAttribute('data-r')](e)});LD.componentDidMount();
  if(!h.ligado)h.ligado=1,r.addEventListener('click',function(e){
