@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-ApS0o2ZGHepRWLNmzfqUkHzJIgN8DJYfrCOEfxrVWhw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-BfGsYUaaTUFOQc/+sxgM6si0lWEFqK6AuUN9l+/v+MA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3512,7 +3512,7 @@ function SECS(){return proOn()?[['pro','Time Pro',7,'Pro']].concat(SECOES.filter
 var PER=null,DISP={semana:false,mes:false,geral:true},LASTD=null,IC0=[NAV[0],NAV[1],NAV[2],FL,NAV[4],NAV[5],NAV[6],STAR];
 
 function esquecer(){
- try{limparGuardado()}catch(e){}
+ try{CACHE_GET={};for(var n=sessionStorage.length-1;n>=0;n--){var q=sessionStorage.key(n);if(q&&q.indexOf('ranko_c|')===0)sessionStorage.removeItem(q)}}catch(e){}
  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k==='painel_token'||k==='painel_time'||(k&&k.indexOf('ranko_pos_')===0))localStorage.removeItem(k)}}catch(e){}
 }
 window.addEventListener('storage',function(e){if((e.key==='painel_token'||e.key===null)&&!e.newValue&&SES){SES=null;ME=null;esquecer();location.reload()}});
@@ -3738,7 +3738,7 @@ function telaPrivacidade(){
  +'<section id="pol-ver"><h2>Quem vê o quê</h2>'+L([
    '<b>Seu perfil e o histórico de partidas:</b> fechados por padrão. Só você e quem é do seu time. Em Opções você pode abrir ao público, e fechar de novo quando quiser.',
    '<b>Página do time:</b> só quem é do time.',
-   '<b>Tela de uma partida:</b> só quem jogou a partida ou é do time de alguém que jogou. Se o seu perfil é fechado, quem é de outro time vê o seu nome, a sua foto e os números daquela partida, sem o Premier Rating e sem o link para o perfil.',
+   '<b>Tela de uma partida:</b> só quem jogou a partida ou é do time de alguém que jogou. Se o seu perfil é fechado, quem é de outro time vê o seu nome e os números daquela partida, sem o Premier Rating e sem o link para o perfil. Se a sua leitura está desligada, nas partidas novas dos outros aparece só o seu apelido de jogo.',
    '<b>Análises do Ranko Analyst:</b> a análise do time aparece para o time, sem o diagnóstico pessoal de ninguém. O diagnóstico pessoal aparece só para a própria pessoa.',
    '<b>Sua assinatura:</b> só você. No time, quem administra vê o nome de quem assina o Pro, e o dono vê quem do time tem um plano que serve para todos. Os valores e os dados do pagamento, ninguém vê.',
    '<b>Time de exemplo:</b> as pessoas e os números são inventados.'])+'</section>'
@@ -3758,6 +3758,7 @@ function telaPrivacidade(){
    'Conquistas: até você desligar a leitura ou apagar a conta.',
    'Destaques e pontos do time em semanas, meses e seasons que já fecharam: enquanto o time existir. Se você apagar a conta, o seu nome e o seu Steam ID saem deles.',
    'Assinatura: enquanto a sua conta existir. Se você apagar a conta, a cobrança é cancelada e o registro da venda fica sem o seu nome e sem o seu Steam ID.',
+   'Se você pediu devolução de um plano: por <b>30 dias</b> fica guardado um código embaralhado, que não mostra quem você é, só para a espera de uma nova compra valer mesmo se a conta for apagada e refeita.',
    'Conta, funções e plano: até você apagar a conta.'])+'<p>Desligar a leitura apaga as estatísticas. Apagar a conta apaga tudo; nas telas de partida dos amigos você passa a aparecer só como “Jogador”.</p></section>'
  +'<section id="pol-seguranca"><h2>Segurança</h2><p>Não existe senha no Ranko: o login é feito na própria Steam. O código de autenticação fica cifrado no banco, as conexões usam HTTPS e cada pedido é conferido no servidor (ninguém de fora vê o perfil fechado de outra pessoa, mesmo mexendo no endereço). Se acontecer um incidente de segurança que possa trazer risco a você, avisaremos você e a ANPD dentro dos prazos da lei.</p></section>'
  +'<section id="pol-direitos"><h2>Seus direitos</h2><p>Pela LGPD (art. 18) você pode, a qualquer momento:</p>'+L([
