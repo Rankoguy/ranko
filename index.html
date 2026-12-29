@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-ApS0o2ZGHepRWLNmzfqUkHzJIgN8DJYfrCOEfxrVWhw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3511,19 +3511,23 @@ function proOn(){try{return localStorage.getItem('painel_modo_time')==='pro'}cat
 function SECS(){return proOn()?[['pro','Time Pro',7,'Pro']].concat(SECOES.filter(function(x){return x[0]!=='conquistas'&&x[0]!=='zoeira'})):SECOES}
 var PER=null,DISP={semana:false,mes:false,geral:true},LASTD=null,IC0=[NAV[0],NAV[1],NAV[2],FL,NAV[4],NAV[5],NAV[6],STAR];
 
+function esquecer(){
+ try{limparGuardado()}catch(e){}
+ try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k==='painel_token'||k==='painel_time'||(k&&k.indexOf('ranko_pos_')===0))localStorage.removeItem(k)}}catch(e){}
+}
+window.addEventListener('storage',function(e){if((e.key==='painel_token'||e.key===null)&&!e.newValue&&SES){SES=null;ME=null;esquecer();location.reload()}});
 (function lerSessao(){
  try{
   var h=location.hash;
   if(h.indexOf('#token=')===0){
    /* 29/12: o número sorteado antes de sair tem que voltar igual. Link pronto de outra pessoa não troca a conta */
-   var pt=h.slice(7).split('&n='),ida=localStorage.getItem('painel_ida');localStorage.removeItem('painel_ida');
-   if(ida&&pt[1]===ida)localStorage.setItem('painel_token',pt[0]);else ERRO_LOGIN='link';
-   var v=localStorage.getItem('painel_volta');localStorage.removeItem('painel_volta');
+   var pt=h.slice(7).split('&n='),ida=localStorage.getItem('painel_ida'),v='';
+   if(ida&&pt[1]===ida){localStorage.setItem('painel_token',pt[0]);v=localStorage.getItem('painel_volta');localStorage.removeItem('painel_ida');localStorage.removeItem('painel_volta')}else ERRO_LOGIN='link';
    history.replaceState(null,'',location.pathname+location.search+(v&&v.indexOf('#/')===0?v:''));
   }else if(h.indexOf('#erro=')===0){ERRO_LOGIN=h.slice(6);history.replaceState(null,'',location.pathname+location.search)}
   var t=localStorage.getItem('painel_token');
   if(t){var b=JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));
-   if(b.exp>Date.now()/1000){SES={sid:String(b.sid),token:t};if(ERRO_LOGIN==='link')ERRO_LOGIN=''}else localStorage.removeItem('painel_token')}
+   if(b.exp>Date.now()/1000){SES={sid:String(b.sid),token:t};if(ERRO_LOGIN==='link')ERRO_LOGIN=''}else esquecer()}
  }catch(e){}
 })();
 
@@ -3701,7 +3705,7 @@ function avisoPlano(j,manda,dono){
 }
 function contaAssinatura(){return ME&&ME.cobranca?'<h4>Assinatura</h4><div class="fonte-on"><div><b>O seu plano</b><small>Ver, trocar, cancelar ou pedir a devolução.</small></div><span class="fonte-bt"><a class="btn g sm" href="#/assinatura" data-acao="as-fechar">Abrir</a></span></div>':''}
 /* ----- política de privacidade e cookies (#/privacidade) ----- */
-var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='24 de dezembro de 2026';
+var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='29 de dezembro de 2026';
 function telaPrivacidade(){
  fecharGate();setCtx('Privacidade');document.title='Privacidade e cookies — Ranko';
  var L=function(itens){return '<ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
@@ -3723,6 +3727,7 @@ function telaPrivacidade(){
  +linha(['Números das partidas: abates, mortes, dano, granadas, mapa, placar, data','Calcular o seu desempenho, o ranking do time e as análises','Seu consentimento (art. 7º, I)'])
  +linha(['Lugar aproximado no mapa do jogo onde cada abate, morte e plant aconteceu, a região em que você ficou no começo do round e o valor da sua compra','Explicar as suas partidas no Ranko Analyst. É a posição do boneco no jogo, nunca a sua localização real','Seu consentimento (art. 7º, I)'])
  +linha(['Premier Rating por dia','Mostrar a sua evolução','Seu consentimento (art. 7º, I)'])
+ +linha(['Se você e a conta Ranko são amigos na Steam (só o estado: convite enviado, amigos ou não)','Ler o seu Premier Rating, que a Steam só mostra para amigos','Seu consentimento (art. 7º, I)'])
  +linha(['Conquistas, destaques e pontos do time','Mostrar as suas conquistas e quem se destacou em cada semana, mês e season','Seu consentimento (art. 7º, I)'])
  +linha(['Minhas funções e plano individual','O que você mesmo preenche, para montar a sua rotina','Execução do serviço (art. 7º, V)'])
  +linha(['Se você assinar: plano, forma de pagamento (cartão ou Pix), valor, datas e o número do pagamento no Mercado Pago','Ligar o seu plano, renovar, cancelar e devolver. O Ranko <b>não recebe</b> o número do seu cartão nem o seu CPF. O e-mail que você digita vai para o Mercado Pago e não fica guardado aqui','Execução do contrato (art. 7º, V) e obrigação legal (art. 7º, II)'])
@@ -3733,7 +3738,7 @@ function telaPrivacidade(){
  +'<section id="pol-ver"><h2>Quem vê o quê</h2>'+L([
    '<b>Seu perfil e o histórico de partidas:</b> fechados por padrão. Só você e quem é do seu time. Em Opções você pode abrir ao público, e fechar de novo quando quiser.',
    '<b>Página do time:</b> só quem é do time.',
-   '<b>Tela de uma partida:</b> só quem jogou a partida ou é do time de alguém que jogou.',
+   '<b>Tela de uma partida:</b> só quem jogou a partida ou é do time de alguém que jogou. Se o seu perfil é fechado, quem é de outro time vê o seu nome, a sua foto e os números daquela partida, sem o Premier Rating e sem o link para o perfil.',
    '<b>Análises do Ranko Analyst:</b> a análise do time aparece para o time, sem o diagnóstico pessoal de ninguém. O diagnóstico pessoal aparece só para a própria pessoa.',
    '<b>Sua assinatura:</b> só você. No time, quem administra vê o nome de quem assina o Pro, e o dono vê quem do time tem um plano que serve para todos. Os valores e os dados do pagamento, ninguém vê.',
    '<b>Time de exemplo:</b> as pessoas e os números são inventados.'])+'</section>'
@@ -3748,6 +3753,7 @@ function telaPrivacidade(){
    'Placar completo da partida (os 10 jogadores) e análise da partida, com os lugares do mapa: <b>240 dias</b>.',
    'Premier Rating por dia: <b>400 dias</b>.',
    'Código de autenticação da Steam: até você desligar a leitura.',
+   'Código da partida que você colou, enquanto a Steam não libera a gravação: até <b>3 dias</b>.',
    'Código de cada partida lida: <b>90 dias</b>, o tempo em que a Valve ainda guarda a partida.',
    'Conquistas: até você desligar a leitura ou apagar a conta.',
    'Destaques e pontos do time em semanas, meses e seasons que já fecharam: enquanto o time existir. Se você apagar a conta, o seu nome e o seu Steam ID saem deles.',
@@ -3771,6 +3777,7 @@ function telaPrivacidade(){
  +linha(['painel_modo','Lembrar se você prefere o modo claro ou escuro','Até você limpar os dados do navegador'])
  +linha(['painel_time','Lembrar qual é o seu time, para a página abrir mais rápido','Até você sair da conta'])
  +linha(['ranko_c','Guardar por até 30 minutos as telas que você já abriu, para não carregar tudo de novo','Apagado ao fechar a aba ou ao sair da conta'])
+ +linha(['ranko_pos_…','Lembrar a posição que você marcou na análise de uma partida','Até você sair da conta'])
  +linha(['painel_skin','Lembrar o tema do site que você escolheu','Até você limpar os dados do navegador'])
  +linha(['painel_tema','Lembrar a cor de destaque que você escolheu','Até você limpar os dados do navegador'])
  +linha(['painel_fonte','Lembrar a cor do texto sobre a cor de destaque','Até você limpar os dados do navegador'])
@@ -3838,7 +3845,7 @@ function chamar(m,c,corpo,auth){
 var MUDOU=null,MEXEU=false;
 ['pointerdown','keydown'].forEach(function(t){window.addEventListener(t,function(){MEXEU=true},{passive:true,capture:true})});
 function mudou(c,r){
- if(c==='/eu'){var antes=ME&&ME.cla&&ME.cla.slug,donoA=mandaNoTime();if(r.ok)ME=r.j;else if(r.status===401){try{localStorage.removeItem('painel_token')}catch(e){}SES=null;ME=null}
+ if(c==='/eu'){var antes=ME&&ME.cla&&ME.cla.slug,donoA=mandaNoTime();if(r.ok)ME=r.j;else if(r.status===401){esquecer();SES=null;ME=null}
   desenharChrome();if((ME&&ME.cla&&ME.cla.slug)===antes&&mandaNoTime()===donoA)return}
  clearTimeout(MUDOU);MUDOU=setTimeout(function(){
   if(document.body.classList.contains('lock')||(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))return avisoNovo();
@@ -3866,7 +3873,7 @@ function chamarRede(m,c,corpo,auth){
 }
 function loginHref(){var n='';try{n=localStorage.getItem('painel_ida')||'';if(!/^[a-f0-9]{32}$/.test(n)){n=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return('0'+x.toString(16)).slice(-2)}).join('');localStorage.setItem('painel_ida',n)}}catch(e){}
  return WORKER+'/login?r='+encodeURIComponent(SITE)+(n?'&n='+n:'')}
-function sairConta(){limparGuardado();try{localStorage.removeItem('painel_token');localStorage.removeItem('painel_time')}catch(e){}SES=null;ME=null;location.hash='#/';location.reload()}
+function sairConta(){esquecer();SES=null;ME=null;location.hash='#/';location.reload()}
 function iniciais(n){var w=String(n||'?').trim().split(/\s+/);return (w[0].charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()}
 /* 23/12 (Juan): foto do time maior, e quem clica vê ela aberta */
 function claFoto(c,t){return c.imagem?'<button type="button" class="cla-fb" data-acao="ver-foto" aria-label="Ver a foto do time">'+claImg(c,t)+'</button>':claImg(c,t)}
@@ -4046,7 +4053,7 @@ function desenharChrome(){
 function refazerEu(){
  if(!SES)return Promise.resolve();
  return chamar('GET','/eu',undefined,true).then(function(r){
-  if(r.status===401){try{localStorage.removeItem('painel_token')}catch(e){}SES=null;ME=null}
+  if(r.status===401){esquecer();SES=null;ME=null}
   else if(r.ok){ME=r.j;try{if(ME.cla)localStorage.setItem('painel_time',ME.cla.slug);else localStorage.removeItem('painel_time')}catch(e){}}
   desenharChrome();
  });
@@ -4482,10 +4489,12 @@ function amizadeAviso(j,mt){
  return '<p class="note" style="margin:'+(mt||'14px 0 0')+'">'+t+'</p>';
 }
 /* quem ainda não tem partidas: diz o que falta. 28/12 (Juan): direto, sem botão de checar, porque o Ranko confere sozinho */
+var COD_RUIM=/recusado|cole o código|confira o código/i;
 function vazioTxt(j){
  if(!j)return['Não deu para conferir as suas partidas','Atualize a página daqui a pouco.',''];
  if(!j.ativa)return['Ligue as suas partidas','Leva 2 minutos, uma vez só. Depois disso, o Ranko lê cada partida nova sozinho.','<a class="btn y" href="#/comecar">Ligar minhas partidas</a>'];
- if(/recusado/i.test(j.erro||''))return['A Steam recusou o seu código','Gere outro código de autenticação na Steam e cole aqui. Leva 1 minuto.','<a class="btn y" href="#/comecar/codigos">Colar os códigos de novo</a>'];
+ if(/confira o código/i.test(j.erro||''))return['O código da partida não confere','Copie de novo o código da sua partida mais recente na Steam e cole aqui. Leva 1 minuto.','<a class="btn y" href="#/comecar/codigos">Colar os códigos de novo</a>'];
+ if(COD_RUIM.test(j.erro||''))return['A Steam recusou o seu código','Gere outro código de autenticação na Steam e cole aqui. Leva 1 minuto.','<a class="btn y" href="#/comecar/codigos">Colar os códigos de novo</a>'];
  if(j.partidas>0)return['A sua primeira partida chegou','Atualize a página para ver os seus números.',''];
  if(!j.lido_em||j.erro)return['Buscando as suas partidas','Costuma levar poucos minutos. Pode fechar a página: os números aparecem aqui sozinhos.',''];
  return['Falta uma partida para o seu perfil começar','Ainda não há partida sua para o Ranko ler. A Steam apaga as gravações depois de uns 30 dias. Jogue uma de Premier ou competitivo: ela entra sozinha, poucos minutos depois de acabar.',''];
@@ -4504,7 +4513,7 @@ function mostrarLigar(){
   }
   var x=vazioTxt(r.ok?r.j:null),on=r.ok&&r.j.ativa;
   /* 28/12 (Juan): enquanto as partidas não chegam, a aba Minhas funções brilha até a pessoa preencher */
-  var falta=on&&!/recusado/i.test(r.j.erro||'')&&ROTA.t==='jogador'&&!!FUNC_CTX&&FUNC_CTX.propria&&funcaoVazia(FUNC_CTX.j.funcao);
+  var falta=on&&!COD_RUIM.test(r.j.erro||'')&&ROTA.t==='jogador'&&!!FUNC_CTX&&FUNC_CTX.propria&&funcaoVazia(FUNC_CTX.j.funcao);
   document.body.classList.toggle('fn-brilho',falta);
   if(falta&&!(r.j.partidas>0))x[2]='<div class="lg-fn"><p>Enquanto isso, conte ao Ranko como você joga. Leva 1 minuto.</p><a class="btn y" href="#/jogador/'+ROTA.id+'/funcoes">Marcar minhas funções</a></div>';
   [].forEach.call(L,function(b){b.hidden=false;
@@ -4533,7 +4542,7 @@ function carregarFonte(){
    box.innerHTML='<h4>Minhas partidas</h4><div class="fonte-on"><div><b>Leitura ligada</b><small>'+(j.partidas?j.partidas+(j.partidas===1?' partida lida':' partidas lidas'):'Nenhuma partida lida ainda')+' - última checagem '+haQuanto(j.lido_em)+'</small></div>'
     +'<span class="fonte-bt"><button class="btn g sm" type="button" data-acao="fonte-atualizar">Atualizar agora</button></span></div>'
     +amizadeAviso(j,'10px 0 0')
-    +(j.erro?'<p class="msg err" style="display:block">'+esc(j.erro)+'</p>'+(/recusado/i.test(j.erro)?'<p style="margin:10px 0 0"><a class="btn y sm" href="#/comecar/codigos" data-acao="as-fechar">Colar os códigos de novo</a></p>':''):'')
+    +(j.erro?'<p class="msg err" style="display:block">'+esc(j.erro)+'</p>'+(COD_RUIM.test(j.erro)?'<p style="margin:10px 0 0"><a class="btn y sm" href="#/comecar/codigos" data-acao="as-fechar">Colar os códigos de novo</a></p>':''):'')
     +'<p class="note">Novas partidas de Premier e competitivo entram sozinhas, em poucos minutos depois de acabarem. Para parar, use a Zona de perigo, no fim desta tela.</p><p class="msg" id="msg-fonte"></p>';
    var pz=el('pz-fonte');if(pz)pz.innerHTML=zonaDesligar();
    return;
@@ -4657,8 +4666,8 @@ function analiseDe(t){
  return null;
 }
 function carregarAnalise(slug){
- ANL=null;
- chamar('GET','/cla/'+encodeURIComponent(slug)+'/analise',undefined,true).then(function(r){
+ ANL=null;var meu=TOK;
+ chamar('GET','/cla/'+encodeURIComponent(slug)+'/analise',undefined,true).then(function(r){if(meu!==TOK)return;
   ANL=r.ok?r.j:{pro:null};
   desenharAnalise();desenharPartidasTime();desenharVG();travarMapas();
  });
@@ -4863,7 +4872,7 @@ function desenharVG(){
 }
 function carregarPartidasTime(slug){
  var box=el('pt-c');if(!box)return;
- chamar('GET','/cla/'+encodeURIComponent(slug)+'/partidas').then(function(r){
+ var meu=TOK;chamar('GET','/cla/'+encodeURIComponent(slug)+'/partidas').then(function(r){if(meu!==TOK)return;
   box=el('pt-c');if(!box)return;
   if(!r.ok){PT_ERRO=true;desenharVG();box.innerHTML='<div class="vazio">Não consegui carregar as partidas agora. <button type="button" class="btn-retry" data-retry>Tentar de novo</button></div>';return}
   PT_ERRO=false;PT={L:r.j.partidas||[],mn:r.j.minimo||3,slug:slug};
@@ -5517,7 +5526,7 @@ function seloRank(r){return r>0?selo(r):'<span title="Sem rating lido nesse dia"
 function kdTxt(k,d){return f(d?k/d:k,2)}
 var HX={L:[],f:'todas',n:15,id:''};
 function carregarHist(id){
- chamar('GET','/jogador/'+id+'/partidas').then(function(r){
+ var meu=TOK;chamar('GET','/jogador/'+id+'/partidas').then(function(r){if(meu!==TOK)return;
   var box=el('hist-sec');if(!box||!r.ok)return;
   var L=(r.j&&r.j.partidas)||[],H=(r.j&&r.j.hist)||[],ev=el('evo-sec');
   var evh=evoRating(H,null,L);if(ev&&evh){ev.innerHTML='<h4>Evolução do Premier Rating'+'</h4>'+evh;ev.style.display=''}
@@ -5988,7 +5997,7 @@ document.addEventListener('click',function(e){
   b.disabled=true;dizer('msg-apagar','Apagando…',true);
   chamar('POST','/eu/apagar',{confirmar:'APAGAR'},true).then(function(r){
    if(!r.ok){b.disabled=false;dizer('msg-apagar',r.j.erro||'Não consegui apagar agora.',false);return}
-   try{localStorage.removeItem('painel_token')}catch(x){}SES=null;ME=null;fecharTudo();
+   esquecer();SES=null;ME=null;fecharTudo();
    view(pagina('<h2>Conta <u>apagada</u></h2>','<p>Pronto: os seus dados foram apagados do Ranko. Se você adicionou a conta Ranko como amiga na Steam, pode desfazer a amizade pela própria Steam.</p><a class="btn g" href="#/privacidade">Ver a política de privacidade</a>'));
    desenharChrome();
   });return;
@@ -6026,7 +6035,7 @@ document.addEventListener('click',function(e){
   var dono=ME&&ME.cla&&ME.cla.eu_sou_dono;
   if(!armar(b,dono?'Desfazer o time?':'Sair mesmo do time?'))return;
   b.disabled=true;
-  chamar('POST','/sair',{},true).then(function(r){
+  chamar('POST','/sair',dono?{desfazer:true}:{},true).then(function(r){
    if(!r.ok){b.disabled=false;dizer(el('msg-opc')?'msg-opc':'msg-cla',r.j.erro||'Não consegui sair do time.',false);return}
    fecharTudo();refazerEu().then(function(){var al='#/jogador/'+(SES?SES.sid:'');if(location.hash===al)rotear();else location.hash=al});
   });return;
@@ -6066,7 +6075,7 @@ document.addEventListener('click',function(e){
   b.disabled=true;
   chamar('POST',ac==='posse'?'/cla/posse':'/cla/expulsar',{steam64:b.getAttribute('data-id')},true).then(function(r){
    if(!r.ok){b.disabled=false;dizer('msg-opc',r.j.erro||'Não consegui fazer isso.',false);return}
-   depoisDeMudar().then(function(){if(OPC&&el('msg-opc'))dizer('msg-opc',ac==='posse'?'Posse passada.':'Membro removido.',true)});
+   depoisDeMudar().then(function(){if(OPC&&el('msg-opc'))dizer('msg-opc',ac==='posse'?'Posse passada.':r.j.convite?'Membro removido. O link de convite mudou: mande o novo para quem ainda vai entrar.':'Membro removido.',true)});
   });return;
  }
 });
@@ -6112,7 +6121,7 @@ window.addEventListener('hashchange',function(){fecharGate();rotear()});
  if(SES)try{var r0=lerRota(),t0=localStorage.getItem('painel_time');if(r0.t==='home'||(r0.t==='jogador'&&(r0.id===SES.sid||r0.id==='eu'))){chamar('GET','/jogador/'+SES.sid);if(t0)chamar('GET','/cla/'+t0)}else if(r0.t==='cla'){chamar('GET','/cla/'+encodeURIComponent(r0.id));chamar('GET','/cla/'+encodeURIComponent(r0.id)+'/partidas');chamar('GET','/cla/'+encodeURIComponent(r0.id)+'/analise',undefined,true)}}catch(e){}
  if(SES&&!ERRO_LOGIN){var tb=lerRota().t;ROTA=lerRota();document.body.className=document.body.className.replace(/\brota-\S+/g,'').trim();document.body.classList.add('rota-'+(tb==='home'?'jogador':tb),'logado');view(esq(tb==='cla'||tb==='partida'?tb:'perfil'));try{desenharChrome()}catch(e){}}
  (SES?chamar('GET','/eu',undefined,true).then(function(r){
-   if(r.status===401){try{localStorage.removeItem('painel_token')}catch(e){}SES=null}
+   if(r.status===401){esquecer();SES=null}
    else if(r.ok){ME=r.j;try{if(ME.cla)localStorage.setItem('painel_time',ME.cla.slug)}catch(e){}}
  }):Promise.resolve()).then(function(){desenharChrome();rotear()});
 })();
