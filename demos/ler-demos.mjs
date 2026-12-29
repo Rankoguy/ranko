@@ -98,7 +98,7 @@ const total = pessoas.reduce((a, p) => a + p.fila.length + (p.ini ? 1 : 0), 0);
 log(`Partidas novas encontradas: ${total}`);
 
 const avancos = new Map(); // steam64 -> { ultimo_codigo, erro }
-for (const p of pessoas) avancos.set(p.f.steam64, { steam64: p.f.steam64, ultimo_codigo: null, erro: p.erro });
+for (const p of pessoas) avancos.set(p.f.steam64, { steam64: p.f.steam64, ultimo_codigo: null, erro: p.erro, visto: p.f.visto }); // visto = hora em que o servidor passou a lista: se a pessoa colar outro código depois, ele ignora este avanço
 // quem tem o plano individual também tem o rating Premier lido (mesmo sem partida nova)
 const querRating = fontes.filter((f) => f.quer_rating);
 if (!total && !querRating.length) {
@@ -120,7 +120,8 @@ for (const p of pessoas) [p.ini, ...p.fila].forEach((codigo, k) => {
 });
 
 // 3) login da conta-robô
-const steam = new SteamUser({ renewRefreshTokens: true });
+const steam = new SteamUser({ renewRefreshTokens: false }); // renovar sozinho trocaria o token sem ninguém guardar o novo, e o robô parava
+try { const d = Math.floor((JSON.parse(Buffer.from(REFRESH.split('.')[1], 'base64url')).exp * 1000 - Date.now()) / 86400e3); if (d < 30) log(`ATENÇÃO: o acesso da conta Ranko na Steam vence em ${d} dia(s). Gere outro e troque o STEAM_REFRESH_TOKEN.`); } catch { /* token em outro formato */ }
 const csgo = new GlobalOffensive(steam);
 steam.on('error', (e) => { console.error('ERRO Steam:', limpar(String((e && e.message) || e))); process.exit(1); });
 const logado = new Promise((res) => steam.once('loggedOn', res));
@@ -186,13 +187,19 @@ const filaDe = new Map(pessoas.map((p) => [p.f.steam64, p.fila.length]));
 const vez = (pt) => Math.min(...pt.donos.map(([s, i]) => filaDe.get(s) - 1 - i));
 const ordem = [...porPartida.values()].sort((a, b) => vez(a) - vez(b));
 
+// baixa contando os bytes: para no limite mesmo que o servidor não diga o tamanho
+async function baixarAte(r, max) {
+  const partes = []; let n = 0;
+  for await (const x of r.body) { n += x.length; if (n > max) throw new Error('DEMO_GRANDE_DEMAIS'); partes.push(x); }
+  return Buffer.concat(partes);
+}
 // lê uma demo em outro processo, sem nenhum segredo no ambiente dele
 function lerEmProcesso(pt, n, dados) {
   return new Promise((res) => {
     const ped = `saida/pedido${n}.json`, saida = `saida/resposta${n}.json`;
     writeFileSync(ped, JSON.stringify({ n, de: total1, id: pt.id, codigo: pt.codigo, url: dados.url, horario: dados.horario, rk: [...dados.rkGC], ids: fontes.map((f) => f.steam64), saida }));
     const amb = { ...process.env };
-    for (const k of ['STEAM_API_KEY', 'STEAM_REFRESH_TOKEN', 'ROBO_SECRET', 'WORKER_URL']) delete amb[k];
+    for (const k of ['STEAM_API_KEY', 'STEAM_REFRESH_TOKEN', 'ROBO_SECRET', 'WORKER_URL', 'GITHUB_ENV', 'GITHUB_PATH', 'GITHUB_OUTPUT', 'GITHUB_STEP_SUMMARY']) delete amb[k];
     const p = spawn(process.execPath, [...process.execArgv, 'ler-uma.mjs', ped], { env: amb, stdio: ['ignore', 'pipe', 'ignore'] });
     let texto = '', lento = false;
     p.stdout.on('data', (d) => { if (texto.length < 40000) texto += d; });
@@ -232,7 +239,7 @@ async function comInsistencia(caminho, corpo) {
 function entregar(pt, r) {
   const f = vezDeEntregar.then(async () => {
     pt.ok = true;
-    const andou = pessoas.filter((p) => pt.donos.some(([s]) => s === p.f.steam64)).map((p) => comPendente(p, { steam64: p.f.steam64, ultimo_codigo: pontoDaFila(p), erro: p.erro })).filter((a) => a.ultimo_codigo || 'pendente' in a);
+    const andou = pessoas.filter((p) => pt.donos.some(([s]) => s === p.f.steam64)).map((p) => comPendente(p, { steam64: p.f.steam64, ultimo_codigo: pontoDaFila(p), erro: p.erro, visto: p.f.visto })).filter((a) => a.ultimo_codigo || 'pendente' in a);
     try { await comInsistencia('/interno/partidas', { partidas: r.partidas, completas: r.completas, analises: r.analises, codigos: r.codigos, ratings: [], avancos: andou }); }
     catch (e) { pt.ok = false; semServidor++; throw new Error('o servidor não recebeu'); }
     // lugares vão à parte: se falhar, a releitura tenta de novo depois
@@ -394,8 +401,8 @@ try {
       if (!r.ok) throw new Error(`download ${r.status}`);
       if (Number(r.headers.get('content-length') || 0) > 600e6) throw new Error('DEMO_GRANDE_DEMAIS');
       const bz = /\.bz2$/i.test(url);
-      writeFileSync(bz ? arq + '.bz2' : arq, Buffer.from(await r.arrayBuffer()));
-      if (bz) execFileSync('bunzip2', ['-f', arq + '.bz2']);
+      writeFileSync(bz ? arq + '.bz2' : arq, await baixarAte(r, 600e6));
+      if (bz) execFileSync('bunzip2', ['-f', arq + '.bz2'], { timeout: 120000 });
       const L = await comTempo(lerLugares(arq), 120000, 'demorou demais');
       envio.lugares.push({ partida: String(x.partida), t: x.t, ...empacotar(L) });
       log(`  Releitura: ${resumoLugares(L)}`);

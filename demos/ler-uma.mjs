@@ -501,9 +501,10 @@ try {
     if (r.status === 404 || r.status === 403) throw new Error('DEMO_INDISPONIVEL');
     if (!r.ok) throw new Error(`download ${r.status}`);
     if (Number(r.headers.get('content-length') || 0) > 600e6) throw new Error('DEMO_GRANDE_DEMAIS');
-    await pipeline(Readable.fromWeb(r.body), createWriteStream(bz)); // direto para o disco: não ocupa a memória
+    let baixou = 0;
+    await pipeline(Readable.fromWeb(r.body), async function* (f) { for await (const x of f) { baixou += x.length; if (baixou > 600e6) throw new Error('DEMO_GRANDE_DEMAIS'); yield x; } }, createWriteStream(bz)); // direto para o disco: não ocupa a memória
     tempo.baixar = Date.now() - t0;
-    if (/\.bz2$/i.test(url)) execFileSync('bunzip2', ['-f', bz]);
+    if (/\.bz2$/i.test(url)) execFileSync('bunzip2', ['-f', bz], { timeout: 120000 });
     const arq = bz.replace(/\.bz2$/, '');
     // lê os números de todas as pessoas do painel que jogaram essa partida
     const todos = P.ids;
