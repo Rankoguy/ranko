@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-BfGsYUaaTUFOQc/+sxgM6si0lWEFqK6AuUN9l+/v+MA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-s8CMyD3lKt5xCAjCQ2O+tNsMN5goE6aYkHizlfIg9Lw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3550,7 +3550,7 @@ function asMostrar(h){view(h)}
 function telaAssinar(p,meu){
  setCtx('Assinar');document.title='Assinar o Ranko';
  if(!SES){view(pagina('<h2>Assinar o <u>Ranko</u></h2>','<p>Entre com a Steam para escolher o seu plano.</p>'+loginBtn()));return}
- if(AS_P[p])AS.p=p;AS.m='cartao';AS.t='escolha';
+ if(AS_P[p])AS.p=p;AS.m=AS.quer||'cartao';AS.quer=null;AS.t='escolha';
  view(esq('jogador'));
  AS.pedido=p;AS.depois=false;AS.via='oferta';
  Promise.all([chamar('GET','/eu/assinatura',undefined,true),chamar('GET','/eu/fonte',undefined,true)]).then(function(x){
@@ -3606,6 +3606,8 @@ function asSeguir(){
  if(!AS.ligada&&!AS.depois){asCodigos();return}
  AS.t='escolha';asDesenhar();window.scrollTo(0,0);
 }
+/* Pix renovado antes do fim soma aos dias que faltam, igual ao servidor */
+function asPixAte(){var a=AS.d&&AS.d.assinatura;return (a&&a.plano===AS.p&&a.pago_ate>Date.now()?a.pago_ate:Date.now())+30*864e5}
 function asDesenhar(foco){
  var P=AS_P[AS.p],px=AS.m==='pix',t=AS.d&&AS.d.time,mando=!!(t&&t.mando),av='';
  if(AS.p==='Full'&&!mando)av=t?'A parte do time só liga se você for administrador. Peça para o dono do '+esc(t.nome)+', ou crie o seu time.':'Você ainda não tem time. Crie um, ou vire administrador de um, para ligar a parte do time.';
@@ -3613,7 +3615,7 @@ function asDesenhar(foco){
  +'<fieldset><legend>Plano</legend>'+['Up','Time','Full'].map(function(k){var x=AS_P[k],on=k===AS.p,no=k==='Time'&&!mando;return asRadio('pl',k,on,'<span class="as-b"><span class="as-t"><b>Ranko '+k+'</b><em>'+(no?'Só para administradores':x.q)+'</em></span>'+(on?'<span class="as-li">'+x.t.map(function(y){return '<span>'+AS_OK+y+'</span>'}).join('')+'</span>':'')+'</span><span class="as-v"><b>R$ '+x.v+'</b><small>por mês</small></span>').replace('<input',no?'<input disabled':'<input').replace('class="as-op','class="as-op'+(no?' no':''))}).join('')+(av?'<p class="as-n as-at">'+av+'</p>':'')+'</fieldset>'
  +'<fieldset><legend>Como pagar</legend><div class="as-2">'+asRadio('mt','cartao',!px,'<span class="as-b">'+AS_CT+'<b>Cartão de crédito</b><span class="as-d">Assinatura mensal.</span></span>')+asRadio('mt','pix',px,'<span class="as-b">'+AS_PX+'<b>Pix</b><span class="as-d">Vale por 30 dias.</span></span>')+'</div></fieldset>'
  +('<fieldset><legend><label for="as-email">Seu e-mail</label></legend><input class="as-in" id="as-email" type="email" inputmode="email" autocomplete="email" maxlength="120" value="'+esc(AS.e)+'" placeholder="nome@email.com" aria-describedby="as-en"><p class="as-n" id="as-en">'+(px?'O Mercado Pago pede para criar a cobrança. Ele não fica guardado no Ranko.':'O Mercado Pago pede para criar a assinatura. Use o mesmo na hora de pagar.')+'</p></fieldset>')
- +'</div><aside class="as-r"><h3>Ranko '+AS.p+'</h3><dl><div><dt>Quem usa</dt><dd>'+(AS.p==='Full'&&!mando?'Só você, por enquanto':P.f)+'</dd></div>'+(AS.p==='Up'||!mando?'':'<div><dt>Time</dt><dd>'+esc(t.nome)+'</dd></div>')+(px?'<div><dt>Vale até</dt><dd>'+asDia(Date.now()+30*864e5)+'</dd></div>':'<div><dt>Próxima cobrança</dt><dd>'+asMes()+'</dd></div>')+'</dl><div class="as-tt"><span>Hoje</span><b>R$ '+P.v+',00</b></div><button class="btn y w" type="submit" id="as-ir">'+(px?'Pagar com Pix':'Ir para o pagamento')+'</button>'+(AS.d&&AS.d.assinatura&&AS.d.assinatura.viva?'':asLink(asCasa(),'Continuar no grátis','btn g w as-gr'))+'<p class="msg" id="as-msg" role="alert"></p><p class="as-n">Na próxima tela, você paga no site do Mercado Pago.'+(px?'':' O Ranko não vê o seu cartão.')+'</p><p class="as-n"><b>7 dias de garantia.</b> Se não gostar, devolvemos o valor inteiro.</p><p class="as-n">Tem menos de 18 anos? Peça para um responsável fazer o pagamento.</p></aside></form></div>');
+ +'</div><aside class="as-r"><h3>Ranko '+AS.p+'</h3><dl><div><dt>Quem usa</dt><dd>'+(AS.p==='Full'&&!mando?'Só você, por enquanto':P.f)+'</dd></div>'+(AS.p==='Up'||!mando?'':'<div><dt>Time</dt><dd>'+esc(t.nome)+'</dd></div>')+(px?'<div><dt>Vale até</dt><dd>'+asDia(asPixAte())+'</dd></div>':'<div><dt>Próxima cobrança</dt><dd>'+asMes()+'</dd></div>')+'</dl><div class="as-tt"><span>Hoje</span><b>R$ '+P.v+',00</b></div><button class="btn y w" type="submit" id="as-ir">'+(px?'Pagar com Pix':'Ir para o pagamento')+'</button>'+(AS.d&&AS.d.assinatura&&AS.d.assinatura.viva?'':asLink(asCasa(),'Continuar no grátis','btn g w as-gr'))+'<p class="msg" id="as-msg" role="alert"></p><p class="as-n">Na próxima tela, você paga no site do Mercado Pago.'+(px?'':' O Ranko não vê o seu cartão.')+'</p><p class="as-n"><b>7 dias de garantia.</b> Se não gostar, devolvemos o valor inteiro'+(px?'':' do primeiro pagamento')+'.</p><p class="as-n">Tem menos de 18 anos? Peça para um responsável fazer o pagamento.</p></aside></form></div>');
  if(foco){var f=document.querySelector('#as-f input[name="'+foco+'"]:checked');if(f)f.focus({preventScroll:true})}
 }
 document.addEventListener('change',function(e){var n=e.target&&e.target.name;if(!el('as-f')||(n!=='pl'&&n!=='mt'))return;var y=window.scrollY,m=el('as-email');if(m)AS.e=m.value;if(n==='pl')AS.p=e.target.value;else AS.m=e.target.value;asDesenhar(n);window.scrollTo(0,y)});
@@ -3686,7 +3688,7 @@ function asAcao(ac,b){
  if(ac==='as-pedir'){asConfirma('Pedir a devolução?',['Devolvemos <b>R$ '+a.valor+',00</b> por onde você pagou. O Ranko '+a.plano+' desliga agora'+(junto?', para você e para o time':'')+', e nada mais é cobrado.','As suas partidas e o seu perfil continuam aqui. Para assinar de novo, é preciso esperar 30 dias.'],asBt('as-voltar','Continuar com o plano')+asBt('as-pedir-sim','Pedir a devolução','btn red'));return}
  if(ac==='as-pedir-sim'){asMandar(b,'/devolver',{},function(j){asMostrar(asAviso('ok',AS_OK,'Devolução feita','Os R$ '+j.devolvido+',00 voltam por onde você pagou. O prazo para aparecer depende do banco.',asLink(asCasa(),'Voltar')));refazerEu()});return}
  if(ac==='as-cartao'){asMandar(b,'/cartao',{},function(j){if(!asIr(j.url)){b.disabled=false;dizer('as-msg','Não consegui abrir o Mercado Pago.',false)}});return}
- if(ac==='as-pix'){asMandar(b,'',{plano:a.plano,meio:'pix'},function(j){if(!asIr(j.url)){b.disabled=false;dizer('as-msg','Não consegui abrir o Mercado Pago.',false)}});return}
+ if(ac==='as-pix'){AS.quer='pix';location.hash='#/assinar/'+a.plano;return} // a tela de assinar tem o campo do e-mail, que o Mercado Pago exige
  if(ac==='as-mudar'){asConfirma('Mudar de plano',['O plano novo começa na próxima cobrança, em <b>'+asDia(a.pago_ate)+'</b>. Até lá, nada muda e nada é cobrado.'],['Up','Time','Full'].filter(function(k){return k!==(a.proximo_plano||a.plano)&&(k!=='Time'||(t&&t.mando))}).map(function(k){return asBt('as-mudar-sim','Ranko '+k+', R$ '+AS_P[k].v,'btn g',' data-v="'+k+'"')}).join('')+asBt('as-voltar','Voltar','as-lk'));return}
  if(ac==='as-mudar-sim'){asMandar(b,'/plano',{plano:b.getAttribute('data-v')},function(){asMinha(['Mudança marcada.',true])});return}
 }
@@ -3738,7 +3740,7 @@ function telaPrivacidade(){
  +'<section id="pol-ver"><h2>Quem vê o quê</h2>'+L([
    '<b>Seu perfil e o histórico de partidas:</b> fechados por padrão. Só você e quem é do seu time. Em Opções você pode abrir ao público, e fechar de novo quando quiser.',
    '<b>Página do time:</b> só quem é do time.',
-   '<b>Tela de uma partida:</b> só quem jogou a partida ou é do time de alguém que jogou. Se o seu perfil é fechado, quem é de outro time vê o seu nome e os números daquela partida, sem o Premier Rating e sem o link para o perfil. Se a sua leitura está desligada, nas partidas novas dos outros aparece só o seu apelido de jogo.',
+   '<b>Tela de uma partida:</b> só quem jogou a partida com a leitura ligada, ou é do time de alguém que jogou. Se o seu perfil é fechado, quem é de outro time vê o seu nome e os números daquela partida, sem o Premier Rating e sem o link para o perfil. Se a sua leitura está desligada, nas partidas novas dos outros aparece só o seu apelido de jogo.',
    '<b>Análises do Ranko Analyst:</b> a análise do time aparece para o time, sem o diagnóstico pessoal de ninguém. O diagnóstico pessoal aparece só para a própria pessoa.',
    '<b>Sua assinatura:</b> só você. No time, quem administra vê o nome de quem assina o Pro, e o dono vê quem do time tem um plano que serve para todos. Os valores e os dados do pagamento, ninguém vê.',
    '<b>Time de exemplo:</b> as pessoas e os números são inventados.'])+'</section>'
@@ -3752,14 +3754,14 @@ function telaPrivacidade(){
    'Números de cada partida: <b>240 dias</b> (cerca de uma season). Depois disso, viram um resumo por mês, que fica enquanto a sua conta existir.',
    'Placar completo da partida (os 10 jogadores) e análise da partida, com os lugares do mapa: <b>240 dias</b>.',
    'Premier Rating por dia: <b>400 dias</b>.',
-   'Código de autenticação da Steam: até você desligar a leitura.',
-   'Código da partida que você colou, enquanto a Steam não libera a gravação: até <b>3 dias</b>.',
+   'Código de autenticação da Steam e código da sua última partida: até você desligar a leitura.',
+   'Cópia do código da partida que você colou, enquanto a Steam não libera a gravação: até <b>4 dias</b>.',
    'Código de cada partida lida: <b>90 dias</b>, o tempo em que a Valve ainda guarda a partida.',
    'Conquistas: até você desligar a leitura ou apagar a conta.',
    'Destaques e pontos do time em semanas, meses e seasons que já fecharam: enquanto o time existir. Se você apagar a conta, o seu nome e o seu Steam ID saem deles.',
    'Assinatura: enquanto a sua conta existir. Se você apagar a conta, a cobrança é cancelada e o registro da venda fica sem o seu nome e sem o seu Steam ID.',
    'Se você pediu devolução de um plano: por <b>30 dias</b> fica guardado um código embaralhado, que não mostra quem você é, só para a espera de uma nova compra valer mesmo se a conta for apagada e refeita.',
-   'Conta, funções e plano: até você apagar a conta.'])+'<p>Desligar a leitura apaga as estatísticas. Apagar a conta apaga tudo; nas telas de partida dos amigos você passa a aparecer só como “Jogador”.</p></section>'
+   'Conta, funções e plano: até você apagar a conta.'])+'<p>Desligar a leitura apaga as estatísticas. Apagar a conta apaga tudo; nas partidas já lidas dos amigos você passa a aparecer só como “Jogador”. Se jogar com eles depois, aparece só o seu apelido de jogo, como qualquer pessoa sem conta.</p></section>'
  +'<section id="pol-seguranca"><h2>Segurança</h2><p>Não existe senha no Ranko: o login é feito na própria Steam. O código de autenticação fica cifrado no banco, as conexões usam HTTPS e cada pedido é conferido no servidor (ninguém de fora vê o perfil fechado de outra pessoa, mesmo mexendo no endereço). Se acontecer um incidente de segurança que possa trazer risco a você, avisaremos você e a ANPD dentro dos prazos da lei.</p></section>'
  +'<section id="pol-direitos"><h2>Seus direitos</h2><p>Pela LGPD (art. 18) você pode, a qualquer momento:</p>'+L([
    '<b>Ver e levar os seus dados:</b> em Opções, “Baixar meus dados” gera um arquivo com tudo o que guardamos sobre você.',
@@ -5824,7 +5826,7 @@ function renderConta(){
 }
 function zonaDesligar(){
  return '<details class="pz-i"><summary><span><b>Desligar a leitura das partidas</b><small>Para de ler as suas partidas e apaga as estatísticas guardadas.</small></span>'+ic('<path d="M6 9l6 6 6-6"/>')+'</summary><div class="pz-c">'
-  +'<p class="note" style="margin:0 0 10px">O Ranko para de ler as suas partidas e todas as suas estatísticas são apagadas: notas, histórico, conquistas e alastro. A sua conta continua. Para voltar, é só ligar de novo (a Steam só devolve as últimas 8 partidas).</p>'
+  +'<p class="note" style="margin:0 0 10px">O Ranko para de ler as suas partidas e todas as suas estatísticas são apagadas: notas, histórico, conquistas e alastro. Os resultados do time que já fecharam continuam, e as partidas em que vocês eram só 3 deixam de contar para o time. A sua conta continua. Para voltar, é só ligar de novo (a Steam só devolve as últimas 8 partidas).</p>'
   +'<div class="campo"><label for="desligar-conf">Digite DESLIGAR para confirmar</label><input id="desligar-conf" type="text" autocomplete="off" spellcheck="false"></div>'
   +'<button class="btn red sm" type="button" data-acao="fonte-desligar">Desligar e apagar</button><p class="msg" id="msg-desligar"></p></div></details>';
 }
