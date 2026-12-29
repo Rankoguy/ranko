@@ -3566,7 +3566,7 @@ function telaComecar(id,meu){
  setCtx('Começar');document.title='Ligue as suas partidas — Ranko';
  if(!SES){location.replace('#/');return}
  var denovo=id==='codigos';
- if(id==='entrada'&&jaViu(K_COD)){asSair();return} /* na entrada, só na primeira vez */
+ if(id==='entrada'&&jaViu(K_COD)){location.replace('#/jogador/'+SES.sid);return} /* na entrada, só na primeira vez */
  AS.via=id==='time'?'convite':id==='plano'?'plano':'gratis';AS.depois=false;AS.mesmo=false;AS.t='';AS.d=null;AS.p=AS.pedido='Up';AS.m='cartao';
  view(esq('jogador'));
  Promise.all([chamar('GET','/eu/fonte',undefined,true),AS.via==='convite'?chamar('GET','/eu/assinatura',undefined,true):null]).then(function(x){
@@ -3576,7 +3576,7 @@ function telaComecar(id,meu){
   asSeguir();
  });
 }
-function asSair(){location.replace(asCasa())}
+function asSair(){location.replace(AS.via==='gratis'&&SES?'#/jogador/'+SES.sid:asCasa())}
 /* no convite, o plano só aparece com as vendas abertas e para quem ainda não assina */
 function asTemPlano(){var a=AS.d&&AS.d.assinatura;return !!(AS.d&&AS.d.aberta)&&(AS.via==='oferta'||(AS.via==='convite'&&!(a&&a.viva)))}
 /* criar a conta com a Steam, colar os códigos, pagar */
