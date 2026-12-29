@@ -61,17 +61,22 @@ async function proximoCodigo(f, conhecido) {
   const n = (await r.json())?.result?.nextcode;
   return !n || n === 'n/a' ? { fim: true } : { codigo: n };
 }
-const pessoas = []; // { f, fila:[codigo...], erro }
+// número da partida dentro do código. Código estragado devolve null, em vez de derrubar o robô para todo mundo
+const idDe = (codigo) => { try { return String(decodeMatchShareCode(codigo).matchId); } catch { return null; } };
+const pessoas = []; // { f, ini, fila:[codigo...], erro }  ini = a partida do código colado, enquanto não entra
 async function buscarFila(f) {
-  const p = { f, fila: [], erro: null };
+  const p = { f, ini: null, fila: [], erro: null };
   // na primeira leitura de cada pessoa, entra também a partida do próprio código colado (é o começo do histórico)
-  if (f.primeira || process.env.INCLUIR_INICIAL === 'sim') p.fila.push(f.ultimo_codigo);
+  // se ela ainda não tem demo, o Worker guarda e devolve em "pendente" até entrar (a fila das seguintes anda normalmente)
+  p.ini = (f.primeira || process.env.INCLUIR_INICIAL === 'sim') ? f.ultimo_codigo : (f.pendente || null);
+  if (p.ini && !idDe(p.ini)) p.ini = null;
+  if (!idDe(f.ultimo_codigo)) { p.erro = 'Confira o código da partida e cole de novo no site.'; return p; }
   try {
     let atual = f.ultimo_codigo;
     while (p.fila.length < POR_PESSOA) {
       const x = await proximoCodigo(f, atual);
       if (x.erro) { p.erro = x.erro; break; }
-      if (x.fim) break;
+      if (x.fim || !idDe(x.codigo)) break;
       p.fila.push(x.codigo); atual = x.codigo;
     }
   } catch (e) { p.erro = 'Não deu para consultar a Steam agora.'; log('aviso:', e.message); }
@@ -83,7 +88,7 @@ async function buscarFila(f) {
   await Promise.all(Array.from({ length: 5 }, async () => { while (i < fontes.length) { const k = i++; resp[k] = await buscarFila(fontes[k]); } }));
   pessoas.push(...resp);
 }
-const total = pessoas.reduce((a, p) => a + p.fila.length, 0);
+const total = pessoas.reduce((a, p) => a + p.fila.length + (p.ini ? 1 : 0), 0);
 log(`Partidas novas encontradas: ${total}`);
 
 const avancos = new Map(); // steam64 -> { ultimo_codigo, erro }
@@ -98,8 +103,9 @@ if (!total && !querRating.length) {
 
 // 2) a mesma partida pode estar na fila de várias pessoas: baixamos uma vez só
 const porPartida = new Map(); // matchId -> { codigo, donos: [[steam64, posição na fila]] }
-for (const p of pessoas) p.fila.forEach((codigo, i) => {
-  const id = String(decodeMatchShareCode(codigo).matchId);
+for (const p of pessoas) [p.ini, ...p.fila].forEach((codigo, k) => {
+  if (!codigo) return;
+  const id = idDe(codigo), i = k - 1; // a partida do código colado fica na posição -1, a mais antiga
   if (!porPartida.has(id)) porPartida.set(id, { id, codigo, donos: [] });
   porPartida.get(id).donos.push([p.f.steam64, i]);
 });
@@ -192,12 +198,18 @@ function lerEmProcesso(pt, n, dados) {
 function pontoDaFila(p) {
   let ultimo = null;
   for (const codigo of p.fila) {
-    const id = String(decodeMatchShareCode(codigo).matchId);
+    const id = idDe(codigo);
     if (!porPartida.get(id).ok && ruins.get(id) !== 'indisponivel') break;
     ultimo = codigo;
   }
   return ultimo;
 }
+// a partida do código colado: enquanto não entrar (e a Valve ainda puder liberar), continua guardada
+const comPendente = (p, a) => {
+  if (!p.ini) return a;
+  const id = idDe(p.ini);
+  return { ...a, pendente: porPartida.get(id).ok || ruins.get(id) === 'indisponivel' ? null : p.ini };
+};
 // entrega uma partida ao Worker (uma por vez, com 3 tentativas). A fila só anda depois que ele confirma.
 let vezDeEntregar = Promise.resolve(), semServidor = 0;
 async function comInsistencia(caminho, corpo) {
@@ -209,7 +221,7 @@ async function comInsistencia(caminho, corpo) {
 function entregar(pt, r) {
   const f = vezDeEntregar.then(async () => {
     pt.ok = true;
-    const andou = pessoas.filter((p) => pt.donos.some(([s]) => s === p.f.steam64)).map((p) => ({ steam64: p.f.steam64, ultimo_codigo: pontoDaFila(p), erro: p.erro })).filter((a) => a.ultimo_codigo);
+    const andou = pessoas.filter((p) => pt.donos.some(([s]) => s === p.f.steam64)).map((p) => comPendente(p, { steam64: p.f.steam64, ultimo_codigo: pontoDaFila(p), erro: p.erro })).filter((a) => a.ultimo_codigo || 'pendente' in a);
     try { await comInsistencia('/interno/partidas', { partidas: r.partidas, completas: r.completas, analises: r.analises, codigos: r.codigos, ratings: [], avancos: andou }); }
     catch (e) { pt.ok = false; semServidor++; throw new Error('o servidor não recebeu'); }
     // lugares vão à parte: se falhar, a releitura tenta de novo depois
@@ -255,7 +267,7 @@ async function cuidar(pt, n) {
 }
 if (total1) log(`Leitura: ${tempos.length} de ${total1} partida(s), ${LEITURAS} por vez, em ${seg(Date.now() - inicio)} s desde o começo.`);
 if (CONFERIR) { log('Conferência concluída. Nada foi gravado e a fila não andou.'); steam.logOff(); await espera(500); process.exit(0); }
-for (const p of pessoas) avancos.get(p.f.steam64).ultimo_codigo = pontoDaFila(p);
+for (const p of pessoas) avancos.set(p.f.steam64, comPendente(p, { ...avancos.get(p.f.steam64), ultimo_codigo: pontoDaFila(p) }));
 
 // 5) amizades e rating Premier. Vêm depois das partidas, para não atrasar ninguém.
 
@@ -293,7 +305,7 @@ try {
 } catch (e) { log('aviso (amizades):', String((e && e.message) || e).slice(0, 120)); }
 
 // rating: quem acabou de jogar sempre; dos outros, até 20 por execução, em rodízio (todo mundo é lido várias vezes por dia)
-const jogou = querRating.filter((f) => filaDe.get(f.steam64) > 0), outros = querRating.filter((f) => !filaDe.get(f.steam64));
+const jogou = querRating.filter((f) => filaDe.get(f.steam64) > 0 || f.primeira), outros = querRating.filter((f) => !filaDe.get(f.steam64) && !f.primeira);
 const giro = outros.length > 20 ? (Math.floor(Date.now() / 900000) * 20) % outros.length : 0;
 const querem = [...jogou, ...[...outros.slice(giro), ...outros.slice(0, giro)].slice(0, 20)];
 // Rating Premier (só de quem tem o plano individual). Nunca imprime o número: o log do GitHub é público.
