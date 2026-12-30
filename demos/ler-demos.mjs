@@ -25,6 +25,8 @@ const ROBO = env('ROBO_SECRET');
 const POR_PESSOA = Number(process.env.MAX_POR_PESSOA || 10);     // partidas novas por pessoa a cada execução
 const LIMITE_MIN = Number(process.env.LIMITE_MINUTOS || 40);     // para antes de estourar o tempo do GitHub
 const CONFERIR = process.env.CONFERIR === 'sim';
+// gravação ainda não liberada: em vez de desligar e voltar depois, pergunta de novo a cada 30 s, até 8 vezes (4 min)
+const PORTA_MS = Number(process.env.ESPERA_DEMO_MS || 30000), PORTA_VEZES = 8, PORTA_IDADE_MS = 3 * 3600e3; // só para partida que começou há menos de 3 horas
 const LEITURAS = Number(process.env.LEITURAS || (CONFERIR ? 4 : 2)); // demos lidas ao mesmo tempo (a conferência testa com 4)
 const LIMITE_DEMO_MIN = Number(process.env.LIMITE_DEMO_MINUTOS || 8); // uma demo que passa disso é interrompida
 const ATRASO_VALVE_MS = 3 * 86400e3; // até 3 dias depois da partida, "sem demo" é atraso da Valve: tentamos de novo, sem desistir
@@ -155,6 +157,15 @@ function rankingsDaPartida(m) {
   } catch { /* sem rankings */ }
   return out;
 }
+// o placar já vem junto com o endereço? Só sim ou não: o log é público. O tipo do jogo sai em hexadecimal (é um código de mapa, não identifica ninguém)
+function placarVeio(m) {
+  try {
+    const L = Array.isArray(m.roundstatsall) ? m.roundstatsall : [], f = L[L.length - 1] || {}, tem = (x) => (Array.isArray(x) && x.length >= 10 ? 'sim' : 'não');
+    const pl = Array.isArray(f.team_scores) ? f.team_scores.map(Number) : [], res = L.map((r) => r && r.reservation).find((r) => r && r.account_ids && r.account_ids.length) || {};
+    const w = m.watchablematchinfo || {};
+    return `placar ${pl.length === 2 && pl[0] + pl[1] > 0 ? 'sim' : 'não'}, jogadores ${(res.account_ids || []).length}, abates ${tem(f.kills)}, mortes ${tem(f.deaths)}, assistências ${tem(f.assists)}, mapa ${w.game_map ? 'sim' : 'não'}, tipo ${(Number(res.game_type) || 0).toString(16)}`;
+  } catch { return 'não deu para ver'; }
+}
 // só baixa de endereços da Valve/Steam (a mesma regra da leitura normal)
 const DEMO_HOST = (u) => /^https?:\/\/[a-z0-9.-]+\.(valve\.net|steamcontent\.com|steamserver\.net|steamcdn-a\.akamaihd\.net)\//i.test(u);
 let esperandoValve = 0; // pedidos de endereço em aberto
@@ -170,7 +181,7 @@ function urlDaDemo(codigo, id, prazo = 45000) {
       // a resposta tem que ser desta partida, sempre
       const m = L.find((x) => String(x.matchid) === id);
       const url = acharUrlDemo(m);
-      if (url) res({ url, horario: Number(m.matchtime) ? Number(m.matchtime) * 1000 : Date.now(), rkGC: rankingsDaPartida(m) });
+      if (url) res({ url, horario: Number(m.matchtime) ? Number(m.matchtime) * 1000 : Date.now(), rkGC: rankingsDaPartida(m), resumo: placarVeio(m) });
     };
     solta = () => csgo.removeListener('matchList', aoReceber);
     csgo.on('matchList', aoReceber);
@@ -250,17 +261,18 @@ function entregar(pt, r) {
 }
 const seg = (ms) => Math.round((ms || 0) / 1000);
 const tempos = [];
-async function cuidar(pt, n) {
+const naPorta = []; // partidas novas que a Valve ainda não liberou
+async function cuidar(pt, n, prontos = null) {
   const t0 = Date.now();
-  let horario = 0;
+  let horario = 0, dados = prontos;
   try {
-    let dados = null;
-    for (const [k, c] of pt.codigos.slice(0, 3).entries()) {
+    if (!dados) for (const [k, c] of pt.codigos.slice(0, 3).entries()) {
       try { dados = await urlDaDemo(c, pt.id, k ? 15000 : 45000); pt.codigo = c; break; }
       catch (e) { if (k + 1 >= Math.min(3, pt.codigos.length)) throw e; }
     }
     horario = dados.horario;
     const tEnd = Date.now() - t0;
+    if (!prontos) log(`  Partida ${n}: a Valve já mandou: ${dados.resumo}.`);
     const r = await lerEmProcesso(pt, n, dados);
     if (r.texto) process.stdout.write(r.texto.split('\n').map(limpar).join('\n'));
     if (r.erro) throw new Error(r.erro);
@@ -269,6 +281,12 @@ async function cuidar(pt, n) {
     log(`  Partida ${n}: endereço ${seg(tEnd)} s, download ${seg(r.tempo.baixar)} s, leitura ${seg(r.tempo.ler)} s, total ${seg(Date.now() - t0)} s. ${CONFERIR ? 'Conferência: nada gravado.' : `No site ${Math.round((Date.now() - horario) / 60000)} min depois do horário da partida.`}`);
   } catch (e) {
     const msg = String((e && e.message) || e), semDemo = msg === 'DEMO_INDISPONIVEL' || msg === 'SEM_RESPOSTA';
+    if (msg === 'DEMO_INDISPONIVEL' && !CONFERIR && horario && Date.now() - horario < PORTA_IDADE_MS) {
+      ruins.set(pt.id, 'falha');
+      naPorta.push({ pt, n, dados });
+      if (!prontos) log(`  Partida ${n}: a gravação ainda não foi liberada. Espero e pergunto de novo.`);
+      return;
+    }
     // sem demo: se a partida é recente, a Valve pode estar atrasada. Sem resposta e sem data, vale para a última partida da pessoa.
     const recente = horario ? Date.now() - horario < ATRASO_VALVE_MS : vez(pt) === 0 || !valveRespondeu;
     ruins.set(pt.id, semDemo && !recente ? 'indisponivel' : 'falha');
@@ -287,6 +305,25 @@ async function cuidar(pt, n) {
     }
   }));
 }
+// a gravação já está lá? Só pergunta, sem baixar. Qualquer resposta estranha (como "vá mais devagar") encerra a espera
+async function gravacaoPronta(url) {
+  if (!DEMO_HOST(url)) return 'parar';
+  try {
+    const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10000) });
+    return r.ok ? 'sim' : r.status === 404 || r.status === 403 ? 'nao' : 'parar';
+  } catch { return 'nao'; }
+}
+const tPorta = Date.now();
+for (let v = 0; v < PORTA_VEZES && naPorta.length && (Date.now() - inicio) / 60000 < LIMITE_MIN; v++) {
+  await espera(PORTA_MS);
+  for (const x of naPorta.splice(0)) {
+    const r = await gravacaoPronta(x.dados.url);
+    if (r === 'sim') { log(`  Partida ${x.n}: gravação liberada depois de ${seg(Date.now() - tPorta)} s de espera.`); await cuidar(x.pt, x.n, x.dados); }
+    else if (r === 'nao') naPorta.push(x);
+    else log(`  Partida ${x.n}: a Valve pediu para parar de perguntar. Fica para a próxima.`);
+  }
+}
+for (const x of naPorta) log(`✖ partida ${x.n}/${total1}: a Valve ainda não liberou a demo, tentamos de novo na próxima`);
 if (total1) log(`Leitura: ${tempos.length} de ${total1} partida(s), ${LEITURAS} por vez, em ${seg(Date.now() - inicio)} s desde o começo.`);
 if (CONFERIR) { log('Conferência concluída. Nada foi gravado e a fila não andou.'); steam.logOff(); await espera(500); process.exit(0); }
 for (const p of pessoas) avancos.set(p.f.steam64, comPendente(p, { ...avancos.get(p.f.steam64), ultimo_codigo: pontoDaFila(p) }));
