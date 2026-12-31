@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-NzHYJRDEmHIbpFezrTep4ZQNBKQ0rGseFTH9v4bJtt4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-JOPMpUwto7BcVdGUMKp9bjn0hbIypbKhBrkFZnjTa50='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -471,6 +471,14 @@ body.lock{overflow:hidden}
 .fonte-on small{display:block;margin-top:2px;color:var(--muted);font-size:14px}
 
 /* ---------- perfil ---------- */
+/* 31/12 (Juan): placar primeiro, análise em andamento */
+.pv-s{display:inline-block;width:30px;height:9px;border-radius:5px;background:var(--dim);opacity:.4}
+.pv-r{flex:none;display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid rgba(var(--t-rgb),.28);border-top-color:var(--t-text);animation:pv-g 1s linear infinite}@keyframes pv-g{to{transform:rotate(1turn)}}
+.pv-av{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;border:1px solid rgba(var(--t-rgb),.7);border-radius:var(--r-sm);font-size:15px;line-height:1.45;text-wrap:pretty}
+.pv-c{display:grid;justify-items:center;gap:14px;padding:76px 20px 84px;text-align:center}.pv-c .pv-r{width:56px;height:56px;border-width:5px}.pv-c h3{margin:8px 0 0;font-size:24px}.pv-c p{margin:0;max-width:46ch;line-height:1.55;color:var(--muted);text-wrap:balance}
+.pv-t{display:inline-flex;align-items:center;gap:8px;color:var(--t-text);font-weight:700;font-size:14px;white-space:nowrap}.pv-t .pv-r{width:14px;height:14px;border-width:2px}
+.hx-m .pv-r{width:28px;height:28px;border-width:3px;margin:2px}
+@media(max-width:640px){.pv-c{padding:46px 14px 54px}}
 /* 30/12 (Juan): tela do convite, opção C */
 .ivt{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-lg);overflow:hidden;background:var(--panel)}
 .ivt-e{padding:44px;display:grid;gap:24px;align-content:center;justify-items:start}
@@ -3421,7 +3429,7 @@ function periodoVazio(t){
  var msg=fem+'. Os novos destaques começam a contar na próxima partida.';
  var em=t==='mes'?'no mês':'na semana',camp='',alas='';
  var pessoa=function(x){var mm=null;(CLA_ATUAL.membros||[]).forEach(function(y){if(y.steam64===x.steam64)mm=y});return mm};
- if(cs&&cs.apurando)camp='<div class="sp sp-camp"><div class="sp-k">Apurando quem carregou</div><div class="sp-b"><div><b>Sai em até 1 hora</b><span>O Ranko lê as últimas partidas e o resultado aparece aqui.</span></div></div></div>';
+ if(cs&&cs.apurando)camp='<div class="sp sp-camp"><div class="sp-k">Apurando quem carregou</div><div class="sp-b"><div><b>'+(cs.apurando.esperando?'Falta uma análise':'Sai em até 1 hora')+'</b><span>'+(cs.apurando.esperando?'O resultado sai assim que a última partida do time for lida.':'O Ranko lê as últimas partidas e o resultado aparece aqui.')+'</span></div></div></div>';
  else if(acabou){
   if(ult.carregou){var x=ult.carregou,mm=pessoa(x);
    camp='<div class="sp sp-camp brilho"'+(mm?' data-p="'+x.steam64+'" tabindex="0"':'')+'><div class="sp-k">Carregou '+em+'</div><div class="sp-b">'+av({avatar:mm&&mm.avatar,apelido:x.nome||'Jogador'},'xl','')+'<div><b>'+esc(x.nome||'Jogador')+'</b><span>'+(x.pontos!=null?x.pontos+' pontos de pódio'+(x.lidera&&x.lidera.length?' - lidera em '+esc(x.lidera.join(', ')):''):'')+'</span></div></div></div>'}
@@ -3718,7 +3726,7 @@ function avisoPlano(j,manda,dono){
 }
 function contaAssinatura(){return ME&&ME.cobranca?'<h4>Assinatura</h4><div class="fonte-on"><div><b>O seu plano</b><small>Ver, trocar, cancelar ou pedir a devolução.</small></div><span class="fonte-bt"><a class="btn g sm" href="#/assinatura" data-acao="as-fechar">Abrir</a></span></div>':''}
 /* ----- política de privacidade e cookies (#/privacidade) ----- */
-var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='30 de dezembro de 2026';
+var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='31 de dezembro de 2026';
 function telaPrivacidade(){
  fecharGate();setCtx('Privacidade');document.title='Privacidade e cookies — Ranko';
  var L=function(itens){return '<ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
@@ -3767,6 +3775,7 @@ function telaPrivacidade(){
    'Placar completo da partida (os 10 jogadores) e análise da partida, com os lugares do mapa: <b>240 dias</b>.',
    'Premier Rating por dia: <b>400 dias</b>.',
    'Código de autenticação da Steam e código da sua última partida: até você desligar a leitura.',
+   'Placar da partida antes da análise (placar, abates, mortes e assistências): até a análise ficar pronta, no máximo <b>24 horas</b>.',
    'Cópia do código da partida que você colou, enquanto a Steam não libera a gravação: até <b>4 dias</b>.',
    'Código de cada partida lida: <b>90 dias</b>, o tempo em que a Valve ainda guarda a partida.',
    'Conquistas: até você desligar a leitura ou apagar a conta.',
@@ -4620,7 +4629,7 @@ function marcarMelhorSemanaVisto(j){var cs=j&&j.ciclos,ult=cs&&cs.semana&&(cs.se
 /* nos dias sem season: faixa com o campeão da season que fechou */
 function faixaCampeaoSeason(j){
  var cs=j&&j.ciclos;if(!SEASON_FIM||!cs||Date.now()<SEASON_FIM)return ''; /* 21/12: a faixa só aparece depois que a season fecha de verdade */
- if(cs.season_apurando)return '<section class="cs-faixa"><div><small>Season '+(SEASON_N||'')+' encerrada</small><b>Apurando o campeão da season…</b><p>O resultado sai em até 1 hora depois do fechamento.</p></div></section>';
+ if(cs.season_apurando)return '<section class="cs-faixa"><div><small>Season '+(SEASON_N||'')+' encerrada</small><b>Apurando o campeão da season…</b><p>'+(cs.season_esperando?'Falta a análise de uma partida do time. O resultado sai assim que ela for lida.':'O resultado sai em até 1 hora depois do fechamento.')+'</p></div></section>';
  var s=cs.season;if(!s||s.n!==SEASON_N)return '';
  var x=s.carregou,m=null;if(x)(j.membros||[]).forEach(function(y){if(y.steam64===x.steam64)m=y});
  return '<section class="cs-faixa"'+(x&&m?' data-p="'+x.steam64+'" tabindex="0"':'')+'>'+(x?av({avatar:m&&m.avatar,apelido:x.nome||'Jogador'},'xl',''):'')
@@ -4648,7 +4657,7 @@ function desenharFechamento(j){
  function bloco(tipo){
   var c=cs[tipo],ult=(c.anteriores||[])[0],nome=tipo==='semana'?'semana':'mês',art=tipo==='semana'?'da semana':'do mês';
   var h='<div class="fc-col"><h3 class="sub-h">'+(tipo==='semana'?'Semana':'Mês')+' que fechou'+(ult?' <span>'+faixaCiclo(ult)+'</span>':'')+'</h3>';
-  if(c.apurando)h+='<div class="fc fc-vz"><b>Apurando…</b><small>'+(tipo==='semana'?'A semana':'O mês')+' fechou à 0h. O resultado sai até 1h da manhã, depois que o Ranko lê as últimas partidas.</small></div>';
+  if(c.apurando)h+='<div class="fc fc-vz"><b>Apurando…</b><small>'+(tipo==='semana'?'A semana':'O mês')+' fechou à 0h. '+(c.apurando.esperando?'Falta a análise de uma partida do time. O resultado sai assim que ela for lida.':'O resultado sai até 1h da manhã, depois que o Ranko lê as últimas partidas.')+'</small></div>';
   else if(!ult)h+='<div class="fc fc-vz"><b>Ainda não fechou nenhum'+(tipo==='semana'?'a semana':' mês')+'</b><small>O resultado aparece aqui assim que '+(tipo==='semana'?'a semana':'o mês')+' fechar.</small></div>';
   else h+='<div class="fc-par">'+cartao(tipo,ult.carregou,'carregou',tipo==='semana'?'Carregou o time na semana':'Carregou o time no mês','2 partidas ou mais')+(pro?'':cartao(tipo,ult.alastrou,'alastrou','Alastrador '+art,''))+'</div>'
    +(!ult.carregou&&ult.jogaram===0?'<p class="note">'+(ult.minimo>1?'Para valer, cada pessoa precisava de '+ult.minimo+' partidas ou mais n'+(tipo==='semana'?'a semana':'o mês')+'.':'Ninguém jogou com o time n'+(tipo==='semana'?'a semana':'o mês')+'.')+'</p>':'');
@@ -5540,14 +5549,21 @@ function mapaIcone(m){ /* o mesmo ícone de mapa de Minhas funções */
 function seloRank(r){return r>0?selo(r):'<span title="Sem rating lido nesse dia">–</span>'}
 function kdTxt(k,d){return f(d?k/d:k,2)}
 var HX={L:[],f:'todas',n:15,id:''};
-function carregarHist(id){
- var meu=TOK;chamar('GET','/jogador/'+id+'/partidas').then(function(r){if(meu!==TOK)return;
+function carregarHist(id,rede){
+ var meu=TOK;(rede?chamarRede:chamar)('GET','/jogador/'+id+'/partidas').then(function(r){if(meu!==TOK)return;
   var box=el('hist-sec');if(!box||!r.ok)return;
   var L=(r.j&&r.j.partidas)||[],H=(r.j&&r.j.hist)||[],ev=el('evo-sec');
   var evh=evoRating(H,null,L);if(ev&&evh){ev.innerHTML='<h4>Evolução do Premier Rating'+'</h4>'+evh;ev.style.display=''}
-  if(!L.length){box.style.display='none';return}
-  HX={L:L,f:'todas',n:15,id:id};desenharHist();
+  var PV=(r.j&&r.j.previas)||[],mesmo=HX.id===id&&!!box.firstChild,antes=HX.c;
+  if(!L.length&&!PV.length){box.style.display='none';return}
+  box.style.display='';HX={L:L,P:PV,f:mesmo?HX.f:'todas',n:mesmo?HX.n:15,id:id,v:mesmo?HX.v+1:0,c:JSON.stringify([L.length,L[0]&&L[0].p,PV])};if(!mesmo||antes!==HX.c)desenharHist();
+  if(PV.length&&HX.v<40)setTimeout(function(){if(meu===TOK&&el('hist-sec'))carregarHist(id,1)},document.hidden?60000:20000); /* confere até a análise chegar */
  });
+}
+function linhaPrevia(p){
+ var c=p.w===1?'v':p.w===0?'d':'',s='<i class="pv-s"></i>';
+ return '<a class="hx-r '+c+'" href="#/partida/'+p.p+'/'+HX.id+'"><div class="hx-m"><i class="pv-r" aria-hidden="true"></i><span>A confirmar</span></div><div class="hx-dt">'+dataBR(p.t)+'</div><div class="hx-sc '+(c||'e')+'">'+(p.w===1?'<span class="sr">Vitória </span>':p.w===0?'<span class="sr">Derrota </span>':'<span class="sr">Empate </span>')+p.pl[0]+' - '+p.pl[1]+'</div>'
+  +'<div class="hx-rk">'+s+'</div><div class="hx-n hx-ab">'+p.k+'</div><div class="hx-n hx-mo">'+p.d+'</div><div class="hx-n hx-kd">'+kdTxt(p.k,p.d)+'</div><div class="hx-n hx-adr">'+s+'</div><div class="hx-n hx-ka">'+s+'</div><div class="hx-va"><span class="pv-t">Em análise</span></div></a>';
 }
 function linhaHist(p){
  var c=p.w===1?'v':p.w===0?'d':'',kd=p.d?p.k/p.d:p.k;
@@ -5560,16 +5576,17 @@ function linhaHist(p){
 }
 function desenharHist(){
  var box=el('hist-sec');if(!box)return;
- var L=HX.L,v=0,d=0,k=0,m=0,cont={},em=L.filter(ehEmpate).length;
+ var pvs=[],L=HX.L,v=0,d=0,k=0,m=0,cont={},em=L.filter(ehEmpate).length;
  L.forEach(function(p){if(p.w===1)v++;else if(p.w===0)d++;k+=p.k;m+=p.d;var n=nomeMapa(p.mapa);cont[n]=(cont[n]||0)+1});
  var top=Object.keys(cont).sort(function(a,b){return cont[b]-cont[a]})[0];
  var vis=L.filter(function(p){return HX.f==='todas'||(HX.f==='v'?p.w===1:p.w===0)});
  var FB=[['todas','Todas'],['v','Vitórias'],['d','Derrotas']];
  box.innerHTML='<div class="hx"><div class="hx-h"><h4>Histórico de partidas '+info('Clique em uma partida para ver os 10 jogadores. As partidas lidas antes dessa função mostram só os seus números. O Premier Rating é o do dia da partida.')+'</h4>'
   +'<div class="hx-f">'+FB.map(function(x){return '<button type="button" class="hx-fb'+(HX.f===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div>'
-  +'<div class="hx-sum"><span>Últimas '+L.length+': <b>'+v+'V - '+d+'D'+(em?' - '+em+'E':'')+'</b></span><span>K/D médio <b>'+kdTxt(k,m)+'</b></span>'+(top?'<span>Mapa mais jogado <b>'+esc(top)+'</b></span>':'')+'</div>'
+  +(L.length?'<div class="hx-sum"><span>Últimas '+L.length+': <b>'+v+'V - '+d+'D'+(em?' - '+em+'E':'')+'</b></span><span>K/D médio <b>'+kdTxt(k,m)+'</b></span>'+(top?'<span>Mapa mais jogado <b>'+esc(top)+'</b></span>':'')+'</div>':'')
   +'<div class="hx-l"><div class="hx-r hx-th"><div>Mapa</div><div>Data</div><div>Placar</div><div class="hx-rk">Premier Rating</div><div class="hx-n">Abates</div><div class="hx-n">Mortes</div><div class="hx-n">K/D</div><div class="hx-n hx-adr">ADR</div><div class="hx-n hx-ka">KAST</div><div class="hx-va"></div></div>'
-  +(vis.length?vis.slice(0,HX.n).map(linhaHist).join(''):'<div class="hx-r" style="display:block;color:var(--muted)">Nenhuma partida nesse filtro.</div>')
+  +(pvs=(HX.P||[]).filter(function(p){return HX.f==='todas'||(HX.f==='v'?p.w===1:p.w===0)})).map(linhaPrevia).join('')
+  +(vis.length?vis.slice(0,HX.n).map(linhaHist).join(''):pvs.length?'':'<div class="hx-r" style="display:block;color:var(--muted)">Nenhuma partida nesse filtro.</div>')
   +(vis.length>HX.n?'<button type="button" class="hx-mais">Mostrar mais ('+(vis.length-HX.n)+')</button>':'')+'</div></div>';
  [].forEach.call(box.querySelectorAll('.hx-fb'),function(b){b.addEventListener('click',function(){HX.f=b.getAttribute('data-f');HX.n=15;desenharHist()})});
  var mais=box.querySelector('.hx-mais');if(mais)mais.addEventListener('click',function(){HX.n+=15;desenharHist()});
@@ -5597,8 +5614,35 @@ function telaPartida(id,foco,meu,cla){
  chamar('GET','/partida/'+id).then(function(r){
   if(meu!==TOK)return;
   if(!r.ok){view(pagina('<h2>Partida <u>não achada</u></h2>','<p>'+esc(r.j.erro||'Não consegui carregar a partida.')+'</p>'+btn));return}
-  desenharPartida(r.j,volta,meu,cla);
+  if(r.j.previa)esperarAnalise(id,r.j,volta,meu,cla,0);else desenharPartida(r.j,volta,meu,cla);
  });
+}
+/* mostra o placar e pergunta de novo a cada 15 s, até a partida completa chegar (no máximo 30 min) */
+function esperarAnalise(id,j,volta,meu,cla,n){
+ if(!n)desenharPrevia(j,volta,cla);
+ if(n<120)setTimeout(function(){if(meu!==TOK)return;chamarRede('GET','/partida/'+id).then(function(r){
+  if(meu!==TOK)return;
+  if(r.ok&&!r.j.previa){limparGuardado();desenharPartida(r.j,volta,meu,cla)}else esperarAnalise(id,j,volta,meu,cla,n+1);
+ },function(){if(meu===TOK)esperarAnalise(id,j,volta,meu,cla,n+1)})},document.hidden?60000:15000);
+}
+function desenharPrevia(j,volta,cla){
+ var pa=j.partida,J=j.jogadores,foco=null,vaz='<i class="pv-s"></i>';
+ J.forEach(function(p){if(p.steam64&&p.steam64===volta)foco=p});
+ var com=foco?foco.eq:null;if(com==null)J.forEach(function(p){if(com==null&&p.nome)com=p.eq});
+ var mine=com||0,gm=pa.placar[mine],go=pa.placar[1-mine],euSou=!!(SES&&foco&&foco.steam64===SES.sid);
+ var tab=function(rot,lista,ini){return '<div class="dx-t"><div class="dx-eq"><b>'+esc(rot)+'</b></div><table><colgroup><col style="width:27%"><col style="width:13%"><col span="7" style="width:8.5%"></colgroup><thead><tr><th>Jogador</th><th class="c">Premier Rating</th><th>Rating</th><th>Abates</th><th>Assist.</th><th>Mortes</th><th>K/D</th><th>ADR</th><th>KAST</th></tr></thead><tbody>'
+  +lista.map(function(p,i){var nm=p.nome||ini+' '+(i+1),q=p.steam64?'<a class="dx-j" href="#/jogador/'+p.steam64+'" title="'+esc(nm)+'">'+av({avatar:p.avatar,apelido:nm},'sm')+'<span class="nm"><span>'+esc(nm)+'</span></span></a>':'<span class="dx-j"><i class="dx-ini">'+(p.nome?esc(iniciais(nm)):i+1)+'</i><span class="nm"><span>'+esc(nm)+'</span></span></span>';
+   return '<tr'+(SES&&p.steam64===SES.sid?' class="eu"':'')+'><td>'+q+'</td><td class="c">'+vaz+'</td><td>'+vaz+'</td><td>'+p.k+'</td><td>'+p.a+'</td><td>'+p.d+'</td><td>'+kdTxt(p.k,p.d)+'</td><td>'+vaz+'</td><td>'+vaz+'</td></tr>'}).join('')+'</tbody></table></div>'};
+ var rot=euSou?'Seu time':cla||!foco?'Time':'Time de '+foco.nome,lado=function(e){return J.filter(function(p){return p.eq===e})};
+ var and='<div class="pv-c" role="status"><i class="pv-r" aria-hidden="true"></i><h3>Análise em andamento</h3><p>O Ranko Analyst está lendo a gravação da partida.<br>Costuma levar poucos minutos, e a tela se atualiza sozinha.</p></div>';
+ var abas=!!(SES&&(euSou||cla)),A=[['placar','Placar'],['analise',cla?'Análise do time':'Análise da partida',1,cla?'Do time':'Análise']].concat(euSou?[['minha','Análise individual',1,'Individual']]:[]);
+ MN=null;
+ view('<div class="pagina-perfil dx">'+(cla?'<a class="dx-volta" href="#/time/'+encodeURIComponent(cla)+'">'+ic('<path d="M15 6l-6 6 6 6"/>')+'Voltar ao time</a>':volta?'<a class="dx-volta" href="#/jogador/'+esc(volta)+'">'+ic('<path d="M15 6l-6 6 6 6"/>')+'Voltar ao perfil'+(foco?' de '+esc(foco.nome):'')+'</a>':'')
+  +cabPartida({id:'dx-cab',nome:'Mapa a confirmar',nos:gm,eles:go,res:gm>go?'v':gm<go?'d':'e',rounds:pa.rounds,mapa:'',data:dataHoraBR(pa.t)})
+  +(abas?'<div class="mn-ab" role="tablist" aria-label="Partes da partida">'+A.map(function(a,i){return '<button type="button" role="tab" data-acao="mn-aba" data-v="'+a[0]+'" aria-controls="mn-'+a[0]+'" aria-selected="'+!i+'">'+(a[2]?estrela()+'<span class="ab-l">'+a[1]+'</span><span class="ab-c" aria-hidden="true">'+a[3]+'</span>':a[1])+'</button>'}).join('')+'</div>':'')
+  +'<div class="mn-p" id="mn-placar"'+(abas?' role="tabpanel"':'')+'><div class="pv-av" role="status"><i class="pv-r" aria-hidden="true"></i><span><b>Placar pronto, análise em andamento.</b> O mapa, os ratings, o ADR e o KAST aparecem aqui assim que a gravação for lida.</span></div>'+tab(rot,lado(mine),'Colega')+tab('Adversários',lado(1-mine),'Rival')+'</div>'
+  +(abas?'<div class="mn-p" id="mn-analise" role="tabpanel" hidden>'+and+'</div>'+(euSou?'<div class="mn-p" id="mn-minha" role="tabpanel" hidden>'+and+'</div>':''):'')
+  +'<p class="dx-quando">Partida de '+dataHoraBR(pa.t)+'</p></div>');
 }
 // Rating 2.0 (19/11): partidas a partir de hoje usam o 2.0 (com KAST e dano); as antigas ficam no 1.0.
 // No perfil e nos rankings, o 2.0 passa a valer no fechamento de sábado 21/11, 0h de Brasília.
