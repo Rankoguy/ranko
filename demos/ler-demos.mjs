@@ -27,6 +27,7 @@ const LIMITE_MIN = Number(process.env.LIMITE_MINUTOS || 40);     // para antes d
 const CONFERIR = process.env.CONFERIR === 'sim';
 // gravação ainda não liberada: em vez de desligar e voltar depois, pergunta de novo a cada 30 s, até 8 vezes (4 min)
 const PORTA_MS = Number(process.env.ESPERA_DEMO_MS || 30000), PORTA_VEZES = 8, PORTA_IDADE_MS = 3 * 3600e3; // só para partida que começou há menos de 3 horas
+const PREVIA_IDADE_MS = 12 * 3600e3; // o placar vai na frente até 12 horas depois: é ele que avisa o fechamento da semana que falta uma análise
 const LEITURAS = Number(process.env.LEITURAS || (CONFERIR ? 4 : 2)); // demos lidas ao mesmo tempo (a conferência testa com 4)
 const LIMITE_DEMO_MIN = Number(process.env.LIMITE_DEMO_MINUTOS || 8); // uma demo que passa disso é interrompida
 const ATRASO_VALVE_MS = 3 * 86400e3; // até 3 dias depois da partida, "sem demo" é atraso da Valve: tentamos de novo, sem desistir
@@ -166,6 +167,25 @@ function placarVeio(m) {
     return `placar ${pl.length === 2 && pl[0] + pl[1] > 0 ? 'sim' : 'não'}, jogadores ${(res.account_ids || []).length}, abates ${tem(f.kills)}, mortes ${tem(f.deaths)}, assistências ${tem(f.assists)}, mapa ${w.game_map ? 'sim' : 'não'}, tipo ${(Number(res.game_type) || 0).toString(16)}`;
   } catch { return 'não deu para ver'; }
 }
+// placar antecipado: abates, mortes e assistências dos 10 jogadores, na ordem da Valve (os 5 primeiros são um time, os 5 últimos o outro)
+function lerPrevia(m) {
+  try {
+    const L = Array.isArray(m.roundstatsall) ? m.roundstatsall : [], f = L[L.length - 1], pl = ((f && f.team_scores) || []).map(Number);
+    const contas = (L.map((r) => r && r.reservation && r.reservation.account_ids).find((x) => Array.isArray(x) && x.length === 10) || []).map(Number);
+    if (contas.length !== 10 || pl.length !== 2 || !(pl[0] + pl[1] > 0)) return null;
+    const n = (x, i) => (Array.isArray(x) && Number.isInteger(Number(x[i])) ? Number(x[i]) : null);
+    const jog = contas.map((c, i) => ({ id: c > 0 ? String(76561197960265728n + BigInt(c)) : '', eq: i < 5 ? 0 : 1, k: n(f.kills, i), d: n(f.deaths, i), a: n(f.assists, i) }));
+    return jog.every((x) => x.k !== null && x.d !== null && x.a !== null) ? { placar: pl, jog } : null;
+  } catch { return null; }
+}
+// depois de ler a gravação: o placar antecipado estava certo? (só sim ou não, que o log é público)
+function previaBate(pv, r) {
+  const c = r.completas && r.completas[0];
+  if (!c || !Array.isArray(c.jog)) return 'sem quadro';
+  const de = new Map(c.jog.map((x) => [String(x.id), x])), eu = pv.jog.filter((x) => de.has(x.id));
+  const lado = eu.every((x) => pv.placar[x.eq] === c.placar[de.get(x.id).eq]), num = eu.filter((x) => { const y = de.get(x.id); return y.k === x.k && y.d === x.d && y.a === x.a; }).length;
+  return `placar do lado certo ${lado ? 'sim' : 'não'}, números iguais ${num} de ${eu.length}`;
+}
 // só baixa de endereços da Valve/Steam (a mesma regra da leitura normal)
 const DEMO_HOST = (u) => /^https?:\/\/[a-z0-9.-]+\.(valve\.net|steamcontent\.com|steamserver\.net|steamcdn-a\.akamaihd\.net)\//i.test(u);
 let esperandoValve = 0; // pedidos de endereço em aberto
@@ -181,7 +201,7 @@ function urlDaDemo(codigo, id, prazo = 45000) {
       // a resposta tem que ser desta partida, sempre
       const m = L.find((x) => String(x.matchid) === id);
       const url = acharUrlDemo(m);
-      if (url) res({ url, horario: Number(m.matchtime) ? Number(m.matchtime) * 1000 : Date.now(), rkGC: rankingsDaPartida(m), resumo: placarVeio(m) });
+      if (url) res({ url, horario: Number(m.matchtime) ? Number(m.matchtime) * 1000 : Date.now(), rkGC: rankingsDaPartida(m), resumo: placarVeio(m), previa: lerPrevia(m) });
     };
     solta = () => csgo.removeListener('matchList', aoReceber);
     csgo.on('matchList', aoReceber);
@@ -273,9 +293,15 @@ async function cuidar(pt, n, prontos = null) {
     horario = dados.horario;
     const tEnd = Date.now() - t0;
     if (!prontos) log(`  Partida ${n}: a Valve já mandou: ${dados.resumo}.`);
+    { const g = [...dados.rkGC.values()], q = (f) => g.filter((x) => Number(x && x[f]) >= 1000).length;
+      log(`  Partida ${n}: Premier Rating mandado pela Valve antes da gravação: ${q('rank_id')} de 10, com o ganho previsto ${q('rank_if_win')}, com a mudança ${g.filter((x) => Number(x && x.rank_change)).length}.`); }
+    // o placar vai na frente, sem segurar a leitura. Se falhar, a partida entra do jeito normal
+    if (!prontos && !CONFERIR && dados.previa && horario && Date.now() - horario < PREVIA_IDADE_MS)
+      worker('/interno/previa', { method: 'POST', body: JSON.stringify({ previa: { partida: pt.id, t: horario, ...dados.previa } }) }).then((x) => log(x && (x.ok === 'ok' || x.ok === true) ? `  Partida ${n}: placar no site ${seg(Date.now() - t0)} s depois de achar a partida.` : `  Partida ${n}: placar antecipado não aproveitado (${limpar(String((x && x.ok) || '?')).slice(0, 20)}).`), () => log(`  Partida ${n}: o placar antecipado não foi aceito (a partida segue normal).`));
     const r = await lerEmProcesso(pt, n, dados);
     if (r.texto) process.stdout.write(r.texto.split('\n').map(limpar).join('\n'));
     if (r.erro) throw new Error(r.erro);
+    if (dados.previa) log(`  Partida ${n}: placar antecipado x gravação: ${previaBate(dados.previa, r)}.`);
     if (!CONFERIR) await entregar(pt, r); else pt.ok = true;
     tempos.push(Date.now() - t0);
     log(`  Partida ${n}: endereço ${seg(tEnd)} s, download ${seg(r.tempo.baixar)} s, leitura ${seg(r.tempo.ler)} s, total ${seg(Date.now() - t0)} s. ${CONFERIR ? 'Conferência: nada gravado.' : `No site ${Math.round((Date.now() - horario) / 60000)} min depois do horário da partida.`}`);
@@ -290,6 +316,7 @@ async function cuidar(pt, n, prontos = null) {
     // sem demo: se a partida é recente, a Valve pode estar atrasada. Sem resposta e sem data, vale para a última partida da pessoa.
     const recente = horario ? Date.now() - horario < ATRASO_VALVE_MS : vez(pt) === 0 || !valveRespondeu;
     ruins.set(pt.id, semDemo && !recente ? 'indisponivel' : 'falha');
+    if (semDemo && !recente && !CONFERIR) worker('/interno/previa', { method: 'POST', body: JSON.stringify({ fora: [pt.id] }) }).catch(() => {});
     // o motivo vai para o log sem endereços nem números longos (códigos e ids), que o log é público
     const motivo = msg.replace(/https?:\/\/\S+/g, '[endereço]').replace(/\d{9,}/g, '#').replace(/\s+/g, ' ').slice(0, 110);
     log(`✖ partida ${n}/${total1}: ${!semDemo ? 'falhou (' + motivo + '), tentamos de novo na próxima' : recente ? 'a Valve ainda não liberou a demo, tentamos de novo na próxima' : 'demo indisponível (expirou)'}`);
