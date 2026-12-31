@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-s8CMyD3lKt5xCAjCQ2O+tNsMN5goE6aYkHizlfIg9Lw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-NzHYJRDEmHIbpFezrTep4ZQNBKQ0rGseFTH9v4bJtt4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -471,6 +471,17 @@ body.lock{overflow:hidden}
 .fonte-on small{display:block;margin-top:2px;color:var(--muted);font-size:14px}
 
 /* ---------- perfil ---------- */
+/* 30/12 (Juan): tela do convite, opção C */
+.ivt{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r-lg);overflow:hidden;background:var(--panel)}
+.ivt-e{padding:44px;display:grid;gap:24px;align-content:center;justify-items:start}
+.ivt-q{display:flex;align-items:center;gap:14px;font-size:16px;line-height:1.4;color:var(--muted)}.ivt-q strong{display:block;color:var(--text);font-size:19px;overflow-wrap:anywhere}.ivt-q span span{overflow-wrap:anywhere}
+.ivt-q .av,.ivt-q .cla-img{flex:none;width:60px;height:60px}.ivt-q>span{text-wrap:balance}
+.ivt h1{margin:0;font:800 clamp(33px,3.6vw,46px)/1.06 var(--disp);letter-spacing:-.01em;text-wrap:balance}.ivt h1 b{font-weight:inherit;color:var(--t-text)}
+.ivt-e p{margin:0;font-size:17px;line-height:1.55;color:var(--muted);text-wrap:pretty}.ivt-e p.ivt-n{font-size:14.5px;line-height:1.5}.ivt-e p.msg:empty{display:none}
+.ivt-e .btn{font-size:17px;min-height:54px;padding:0 26px}
+.ivt-d{padding:44px 44px 44px 84px;background:var(--t);color:var(--on-t);display:grid;gap:26px;align-content:center;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+.ivt-d h2{margin:0 0 5px;font:800 20px/1.25 var(--disp)}.ivt-d p{margin:0;font-size:16px;line-height:1.5;text-wrap:balance}
+@media(max-width:860px){.ivt{grid-template-columns:1fr}.ivt-e{padding:26px 22px;gap:20px}.ivt-e p{font-size:16px}.ivt-e .btn{width:100%;justify-content:center}.ivt-d{padding:40px 22px 30px;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%)}}
 .pagina{width:100%;max-width:640px;margin:0 auto}
 .caixa{display:grid;gap:16px;justify-items:start;padding:32px}
 .caixa h2{margin:0;font:800 clamp(30px,4vw,44px)/1.05 var(--disp);letter-spacing:-.03em}
@@ -3707,7 +3718,7 @@ function avisoPlano(j,manda,dono){
 }
 function contaAssinatura(){return ME&&ME.cobranca?'<h4>Assinatura</h4><div class="fonte-on"><div><b>O seu plano</b><small>Ver, trocar, cancelar ou pedir a devolução.</small></div><span class="fonte-bt"><a class="btn g sm" href="#/assinatura" data-acao="as-fechar">Abrir</a></span></div>':''}
 /* ----- política de privacidade e cookies (#/privacidade) ----- */
-var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='29 de dezembro de 2026';
+var RESP_NOME='Juan Souza',RESP_EMAIL='wazzycx@gmail.com',POL_DATA='30 de dezembro de 2026';
 function telaPrivacidade(){
  fecharGate();setCtx('Privacidade');document.title='Privacidade e cookies — Ranko';
  var L=function(itens){return '<ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
@@ -3740,6 +3751,7 @@ function telaPrivacidade(){
  +'<section id="pol-ver"><h2>Quem vê o quê</h2>'+L([
    '<b>Seu perfil e o histórico de partidas:</b> fechados por padrão. Só você e quem é do seu time. Em Opções você pode abrir ao público, e fechar de novo quando quiser.',
    '<b>Página do time:</b> só quem é do time.',
+   '<b>Tela do convite:</b> quem recebe o link vê o nome e a imagem do time, quantos membros ele tem, e o nome e a foto do dono.',
    '<b>Tela de uma partida:</b> só quem jogou a partida com a leitura ligada, ou é do time de alguém que jogou. Se o seu perfil é fechado, quem é de outro time vê o seu nome e os números daquela partida, sem o Premier Rating e sem o link para o perfil. Se a sua leitura está desligada, nas partidas novas dos outros aparece só o seu apelido de jogo.',
    '<b>Análises do Ranko Analyst:</b> a análise do time aparece para o time, sem o diagnóstico pessoal de ninguém. O diagnóstico pessoal aparece só para a própria pessoa.',
    '<b>Sua assinatura:</b> só você. No time, quem administra vê o nome de quem assina o Pro, e o dono vê quem do time tem um plano que serve para todos. Os valores e os dados do pagamento, ninguém vê.',
@@ -5406,7 +5418,7 @@ function cartaoConvite(c,dono){
   +'<div><h4>O que cada amigo faz</h4><ol><li><b>Abre o link</b> e entra com a Steam.</li><li><b>Liga as partidas</b> no próprio perfil, com dois códigos da Steam. O perfil mostra onde pegar.</li><li><b>Aceita o Ranko como amigo</b> na Steam, para o Premier Rating aparecer.</li></ol></div></section>';
 }
 function mensagemConvite(c){
- return 'Entra no Ranko da nossa galera ('+c.nome+')!\n\n1) Abra o link e entre com a Steam:\n'+SITE+'#/convite/'+(c.convite||'')+'\n\n2) Na tela seguinte, cole os dois códigos que a Steam mostra (a tela explica onde pegar). Leva 2 minutos e já puxa as suas últimas partidas (até 8, dos últimos 30 dias).\n\n3) Aceite o convite de amizade do Ranko na Steam, para o seu Premier Rating aparecer.\n\nA senha da Steam nunca passa pelo Ranko.';
+ return 'Entra no Ranko do nosso time ('+c.nome+')! Ele lê as nossas partidas de CS2 e mostra quem carregou e quem alastrou na semana.\n\nÉ grátis, e o login é na página da própria Steam:\n'+SITE+'#/convite/'+(c.convite||'');
 }
 
 
@@ -5779,13 +5791,14 @@ function telaConvite(cod,meu){
  chamar('GET','/convite/'+encodeURIComponent(cod)).then(function(r){
   if(meu!==TOK)return;
   if(!r.ok){view(pagina('<h2>Convite <u>inválido</u></h2>','<p>'+esc(r.j.erro||'Esse convite não existe mais.')+' Peça um link novo para alguém que administra o time.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':'')));return}
-  var c=r.j.cla,topo='<div class="cla-row" style="width:100%">'+claImg(c,'lg')+'<div><small style="margin:0 0 6px">Você foi convidado para</small><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros</small></div></div>';
-  var corpo;
-  if(!SES)corpo='<p>Entre com a sua conta Steam para aceitar o convite. A senha nunca passa por aqui.</p>'+loginBtn('Entrar com a Steam e aceitar');
+  var c=r.j.cla,d=c.dono,corpo,fim='<p class="ivt-n">Você entra no time na hora e decide depois se liga as suas partidas.</p>';
+  if(!SES)corpo=loginBtn('Entrar com a Steam e aceitar')+fim;
   else if(ME&&ME.cla)corpo='<p>Você já está no time <b>'+esc(ME.cla.nome)+'</b>. Cada jogador fica em um time só: saia dele no seu perfil para aceitar este convite.</p><a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>';
   else if(c.cheio)corpo='<p>Este time já está cheio ('+c.max+' membros).</p>';
-  else corpo='<p>Ao entrar, o seu perfil e os seus números passam a aparecer na página do time.</p><button class="btn y" type="button" data-acao="aceitar" data-cod="'+esc(cod)+'">Entrar no time</button><p class="msg" id="msg-conv"></p>';
-  view(pagina('<h2>Convite <u>para o time</u></h2>',topo+corpo));
+  else corpo='<button class="btn y" type="button" data-acao="aceitar" data-cod="'+esc(cod)+'">Entrar no time</button>'+fim+'<p class="msg" id="msg-conv"></p>';
+  view('<div class="ivt"><section class="ivt-e"><div class="ivt-q">'+(d?av({avatar:d.avatar,apelido:String(d.nome||'?')},'lg'):claImg(c,'lg'))+'<span>Você foi convidado para o time<strong>'+esc(c.nome)+'</strong><span>'+(d?'de '+esc(d.nome)+', com ':'com ')+plN(c.total,'membro','membros')+'</span></span></div>'
+   +'<h1>Bora ver quem <b>carrega o time?</b></h1><p>O Ranko lê as partidas de CS2 da galera e mostra o destaque da semana, os mapas da sorte e quem mais alastrou.</p>'+corpo+'</section>'
+   +'<section class="ivt-d" aria-label="Antes de entrar"><div><h2>É seguro?</h2><p>O login abre na página da Steam. O Ranko nunca vê a sua senha e não mexe na sua conta.</p></div><div><h2>É pago?</h2><p>Entrar no time é grátis e não pede cartão. Existe plano pago, só para quem quiser mais.</p></div><div><h2>O que o time vê?</h2><p>O seu nome e a sua foto da Steam. Os números das partidas, só se você ligar a leitura.</p></div></section></div>');
  });
 }
 
