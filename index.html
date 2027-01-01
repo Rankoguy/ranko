@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-JOPMpUwto7BcVdGUMKp9bjn0hbIypbKhBrkFZnjTa50='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-J9IkWaNPNSSDV5jvuQnc1QVJsZ0H8/VDKIqfHbd+bs4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3093,9 +3093,10 @@ var CATP=[
 ];
 var pzi=0;
 function temDadoP(c,L){return c.k?(L||P).some(function(p){return p.podio&&p.podio[c.k]!=null}):(L||P).some(function(p){return c.g(p)>0})}
-/* 21/12 (Juan): na season, os pontos são a soma das etapas (fotografia final de cada mês + o mês em andamento), calculada no servidor; semana e mês seguem a fotografia do momento */
+/* 21/12 (Juan): na season, os pontos são a soma das etapas (fotografia final de cada mês + o mês em andamento), calculada no servidor; a semana segue a fotografia do momento. 01/01/2027 (Juan): a partir da Season 6, o mês é a soma das semanas (pontos_mes, também do servidor) */
 function porEtapas(){return modo==='geral'&&ETAPAS&&ETAPAS.n===SEASON_N}
-function ptsDe(L,qual){var f=qual==='a'?pontosAlastro(L):pontosPodio(L);if(!porEtapas())return f;var m=ETAPAS[qual]||{},pts={};L.forEach(function(p){pts[p.steam64]=m[p.steam64]||0});return {pts:pts,lid:f.lid}}
+function mesSomado(){return modo==='mes'&&!!PTS_MES&&PTS_MES.inicio===cicloMes().inicio}
+function ptsDe(L,qual){var f=qual==='a'?pontosAlastro(L):pontosPodio(L),src=porEtapas()?ETAPAS:mesSomado()?PTS_MES:null;if(!src)return f;var m=src[qual]||{},pts={};L.forEach(function(p){pts[p.steam64]=m[p.steam64]||0});return {pts:pts,lid:f.lid}}
 function pontosPodio(L){
  var pts={},lid={};L.forEach(function(p){pts[p.steam64]=0});
  CATP.forEach(function(c){if(!temDadoP(c,L))return;var o=order(c,L);o.forEach(function(p){var vp=c.g(p);if(vp>0)pts[p.steam64]+=L.length-o.filter(function(y){return c.g(y)>vp}).length});if(c.g(o[0])>0)(lid[o[0].steam64]=lid[o[0].steam64]||[]).push(c.t)});
@@ -3136,6 +3137,12 @@ function explicaPontos(tipo,n,cats){
   +'\n• Cada mês é uma etapa. No fim do mês, os pontos que cada um tinha naquele mês ficam guardados.'
   +'\n• Os pontos da season são a soma das etapas que já fecharam mais os pontos do mês em andamento. Por isso nunca são menores que os do mês.'
   +'\n• Dentro de cada mês, a conta é a mesma da tela do mês.';
+ if(mesSomado())base=(tipo==='alastro'?'Quem mais alastrou o time no mês. Quanto mais alto na lista, pior.':'Quem mais mandou bem no time no mês. Quanto mais alto na lista, melhor.')
+  +'\n\nComo funcionam os pontos do mês'
+  +'\n• Os pontos do mês são a soma dos pontos de cada semana.'
+  +'\n• Semana fechada fica guardada. A semana em andamento entra na soma e ainda pode mudar.'
+  +'\n• Na semana, pontua quem tem 2 partidas do time ou mais. Se ninguém chegou a 2, vale quem jogou.'
+  +'\n• Para aparecer na lista do mês, são 5 partidas. Os pontos das semanas não se perdem: entram todos quando a pessoa chega a 5.';
  return base+(tipo==='alastro'?'\n\nAs contagens usam o total do período. Não fica vivo é mortes por round.':'\n\nAbates de AWP, Estrelas e Assistência de flash usam o total do período: quem joga mais tem mais chance de pontuar. Rating, Mira de ouro e Dano de utilitária são médias por partida.');
 }
 function setDica(sec,t){if(el(sec))el(sec).setAttribute('data-tip',t)}
@@ -3146,7 +3153,7 @@ function drawBrilho(){
  if(!t||!pts[t.steam64]){el('brilho').removeAttribute('data-p');el('brilho').innerHTML='<div class="k">Quem mais brilhou</div><b class="big">Ninguém ainda</b><p>Os pontos aparecem quando alguém jogar no período.</p>';return}
  var lt=lid[t.steam64]||[];
  el('brilho').setAttribute('data-p',t.steam64);
- el('brilho').innerHTML=av(t,'xl','ring-ct')+'<div class="k">'+(modo==='mes'?'Quem mais brilhou no mês':modo==='semana'?'Quem mais brilhou na semana':'Quem mais brilhou na season')+'</div><b class="big">'+esc(t.apelido)+'</b><p>'+pts[t.steam64]+(porEtapas()?' pontos de pódio na season, somando os meses':' pontos de pódio somando as categorias')+(lt.length?'. Lidera em '+esc(lt.join(', ')):'')+'.</p>'+miniRank(P,pts,'Do 2º ao 5º no Pódio');
+ el('brilho').innerHTML=av(t,'xl','ring-ct')+'<div class="k">'+(modo==='mes'?'Quem mais brilhou no mês':modo==='semana'?'Quem mais brilhou na semana':'Quem mais brilhou na season')+'</div><b class="big">'+esc(t.apelido)+'</b><p>'+pts[t.steam64]+(porEtapas()?' pontos de pódio na season, somando os meses':mesSomado()?' pontos de pódio no mês, somando as semanas':' pontos de pódio somando as categorias')+(lt.length?'. Lidera em '+esc(lt.join(', ')):'')+'.</p>'+miniRank(P,pts,'Do 2º ao 5º no Pódio');
  setDica('podio',explicaPontos('podio',P.length,CATP.filter(function(c){return temDadoP(c,P)}).length));
 }
 
@@ -3421,6 +3428,11 @@ function cartaoInicio(){
  var ok='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  var L=[[n>=3,'Ter 3 pessoas no time',n>=3?'':n+' de 3'],[lig>=3,'Ligar a leitura das partidas de pelo menos 3',lig>=3?'':lig+' de 3'],[false,'Jogar uma partida com 3 ou mais do time juntos','']];
  return '<div class="sp ini-c"><h3>Falta pouco para os números do time</h3><ol>'+L.map(function(x,i){return '<li class="'+(x[0]?'ok':'')+'"><span class="ini-n">'+(x[0]?ok:i+1)+'</span><span>'+x[1]+(x[0]?'<span class="so-leitor"> (feito)</span>':'')+'</span>'+(x[2]?'<em>'+x[2]+'</em>':'')+'</li>'}).join('')+'</ol><small>Depois da partida, os números chegam em poucos minutos.</small></div>'}
+/* 01/01/2027 (Juan): no Pro não há Pódio nem Alastro. Os 3 melhores ratings do período que fechou, no mesmo quadro do período em andamento */
+function topRating(L,tit,pe){
+ var M=(CLA_ATUAL&&CLA_ATUAL.membros)||[];
+ return '<div class="sp mv sp-top"><div class="sp-k">'+svg('Líder do ranking')+tit+'</div><ol class="sp-l">'+L.map(function(x,i){var m=M.filter(function(y){return x.steam64&&y.steam64===x.steam64})[0],n=x.partidas||0;
+  return '<li class="'+(i?'':'l1')+'"'+(m?' data-p="'+x.steam64+'"':'')+'><span class="sp-n">'+(i+1)+'º</span>'+av({avatar:m&&m.avatar,apelido:x.nome||'Jogador'},i?'m':'xl',i?'':'ring-ct')+'<span class="sp-i"><b title="'+esc(x.nome||'Jogador')+'">'+esc(x.nome||'Jogador')+'</b><small>'+n+(n===1?' partida':' partidas')+'</small></span><span class="sp-r">'+f(x.hltv,2)+'</span></li>'}).join('')+'</ol><small>'+pe+'</small></div>'}
 function periodoVazio(t){
  var c=t==='mes'?cicloMes():cicloSemana(),nome=t==='mes'?'mês':'semana',na=t==='mes'?'neste mês':'nesta semana';
  /* 17/12: depois do reset, até a primeira partida: "fechou, aguardando nova partida" e quem carregou o período que fechou, com brilho passando */
@@ -3429,7 +3441,7 @@ function periodoVazio(t){
  var msg=fem+'. Os novos destaques começam a contar na próxima partida.';
  var em=t==='mes'?'no mês':'na semana',camp='',alas='';
  var pessoa=function(x){var mm=null;(CLA_ATUAL.membros||[]).forEach(function(y){if(y.steam64===x.steam64)mm=y});return mm};
- if(cs&&cs.apurando)camp='<div class="sp sp-camp"><div class="sp-k">Apurando quem carregou</div><div class="sp-b"><div><b>'+(cs.apurando.esperando?'Falta uma análise':'Sai em até 1 hora')+'</b><span>'+(cs.apurando.esperando?'O resultado sai assim que a última partida do time for lida.':'O Ranko lê as últimas partidas e o resultado aparece aqui.')+'</span></div></div></div>';
+ if(cs&&cs.apurando)camp='<div class="sp sp-camp"><div class="sp-k">'+(proOn()?'Apurando o melhor rating':'Apurando quem carregou')+'</div><div class="sp-b"><div><b>'+(cs.apurando.esperando?'Falta uma análise':'Sai em até 1 hora')+'</b><span>'+(cs.apurando.esperando?'O resultado sai assim que a última partida do time for lida.':'O Ranko lê as últimas partidas e o resultado aparece aqui.')+'</span></div></div></div>';
  else if(acabou){
   if(ult.carregou){var x=ult.carregou,mm=pessoa(x);
    camp='<div class="sp sp-camp brilho"'+(mm?' data-p="'+x.steam64+'" tabindex="0"':'')+'><div class="sp-k">Carregou '+em+'</div><div class="sp-b">'+av({avatar:mm&&mm.avatar,apelido:x.nome||'Jogador'},'xl','')+'<div><b>'+esc(x.nome||'Jogador')+'</b><span>'+(x.pontos!=null?x.pontos+' pontos de pódio'+(x.lidera&&x.lidera.length?' - lidera em '+esc(x.lidera.join(', ')):''):'')+'</span></div></div></div>'}
@@ -3445,7 +3457,9 @@ function periodoVazio(t){
  if(inicio)msg='Os números aparecem depois da primeira partida do time.';
  if(!inicio&&!camp&&!(cs&&cs.apurando))camp='<div class="sp sp-camp"><div class="sp-k">Carregou '+em+'</div><div class="sp-b"><div><b>Ninguém</b><span>Ninguém jogou com o time '+(t==='mes'?'no mês que fechou':'na semana que fechou')+'.</span></div></div></div>';
  var temDest=camp.indexOf('sp-camp brilho')>-1;
- el('spot').innerHTML=inicio?cartaoInicio():'<div class="sp-fh"><b>'+fem+(temDest?'. Veja os destaques:':'')+'</b></div>'+camp+alas+'<div class="sp-pe">Os novos destaques começam a contar na próxima partida.</div>';
+ if(proOn()&&!inicio&&!(cs&&cs.apurando)){alas='';var tr3=(acabou&&ult.melhor)||[];temDest=tr3.length>0;
+  camp=temDest?topRating(tr3,'Melhor rating '+(t==='mes'?'do mês':'da semana'),'Os novos números começam a contar na próxima partida.'):'<div class="sp sp-camp"><div class="sp-k">Melhor rating</div><div class="sp-b"><div><b>Ninguém</b><span>Ninguém jogou com o time '+(t==='mes'?'no mês que fechou':'na semana que fechou')+'.</span></div></div></div>'}
+ el('spot').innerHTML=inicio?cartaoInicio():'<div class="sp-fh"><b>'+fem+(temDest?(proOn()?'. Veja os melhores ratings:':'. Veja os destaques:'):'')+'</b></div>'+camp+alas+(proOn()&&temDest?'':'<div class="sp-pe">Os novos destaques começam a contar na próxima partida.</div>');
  el('rk-p').textContent=textoCiclo(t)+'.';if(el('rk-t'))el('rk-t').textContent=t==='mes'?'Ranking do mês':'Ranking da semana'; /* 19/12: o título não era trocado quando o período estava vazio */
  el('rows').innerHTML='<tr><td colspan="9" class="note">'+esc(msg)+'</td></tr>';
  ['cards','cards2','zl','lider','pl','pchips','chips'].forEach(function(k){if(el(k))el(k).innerHTML=''});
@@ -3501,7 +3515,7 @@ function init(d){
  var t=P.reduce(function(m,p){return pts[p.steam64]>pts[m.steam64]?p:m},P[0]);
  el('troll').setAttribute('data-p',t.steam64);
  if(!pts[t.steam64]){el('troll').removeAttribute('data-p');el('troll').innerHTML='<div class="k">Quem mais alastrou</div><b class="big">Ninguém ainda</b><p>O alastro aparece conforme as partidas do time forem lidas.</p>'}
- else el('troll').innerHTML=av(t,'xl','ring-red')+'<div class="k">'+(modo==='mes'?'Quem mais alastrou no mês':modo==='semana'?'Quem mais alastrou na semana':'Quem mais alastrou na season')+'</div><b class="big">'+esc(t.apelido)+'</b><p>'+pts[t.steam64]+(porEtapas()?' pontos de alastro na season, somando os meses.':' pontos de alastro somando as categorias que já têm dado.')+'</p>'+miniRank(P,pts,'Do 2º ao 5º no Alastro');
+ else el('troll').innerHTML=av(t,'xl','ring-red')+'<div class="k">'+(modo==='mes'?'Quem mais alastrou no mês':modo==='semana'?'Quem mais alastrou na semana':'Quem mais alastrou na season')+'</div><b class="big">'+esc(t.apelido)+'</b><p>'+pts[t.steam64]+(porEtapas()?' pontos de alastro na season, somando os meses.':mesSomado()?' pontos de alastro no mês, somando as semanas.':' pontos de alastro somando as categorias que já têm dado.')+'</p>'+miniRank(P,pts,'Do 2º ao 5º no Alastro');
  setDica('zoeira',explicaPontos('alastro',P.length,CAT.filter(function(c){return !c.fora&&temDado(c,P)}).length));
  if(!el('chips').getAttribute('data-ok')){el('chips').setAttribute('data-ok','1');el('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){zi=+b.getAttribute('data-i');drawZ();posDraw()}})}
  if(el('pchips')&&!el('pchips').getAttribute('data-ok')){el('pchips').setAttribute('data-ok','1');el('pchips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){pzi=+b.getAttribute('data-i');drawP();posDraw()}})}
@@ -4589,7 +4603,7 @@ function telaCla(slug,meu){
   if(r.j&&r.j.fechado){view(pagina('<h2>Time <u>fechado</u></h2>','<p>Só quem é do time consegue ver esta página. Se você recebeu um convite, abra o link que a galera mandou.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':loginBtn()+' <a class="btn g" href="#/time/'+CLA_PADRAO+'">Ver o time de exemplo</a>')));return}
   if(!r.ok){view(pagina('<h2>Algo <u>deu errado</u></h2>','<p>'+esc(r.j.erro||'Não consegui carregar o time.')+'</p>'));return}
   CLA_ATUAL=r.j;
-  if(r.j.season){SEASON_N=r.j.season.n;SEASON_INI=r.j.season.inicio;SEASON_FIM=r.j.season.fim||null;SEASON_ANT=r.j.season.ant||null}ETAPAS=r.j.etapas||null;
+  if(r.j.season){SEASON_N=r.j.season.n;SEASON_INI=r.j.season.inicio;SEASON_FIM=r.j.season.fim||null;SEASON_ANT=r.j.season.ant||null}ETAPAS=r.j.etapas||null;PTS_MES=r.j.pontos_mes||null;
   var c=r.j.cla,dono=!!(SES&&c.dono===SES.sid),meuCla=!!(ME&&ME.cla&&ME.cla.slug===c.slug);
   var manda=dono||(meuCla&&mandaNoTime());document.body.classList.toggle('so-dono',manda);
   var bar='<div class="clabar">'+claFoto(c,'gr')+'<div><div class="cn">'+esc(c.nome)+'</div><small>'+c.total+'/'+c.max+' membros</small></div><div class="gr"><div class="per modo-t" id="modo-t" role="group" aria-label="Modo do time"><button type="button" data-mt="simples">Simples</button><button type="button" data-mt="pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+STAR+'</svg>Pro</button></div>'
@@ -4631,10 +4645,10 @@ function faixaCampeaoSeason(j){
  var cs=j&&j.ciclos;if(!SEASON_FIM||!cs||Date.now()<SEASON_FIM)return ''; /* 21/12: a faixa só aparece depois que a season fecha de verdade */
  if(cs.season_apurando)return '<section class="cs-faixa"><div><small>Season '+(SEASON_N||'')+' encerrada</small><b>Apurando o campeão da season…</b><p>'+(cs.season_esperando?'Falta a análise de uma partida do time. O resultado sai assim que ela for lida.':'O resultado sai em até 1 hora depois do fechamento.')+'</p></div></section>';
  var s=cs.season;if(!s||s.n!==SEASON_N)return '';
- var x=s.carregou,m=null;if(x)(j.membros||[]).forEach(function(y){if(y.steam64===x.steam64)m=y});
+ var pro=proOn(),x=pro?(s.melhor||[])[0]:s.carregou,m=null;if(x)(j.membros||[]).forEach(function(y){if(y.steam64===x.steam64)m=y});
  return '<section class="cs-faixa"'+(x&&m?' data-p="'+x.steam64+'" tabindex="0"':'')+'>'+(x?av({avatar:m&&m.avatar,apelido:x.nome||'Jogador'},'xl',''):'')
-  +'<div><small>Campeão da Season '+(s.n||'')+'</small><b>'+(x?esc(x.nome||'Jogador'):'Ninguém fechou a season com '+(s.minimo||5)+' partidas')+'</b>'
-  +(x?'<p>'+x.pontos+' pontos de pódio na season'+(x.lidera&&x.lidera.length?' - lidera em '+esc(x.lidera.join(', ')):'')+'. '+x.partidas+' partidas do time.</p>':'')
+  +'<div><small>'+(pro?'Melhor rating da Season ':'Campeão da Season ')+(s.n||'')+'</small><b>'+(x?esc(x.nome||'Jogador'):'Ninguém fechou a season com '+(s.minimo||5)+' partidas')+'</b>'
+  +(x?'<p>'+(pro?'Rating '+f(x.hltv,2)+' na season':x.pontos+' pontos de pódio na season')+(!pro&&x.lidera&&x.lidera.length?' - lidera em '+esc(x.lidera.join(', ')):'')+'. '+x.partidas+' partidas do time.</p>':'')
   +'<p class="cs-sub">A próxima season começa quando a Valve abrir. Enquanto isso, a semana e o mês continuam valendo.</p></div></section>';
 }
 function textoRegraCiclos(cs,pro){
@@ -4679,6 +4693,8 @@ function aplicarModoTime(){
  document.body.classList.toggle('modo-pro',pro);
  if(el('visao'))desenharVG();
  if(el('spot')&&typeof P!=='undefined'&&P&&P.length)try{spotlight()}catch(x){} /* 21/12: o destaque do Pro é o rating */
+ else if(el('spot')&&DADOS&&modo!=='geral')try{periodoVazio(modo)}catch(x){} /* 01/01/2027: o período que fechou também troca com o modo */
+ var fx=document.querySelector('.cs-faixa');if(fx&&CLA_ATUAL){var nf=faixaCampeaoSeason(CLA_ATUAL);if(nf)fx.outerHTML=nf}
  var hp=document.querySelector('#painel p[data-per]');if(hp){var pp=hp.getAttribute('data-per');hp.textContent=pro?'Quem tem o melhor rating '+pp+'.':'Quem está carregando o time e quem mais alastrou '+pp+'.'}
  [].forEach.call(document.querySelectorAll('#modo-t [data-mt]'),function(b){var on=(b.getAttribute('data-mt')==='pro')===pro;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
 }
@@ -5393,7 +5409,7 @@ function posInit(){
  desenharMenus();
 }
 function posDraw(){[].forEach.call(document.querySelectorAll('#view [data-p]:not([tabindex])'),function(e){e.tabIndex=0;e.setAttribute('role','button')})}
-var SEASON_N=null,SEASON_INI=null,SEASON_FIM=null,SEASON_ANT=null,ETAPAS=null; /* 13/12: "Geral" virou a season do Premier (vem do servidor) */
+var SEASON_N=null,SEASON_INI=null,SEASON_FIM=null,SEASON_ANT=null,ETAPAS=null,PTS_MES=null; /* 13/12: "Geral" virou a season do Premier (vem do servidor) */
 function renderPer(){
  var b=el('per');if(!b)return;
  b.innerHTML=[['semana','Semana'],['mes','Mês'],['geral',SEASON_N?'Season '+SEASON_N:'Season']].map(function(x){
