@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-VZ2uJ9k+FgcYgrHGXEowD7CEhKQZFCAccKgWyZ7GErc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-v6/tVEt1/H1yxvY4YDWoYPEgBaZtI9tPNyMQM1qd+aI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1055,7 +1055,7 @@ a.hx-r:hover .hx-an,a.hx-r:focus-visible .hx-an{border-color:var(--t);background
 .dx-t th{color:var(--muted);font:600 12px var(--body);border-bottom:1px solid var(--line)}
 .dx-t th:first-child,.dx-t td:first-child{text-align:left;padding-left:20px;position:sticky;left:0;background:var(--panel);z-index:1}
 .dx-t th.c,.dx-t td.c{text-align:center}
-.dx-t tr+tr td{border-top:1px solid var(--line)}
+.dx-t tr+tr td{border-top:1px solid var(--line)}.dx-tc{display:none}
 .dx-t td{font:700 16px var(--body)}
 .dx-t tr.eu td{background:color-mix(in srgb,var(--t) 8%,var(--panel))}
 .dx-t .z{color:var(--dim);font-weight:500}
@@ -2134,8 +2134,8 @@ body{background:var(--bg)}
 /* planos */
 #cla-abas a:has(.ic-cad) .ic:not(.ic-cad){display:none}
 .tv-faixa .tv-card{position:static;transform:none;inset:auto;width:auto;max-width:none;margin:0;box-shadow:none}
-#oferta:not(.of-on){display:none!important}.tv-ti{width:min(600px,calc(100% - 32px))}.tv-q{margin:0 0 14px;font:500 15px/1.45 var(--body);color:var(--muted);text-wrap:balance}.tv-q b{display:inline;font:700 15px var(--body);color:var(--text)}.tv-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tv-o1{grid-template-columns:minmax(0,1fr)}.tv-op{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:6px 12px;align-items:baseline;padding:16px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--panel2)}.tv-op>b{font:800 18px var(--disp)}.tv-pr{font:700 16px var(--body);white-space:nowrap}.tv-pr small{font:500 14px var(--body);color:var(--muted)}.tv-op p{grid-column:1/-1;margin:0 0 8px;font:500 15px/1.4 var(--body);color:var(--muted);text-wrap:balance}.tv-op .btn{grid-column:1/-1;justify-content:center}@media(max-width:760px){.tv-ops{grid-template-columns:minmax(0,1fr)}.tv-ti{padding:18px 16px}.an-pago:has(.tv-ti),.tv-ana:has(.tv-ti){min-height:0;overflow:visible}:is(.an-pago,.tv-ana):has(.tv-ti) .tv-borrado{display:none}:is(.an-pago,.tv-ana) .tv-ti{position:static;transform:none;width:auto;box-shadow:none}}@media(min-width:761px){.an-pago:has(.tv-ti){min-height:480px}.an-pago:has(.tv-ti) .tv-borrado{max-height:480px}}.tv-full{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.tv-full b{display:inline;font:700 14px var(--body);color:var(--text)}
-#cla-abas a .ic-cad{fill:none;stroke:currentColor;stroke-width:2}
+#oferta:not(.of-on){display:none!important}body.pro-trava .cla-folha>:not(#oferta),body.pro-trava #per{display:none!important}body.pro-trava #oferta{display:block!important}.tv-gr{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font:500 14px/1.45 var(--body);color:var(--muted)}.tv-gr .lk{padding:0;border:0;background:none;color:var(--t-text);font:700 14px var(--body);text-decoration:underline;cursor:pointer;white-space:nowrap}#oferta .tv-ana{min-height:600px}.tv-ti{width:min(600px,calc(100% - 32px))}.tv-q{margin:0 0 14px;font:500 15px/1.45 var(--body);color:var(--muted);text-wrap:balance}.tv-q b{display:inline;font:700 15px var(--body);color:var(--text)}.tv-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tv-o1{grid-template-columns:minmax(0,1fr)}.tv-op{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:6px 12px;align-items:baseline;padding:16px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--panel2)}.tv-op>b{font:800 18px var(--disp)}.tv-pr{font:700 16px var(--body);white-space:nowrap}.tv-pr small{font:500 14px var(--body);color:var(--muted)}.tv-op p{grid-column:1/-1;margin:0 0 8px;font:500 15px/1.4 var(--body);color:var(--muted);text-wrap:balance}.tv-op .btn{grid-column:1/-1;justify-content:center}@media(max-width:760px){.tv-ops{grid-template-columns:minmax(0,1fr)}.tv-ti{padding:18px 16px}.an-pago:has(.tv-ti),.tv-ana:has(.tv-ti){min-height:0;overflow:visible}:is(.an-pago,.tv-ana):has(.tv-ti) .tv-borrado{display:none}:is(.an-pago,.tv-ana) .tv-ti{position:static;transform:none;width:auto;box-shadow:none}}@media(min-width:761px){.an-pago:has(.tv-ti){min-height:480px}.an-pago:has(.tv-ti) .tv-borrado{max-height:480px}}.tv-full{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.tv-full b{display:inline;font:700 14px var(--body);color:var(--text)}
+#cla-abas a .ic-cad{fill:none;stroke:currentColor;stroke-width:2}@media(max-width:640px){#cla-abas a:not([data-aba=pro]) .ic-cad{display:none}}.tv-ti>b{text-wrap:balance}
 /* celular: o nome inteiro no ranking */
 @media(max-width:640px){
  .cla-folha #ranking .pl{flex-wrap:wrap;row-gap:4px}.cla-folha #ranking .pl .pl-n{max-width:none;overflow:visible;text-overflow:clip;white-space:normal}
@@ -2391,7 +2391,7 @@ body{background:var(--bg)}
 @media(min-width:761px){.me-card .aba-p[data-aba=desempenho]>.dr-sec.wide,.me-card .aba-p[data-aba=desempenho] .me-body>.dr-sec.wide{padding-top:44px;padding-bottom:48px}.jg-s+.jg-s{margin:48px -32px 0;padding:44px 32px 0;border-top:1px solid var(--line)}}
 @media(max-width:760px){.me-card .aba-p[data-aba=desempenho]>.dr-sec.wide,.me-card .aba-p[data-aba=desempenho] .me-body>.dr-sec.wide{padding-top:32px;padding-bottom:36px}.jg-s+.jg-s{margin:36px -20px 0;padding:32px 20px 0;border-top:1px solid var(--line)}}
 .jg-p{margin:-6px 0 18px;color:var(--muted);font:500 15px/1.5 var(--body)}.jg.jg4{margin-bottom:0}
-@media(min-width:761px){.dx-t th:nth-child(2){padding-left:0}}
+@media(min-width:761px){.dx-t th:nth-child(2){padding-left:0}}@media(min-width:641px){.dx-t.tc table{min-width:1200px}}@media(min-width:641px) and (max-width:1310px){.dx-t.tc .dx-eq{min-width:1200px}}@media(max-width:640px){.dx-t.tc td{vertical-align:top;padding-bottom:12px}.dx-t.tc td:first-child,.dx-t.tc .dx-j,.dx-t.tc .nm{overflow:visible}.dx-t.tc .dx-j{align-items:flex-start}.dx-t .dx-tc{display:block;width:max-content;margin-top:3px;font:500 14px/1.3 var(--body);color:var(--muted);white-space:nowrap}}
 @media(min-width:901px){.a2-g>.a2-c:not(.a2-1){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:22px;align-content:start}.a2-g>.a2-c:not(.a2-1) .a2-f{margin-top:0}}
 /* 27/12: caça aos bugs */
 /* foco do teclado: no claro, a cor de destaque some no fundo; em cima da cor de destaque, também */
@@ -4193,7 +4193,7 @@ function mostrarAba(aba){
  /* 21/12: Mapas é sempre a season inteira (na semana quase não há partida por mapa), então o filtro some ali */
  if(aba==='mapas')setTimeout(mpArruma,0);var pr=el('per');if(pr)pr.classList.toggle('per-off',ROTA.t==='cla'&&aba==='mapas');
  if(nav.scrollWidth>nav.clientWidth){var at=nav.querySelector('a.on');if(at)nav.scrollLeft=at.offsetLeft-nav.offsetLeft-24}
- ABA_ATUAL=aba;setActive(aba);if(ROTA.t==='cla'&&typeof marcarAbasPagas==='function')marcarAbasPagas();if(el('nav'))el('nav').innerHTML=navLateral();
+ ABA_ATUAL=aba;setActive(aba);if(ROTA.t==='cla'&&typeof marcarAbasPagas==='function'){marcarAbasPagas();desenharOferta()}if(el('nav'))el('nav').innerHTML=navLateral();
  var topo=nav.getBoundingClientRect().top;if(topo<0)nav.scrollIntoView({block:'start'});
 }
 var ABA_ATUAL=null;
@@ -4705,7 +4705,7 @@ var PRO_HTML='<section id="pro" class="pro-sec"><div class="sh menor"><div><h2>A
 function aplicarModoTime(){
  var pro=proOn();
  var na=el('cla-abas');if(na&&CLA_ATUAL){na.outerHTML=navAbas('cla-abas','#/time/'+encodeURIComponent(CLA_ATUAL.cla.slug),abasCla());if(PAG&&PAG.t==='cla')setTimeout(function(){mostrarAba(ABA_ATUAL);desenharMenus()},0)}
- document.body.classList.toggle('modo-pro',pro);
+ document.body.classList.toggle('modo-pro',pro);desenharOferta();marcarAbasPagas();
  if(el('visao'))desenharVG();
  if(el('spot')&&typeof P!=='undefined'&&P&&P.length)try{spotlight()}catch(x){} /* 21/12: o destaque do Pro é o rating */
  else if(el('spot')&&DADOS&&modo!=='geral')try{periodoVazio(modo)}catch(x){} /* 01/01/2027: o período que fechou também troca com o modo */
@@ -5704,24 +5704,25 @@ function eh10(p){return !!p&&p.hltv!=null&&p.hltv_v==='1.0'&&Date.now()>=RT2_PER
 var MIN_RANK=5,FORA=[],MIN_PER=1; /* partidas mínimas para disputar o ranking geral (decisão do Juan, 21/11) */
 function rot2(){return Date.now()>=RT2_PERFIL?'Rating 2.0':'Rating HLTV'}
 function rating2(k,d,a,adr,kast,R){if(!R||kast==null||adr==null)return null;var kpr=k/R,dpr=d/R,apr=a/R,imp=2.13*kpr+0.42*apr-0.41;return 0.0073*kast*100+0.3591*kpr-0.5329*dpr+0.2372*imp+0.0032*adr+0.1587}
-var DX_R=0,DX_T=0;
+var DX_R=0,DX_T=0,DX_TC=false; /* 02/01/2027 (Juan): trades e clutches no placar; partida antiga, sem a análise guardada, fica sem as duas colunas */
+function dxTC(p){return DX_TC&&p.tr!=null?'<em class="dx-tc">'+mnPl(p.tr,'trade','trades')+(p.cl&&p.cl[1]?', '+p.cl[0]+'/'+p.cl[1]+(p.cl[1]===1?' clutch':' clutches'):'')+'</em>':''}
 function ratingJog(p,R){if(!R)return null;var m2=p.m2||0,m3=p.m3||0,m4=p.m4||0,m5=p.m5||0,m1=p.m1!=null?p.m1:Math.max(0,p.k-2*m2-3*m3-4*m4-5*m5);
  return (p.k/R/0.679+0.7*((R-p.d)/R/0.317)+(m1+4*m2+9*m3+16*m4+25*m5)/R/1.277)/2.7}
 function linhaJog(p,focoId){
- var nome=p.steam64?'<a class="dx-j" href="#/jogador/'+p.steam64+'" title="'+esc(p.nome)+'">'+av({avatar:p.avatar,apelido:p.nome},'sm')+'<span class="nm"><span>'+esc(p.nome)+'</span>'+(p.rk>0?'<em class="dx-rkm" title="Premier Rating" style="color:'+RT_F[rtFaixa(p.rk)][2]+'">'+rtNum(p.rk)+'</em>':'')+'</span></a>'
-  :'<span class="dx-j" title="'+esc(p.nome)+'"><i class="dx-ini">'+esc(iniciais(p.nome))+'</i><span class="nm"><span>'+esc(p.nome)+'</span>'+(p.rk>0?'<em class="dx-rkm" title="Premier Rating" style="color:'+RT_F[rtFaixa(p.rk)][2]+'">'+rtNum(p.rk)+'</em>':'')+'</span></span>';
+ var nome=p.steam64?'<a class="dx-j" href="#/jogador/'+p.steam64+'" title="'+esc(p.nome)+'">'+av({avatar:p.avatar,apelido:p.nome},'sm')+'<span class="nm"><span>'+esc(p.nome)+'</span>'+(p.rk>0?'<em class="dx-rkm" title="Premier Rating" style="color:'+RT_F[rtFaixa(p.rk)][2]+'">'+rtNum(p.rk)+'</em>':'')+dxTC(p)+'</span></a>'
+  :'<span class="dx-j" title="'+esc(p.nome)+'"><i class="dx-ini">'+esc(iniciais(p.nome))+'</i><span class="nm"><span>'+esc(p.nome)+'</span>'+(p.rk>0?'<em class="dx-rkm" title="Premier Rating" style="color:'+RT_F[rtFaixa(p.rk)][2]+'">'+rtNum(p.rk)+'</em>':'')+dxTC(p)+'</span></span>';
  var z=function(n){return n?n:'<span class="z">0</span>'};
  var kd=p.d?p.k/p.d:p.k;
  return '<tr'+(SES&&p.steam64&&p.steam64===SES.sid?' class="eu"':'')+'><td>'+nome+'</td><td class="c">'+seloRank(p.rk)+'</td>'+(function(){var novo=DX_T>=RT2_PARTIDA,r2=novo?rating2(p.k,p.d,p.a||0,p.adr,p.kast,DX_R):null,rt=r2!=null?r2:ratingJog(p,DX_R);
    return '<td class="dx-rt '+(rt==null?'':rt>=1?'p':'n')+'"'+(r2==null&&rt!=null?' title="Calculado no Rating 1.0: esta partida é antiga e não tem os dados do Rating 2.0."':'')+'>'+(rt==null?'–':f(rt,2))+(r2==null&&rt!=null?'<sup class="dx-v1">1.0</sup>':'')+'</td>'})()+'<td>'+p.k+'</td><td>'+p.a+'</td><td>'+p.d+'</td><td>'+kdTxt(p.k,p.d)+'</td>'
-  +'<td>'+(p.adr==null?'–':f(p.adr,0))+'</td><td>'+(p.kast==null?'–':f(p.kast*100,0)+'%')+'</td><td>'+z(p.m2)+'</td><td>'+z(p.m3)+'</td><td>'+z(p.m4)+'</td><td>'+z(p.m5)+'</td></tr>';
+  +'<td>'+(p.adr==null?'–':f(p.adr,0))+'</td><td>'+(p.kast==null?'–':f(p.kast*100,0)+'%')+'</td>'+(DX_TC?'<td>'+(p.tr==null?'–':z(p.tr))+'</td><td>'+(p.cl==null?'–':p.cl[1]?p.cl[0]+'/'+p.cl[1]:z(0))+'</td>':'')+'<td>'+z(p.m2)+'</td><td>'+z(p.m3)+'</td><td>'+z(p.m4)+'</td><td>'+z(p.m5)+'</td></tr>';
 }
 function tabEquipe(rotulo,pl,venceu,lista,focoId,outro){
- return '<div class="dx-t"><div class="dx-eq"><b>'+esc(rotulo)+'</b>'+'</div><table><colgroup><col style="width:21%"><col style="width:11%"><col span="7" style="width:7%"><col span="3" style="width:4.4%"><col style="width:5.8%"></colgroup><thead><tr><th>Jogador</th><th class="c">Premier Rating</th><th title="Rating 2.0 nesta partida (abates, mortes, assistências, dano e KAST). 1,00 é a média. Partidas antigas usam o Rating 1.0.">Rating</th><th>Abates</th><th>Assist.</th><th>Mortes</th><th>K/D</th><th>ADR</th><th>KAST</th><th>2K</th><th>3K</th><th>4K</th><th>5K</th></tr></thead><tbody>'
+ return '<div class="dx-t'+(DX_TC?' tc':'')+'"><div class="dx-eq"><b>'+esc(rotulo)+'</b>'+'</div><table><colgroup>'+(DX_TC?'<col style="width:19%"><col style="width:10%"><col span="7" style="width:6.3%"><col style="width:6%"><col style="width:7.3%"><col span="3" style="width:3.9%"><col style="width:5.4%">':'<col style="width:21%"><col style="width:11%"><col span="7" style="width:7%"><col span="3" style="width:4.4%"><col style="width:5.8%">')+'</colgroup><thead><tr><th>Jogador</th><th class="c">Premier Rating</th><th title="Rating 2.0 nesta partida (abates, mortes, assistências, dano e KAST). 1,00 é a média. Partidas antigas usam o Rating 1.0.">Rating</th><th>Abates</th><th>Assist.</th><th>Mortes</th><th>K/D</th><th>ADR</th><th>KAST</th>'+(DX_TC?'<th title="Abates em que a pessoa vingou um colega em até 5 segundos.">Trades</th><th title="Rounds em que a pessoa ficou sozinha contra 2 ou mais: quantos venceu, do total.">Clutches</th>':'')+'<th>2K</th><th>3K</th><th>4K</th><th>5K</th></tr></thead><tbody>'
   +lista.map(function(p){return linhaJog(p,focoId)}).join('')+'</tbody></table></div>';
 }
 function desenharPartida(j,volta,meu,cla){
- var pa=j.partida,J=j.jogadores,foco=null;DX_R=pa.rounds||0;DX_T=pa.t||0;
+ var pa=j.partida,J=j.jogadores,foco=null;DX_R=pa.rounds||0;DX_T=pa.t||0;DX_TC=J.some(function(p){return p.tr!=null});
  J.forEach(function(p){if(p.steam64&&p.steam64===volta)foco=p});
  var eqF=foco?foco.eq:null,mine=eqF==null?0:eqF,outro=1-mine;
  var gm=pa.placar[mine],go=pa.placar[outro],res=eqF==null?'':(gm>go?'v':gm<go?'d':'');
@@ -5875,7 +5876,7 @@ function mnCarregar(){
  chamar('GET','/partida/'+c.id+'/minha',undefined,true).then(function(r){
   if(c.tok!==TOK||MN!==c||!el('mn-minha'))return;
   if(!r.ok){c.pedido=false;aviso('Não consegui carregar a sua análise',esc(r.j&&r.j.erro||'Abra a aba de novo em instantes.'));return}
-  if(r.j.pro===false){aviso('A sua parte em cada partida','Veja onde você jogou no mapa, como foi de CT e de TR e os números da sua função. Faz parte do Ranko Up (R$ 15/mês) e do Ranko Full (R$ 25/mês).','<p style="margin-top:16px"><a class="btn y sm" href="#/jogador/'+SES.sid+'/plano">Ver o plano individual</a></p>');return}
+  if(r.j.pro===false){aviso('A sua parte em cada partida','Veja onde você jogou no mapa, como foi de CT e de TR e os números da sua função. Faz parte do Ranko Up (R$ 15/mês) e do Ranko Full (R$ 25/mês).','<p style="margin-top:16px"><a class="btn y sm" href="#/jogador/'+SES.sid+'/plano">Ver o plano individual</a></p>');return}
   if(r.j.indisponivel||!r.j.minha){aviso('Ainda não temos esta partida','O Ranko está relendo as partidas antigas aos poucos. Se a Steam já tiver apagado a demo, esta análise não vai aparecer.');return}
   c.m=r.j.minha;box.innerHTML=mnHtml(c.m,c.foco,c.R,c.id);
  });
@@ -6681,17 +6682,27 @@ var CADEADO='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 
 function opPlano(p,preco,txt,cls){return '<div class="tv-op"><b>Ranko '+p+'</b><span class="tv-pr">R$ '+preco+' <small>por mês</small></span><p>'+txt+'</p><button type="button" class="btn '+cls+' sm" data-acao="assinar" data-p="'+p+'">Assinar o Ranko '+p+'</button></div>'}
 function donoDoTime(){var c=CLA_ATUAL&&CLA_ATUAL.cla;if(!c||!ME||!ME.cla||ME.cla.slug!==c.slug)return '';var m=(CLA_ATUAL.membros||[]).filter(function(x){return x.steam64===c.dono})[0],n=m&&(m.apelido||m.nome||(m.dados&&m.dados.apelido));return n?String(n):''}
 function ofertaTime(tit,itens){
- var manda=mandaNoTime(),n=donoDoTime();if(!manda)tit=tit.replace('Assine para ver','Veja').replace('Assine para ligar o Ranko Analyst','O Ranko Analyst faz parte do Pro do time');
+ var manda=mandaNoTime(),n=donoDoTime();if(!manda)tit=tit.replace('Assine para ver','Veja no Pro').replace('Assine para ligar o Ranko Analyst','O Ranko Analyst faz parte do Pro do time');
  return '<div class="tv-card tv-ti"><span class="tv-k">'+CADEADO+'<span>Faz parte do Pro do time</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
   +(manda?'<p class="tv-q">Você assina uma vez, e vale para todos do time.</p><div class="tv-ops">'+opPlano('Time',20,'O Pro do time inteiro.','g')+opPlano('Full',25,'O Pro do time inteiro e o Ranko Up para você.','y')+'</div>'
    :'<p class="tv-q"><b>Quem liga o Pro é o dono ou um administrador.</b> '+(n?'Peça para '+esc(n)+' assinar':'Peça para um deles assinar')+' o Ranko Time ou o Ranko Full: vale para todos do time, inclusive você.</p>'+(ME&&ME.temas?'':'<div class="tv-ops tv-o1">'+opPlano('Up',15,'Só para você: a análise individual de cada partida, a sua meta e o seu treino.','y')+'</div>'))
   +'<small class="tv-msg" role="status" hidden>As assinaturas estão pausadas no momento. Nada foi cobrado.</small></div>'}
+/* 02/01/2027 (Juan): o modo Pro é pago por inteiro. Sem o Ranko Time, qualquer aba do Pro mostra só a oferta. Partidas, mapas, Pódio e Alastro seguem grátis no Simples */
+var OFERTA={geral:['Assine para ver por que o time ganha ou perde rounds',['Rounds vencidos por tipo de compra: pistol, armado, forçado e eco','Os erros que mais se repetem de uma partida para outra','O desempenho em cada mapa, de TR e de CT','O ranking do time pelo rating']],
+ partidas:['Assine para ver a análise de cada partida do time',['Por que o time ganhou ou perdeu','Os pontos de atenção, do que mais pesou para o que menos pesou','Os momentos-chave de cada tempo']],
+ mapas:['Assine para ver o desempenho do time em cada mapa',['Rounds vencidos de TR e de CT, mapa por mapa','O resultado de cada tipo de compra','Os erros que mais se repetem']],
+ pro:['Assine para ligar o Ranko Analyst',['Onde o time perde rounds, do maior problema para o menor','First kills, trades e vantagens desperdiçadas','O que cada jogador está trazendo para o time']]};
 function desenharOferta(){
- var b=el('oferta');if(!b)return;var on=proOn()&&!!ANL&&ANL.pro===false;
- b.classList.toggle('of-on',on);b.innerHTML=on?'<div class="tv-faixa">'+ofertaTime('Assine para ver por que o time ganha ou perde rounds',['Rounds vencidos por tipo de compra: pistol, armado, forçado e eco','Os erros que mais se repetem de uma partida para outra','O desempenho em cada mapa, de TR e de CT','A análise de cada partida do time'])+'</div>':''}
+ var b=el('oferta'),on=proOn()&&!!CLA_ATUAL&&(!ANL||ANL.pro!==true);document.body.classList.toggle('pro-trava',!!b&&on);if(!b)return;
+ b.classList.toggle('of-on',on);if(!on){b.innerHTML='';return}
+ if(!ANL){b.innerHTML='<div class="vazio">Carregando o modo Pro…</div>';return}
+ if(ANL.pro!==false){b.innerHTML='<div class="vazio">Não consegui carregar o modo Pro agora. Atualize a página daqui a pouco.</div>';return}
+ var o=OFERTA[ABA_ATUAL]||OFERTA.geral;
+ b.innerHTML='<div class="tv-sec tv-ana"><div class="tv-borrado" aria-hidden="true">'+painelAnalyst(panoramaDe(amostraAnalyst()),amostraAnalyst(),'')+'</div>'
+  +ofertaTime(o[0],o[1]).replace(/<\/div>$/,'<p class="tv-gr">Partidas, mapas, Pódio e Alastro são grátis no modo&nbsp;Simples. <button type="button" class="lk" data-mt="simples">Voltar ao Simples</button></p></div>')+'</div>'}
 function cartaoTrava(tit,itens,plano,preco){if(plano==='Time')return ofertaTime(tit,itens);return '<div class="tv-card"><span class="tv-k">'+CADEADO+'<span>Ranko '+plano+', '+preco+'</span></span><b>'+tit+'</b><ul>'+itens.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button" class="btn y sm tv-bt" data-acao="assinar" data-p="'+plano+'">Assinar o Ranko '+plano+'</button><small class="tv-msg" role="status" hidden>As assinaturas estão pausadas no momento. Nada foi cobrado.</small><p class="tv-full"><b>Ranko Full, R$ 25/mês:</b> o Ranko Up e o Ranko Time juntos.</p></div>'}
 /* 23/12 (Juan): a aba paga avisa antes do clique */
-function marcarAbasPagas(){var t=!!(ANL&&ANL.pro===false&&!ANL.exemplo);[].forEach.call(document.querySelectorAll('#cla-abas a[data-aba=pro]'),function(a){var c=a.querySelector('.ic-cad');if(t&&!c){a.insertAdjacentHTML('afterbegin',CADEADO.replace('class="ic"','class="ic ic-cad"'));a.title='Faz parte do Ranko Time'}else if(!t&&c){c.remove();a.removeAttribute('title')}})}
+function marcarAbasPagas(){var t=!!(ANL&&ANL.pro===false&&!ANL.exemplo);[].forEach.call(document.querySelectorAll(proOn()?'#cla-abas a[data-aba]':'#cla-abas a[data-aba=pro]'),function(a){var c=a.querySelector('.ic-cad');if(t&&!c){a.insertAdjacentHTML('afterbegin',CADEADO.replace('class="ic"','class="ic ic-cad"'));a.title='Faz parte do Ranko Time'}else if(!t&&c){c.remove();a.removeAttribute('title')}})}
 /* 23/12 (Juan): Mapas é de todo mundo, com ou sem plano (o "Mapa a mapa" da análise continua pago).
    Um mapa por vez: as abas mostram as vitórias; a planta mostra quem joga em cada posição de CT. */
 var MAPAS_J=null,MP_SEL=null;
