@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-j0SUQU1LGIhpsTfIj8UvDHtcIMsSFCOsiXGozqcNsVQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-4/QYYVB0g4Sk3gPa0CpWcxGqowXzdORb0SKHh1JiF74='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -485,7 +485,7 @@ body.lock{overflow:hidden}
 .ivt-q{display:flex;align-items:center;gap:14px;font-size:16px;line-height:1.4;color:var(--muted)}.ivt-q strong{display:block;color:var(--text);font-size:19px;overflow-wrap:anywhere}.ivt-q span span{overflow-wrap:anywhere}
 .ivt-q .av,.ivt-q .cla-img{flex:none;width:60px;height:60px}.ivt-q>span{text-wrap:balance}
 .ivt h1{margin:0;font:800 clamp(33px,3.6vw,46px)/1.06 var(--disp);letter-spacing:-.01em;text-wrap:balance}.ivt h1 b{font-weight:inherit;color:var(--t-text)}
-.ivt-e p{margin:0;font-size:17px;line-height:1.55;color:var(--muted);text-wrap:pretty}.ivt-e p.ivt-n{font-size:14.5px;line-height:1.5}.ivt-e p.msg:empty{display:none}
+.ivt-e p{margin:0;font-size:17px;line-height:1.55;color:var(--muted);text-wrap:pretty}.ivt-e p.ivt-n{font-size:14.5px;line-height:1.5}.ivt-e p.msg:empty{display:none}.ivt-e p.ivt-er{padding:12px 14px;background:rgba(255,90,80,.12);border-left:3px solid var(--red-text);color:var(--text);font-size:15px}
 .ivt-e .btn{font-size:17px;min-height:54px;padding:0 26px}
 .ivt-d{padding:44px 44px 44px 84px;background:var(--t);color:var(--on-t);display:grid;gap:26px;align-content:center;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
 .ivt-d h2{margin:0 0 5px;font:800 20px/1.25 var(--disp)}.ivt-d p{margin:0;font-size:16px;line-height:1.5;text-wrap:balance}
@@ -1530,7 +1530,7 @@ nav>a.on{border-radius:var(--r-sm)}
  .side nav{overflow:hidden}
  .nmodo{max-height:40px;overflow:hidden}
  body:not(.menu-fixo) .side:not(:hover):not(:focus-within) .nmodo{display:flex;max-height:0;opacity:0;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;transition:opacity .1s,max-height .38s cubic-bezier(.22,1,.36,1),margin .38s}
- .side:hover .promo,.side:focus-within .promo{animation:surge .35s ease .12s both}
+ body:not(.menu-fixo) .side:hover .promo,body:not(.menu-fixo) .side:focus-within .promo{animation:surge .35s ease .12s both}
 }
 @keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -3557,7 +3557,7 @@ var WORKER='https://painel-login.rankoguy.workers.dev'; /* endereço do Worker (
 WORKER=WORKER.replace(/\/+$/,'');
 /* 24/12: volta do Mercado Pago. O endereço só abre a tela de conferência: quem confirma é o servidor */
 if(/[?&]assinatura=volta/.test(location.search))history.replaceState(null,'',location.pathname+'#/assinatura/volta');
-var SITE=location.origin+location.pathname,SES=null,ME=null,ERRO_LOGIN='',CLA_PADRAO='exemplo';
+var SITE=location.origin+location.pathname,SES=null,ME=null,ERRO_LOGIN='',ACEITAR='',CLA_PADRAO='exemplo';
 var JA=false,ROTA={t:'home',id:''},TOK=0,NB=0,OPC=null,CLA_ATUAL=null,trava=null;
 var SECOES=[['painel','Visão geral',1,'Geral'],['conquistas','Conquistas',2,'Destaques'],['zoeira','Alastro',3,'Alastro'],['ranking','Ranking',4,'Ranking'],['mapas','Mapas e funções',2,'Mapas'],['partidas','Partidas',6,'Partidas']];
 function estrela(){return '<svg class="est" viewBox="0 0 24 24" role="img" aria-label="Pro">'+STAR+'</svg>'}
@@ -3578,10 +3578,14 @@ window.addEventListener('storage',function(e){if((e.key==='painel_token'||e.key=
   var h=location.hash;
   if(h.indexOf('#token=')===0){
    /* 29/12: o número sorteado antes de sair tem que voltar igual. Link pronto de outra pessoa não troca a conta */
+   var cv=/&c=([A-Za-z0-9]{8,20})$/.exec(h);if(cv){h=h.slice(0,-cv[0].length);cv=cv[1]}
    var pt=h.slice(7).split('&n='),ida=localStorage.getItem('painel_ida'),v='';
-   if(ida&&pt[1]===ida){localStorage.setItem('painel_token',pt[0]);v=localStorage.getItem('painel_volta');localStorage.removeItem('painel_ida');localStorage.removeItem('painel_volta')}else ERRO_LOGIN='link';
+   if(ida&&pt[1]===ida){localStorage.setItem('painel_token',pt[0]);v=localStorage.getItem('painel_volta');localStorage.removeItem('painel_ida');localStorage.removeItem('painel_volta')}else{ERRO_LOGIN='link';if(cv)v='#/convite/'+cv}
+   /* 02/01: quem clicou em "Entrar com a Steam e aceitar" entra no time sem clicar de novo. A marca só existe no navegador de quem clicou */
+   var ac=/^(#\/convite\/([A-Za-z0-9]+))!$/.exec(v||'');if(ac){v=ac[1];ACEITAR=ac[2]}
    history.replaceState(null,'',location.pathname+location.search+(v&&v.indexOf('#/')===0?v:''));
-  }else if(h.indexOf('#erro=')===0){ERRO_LOGIN=h.slice(6);history.replaceState(null,'',location.pathname+location.search)}
+  }else if(h.indexOf('#erro=')===0){/* 02/01: o login falhou ou foi cancelado: o convite continua na tela */
+   var ce=/&c=([A-Za-z0-9]{8,20})$/.exec(h);ERRO_LOGIN=h.slice(6).split('&')[0];history.replaceState(null,'',location.pathname+location.search+(ce?'#/convite/'+ce[1]:''))}
   var t=localStorage.getItem('painel_token');
   if(t){var b=JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));
    if(b.exp>Date.now()/1000){SES={sid:String(b.sid),token:t};if(ERRO_LOGIN==='link')ERRO_LOGIN=''}else esquecer()}
@@ -3934,7 +3938,7 @@ function chamarRede(m,c,corpo,auth){
  }).catch(function(){return{ok:false,status:0,j:{erro:'Não consegui falar com o servidor. Tente de novo.'}}});
 }
 function loginHref(){var n='';try{n=localStorage.getItem('painel_ida')||'';if(!/^[a-f0-9]{32}$/.test(n)){n=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return('0'+x.toString(16)).slice(-2)}).join('');localStorage.setItem('painel_ida',n)}}catch(e){}
- return WORKER+'/login?r='+encodeURIComponent(SITE)+(n?'&n='+n:'')}
+ return WORKER+'/login?r='+encodeURIComponent(SITE)+(n?'&n='+n:'')+(ROTA&&ROTA.t==='convite'&&/^[A-Za-z0-9]{8,20}$/.test(ROTA.id)?'&c='+ROTA.id:'')}
 function sairConta(){esquecer();SES=null;ME=null;location.hash='#/';location.reload()}
 function iniciais(n){var w=String(n||'?').trim().split(/\s+/);return (w[0].charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()}
 /* 23/12 (Juan): foto do time maior, e quem clica vê ela aberta */
@@ -4154,7 +4158,7 @@ function rotear(manter){
  var r=lerRota();
  if(r.t==='home'&&SES){history.replaceState(null,'','#/jogador/'+SES.sid);r=lerRota()}
  if(r.t==='jogador'&&r.id==='eu'){if(SES){history.replaceState(null,'','#/jogador/'+SES.sid);r=lerRota()}else r={t:'home',id:''}}
- if(ERRO_LOGIN&&r.t!=='home'){r={t:'home',id:''}}
+ if(ERRO_LOGIN&&r.t!=='home'&&r.t!=='convite'){r={t:'home',id:''}}
  if(PAG&&PAG.t===r.t&&PAG.id===r.id&&(r.t==='jogador'||r.t==='cla')&&el(r.t==='cla'?'cla-abas':'me-abas')){ROTA=r;fecharTudo();mostrarAba(r.id2);desenharMenus();return}
  PAG=null;
  document.body.classList.remove('fn-brilho');ROTA=r;MEXEU=false;var meu=++TOK;var nd=el('novo-d');if(nd)nd.remove();
@@ -4441,13 +4445,14 @@ class Entrada {
   }
 }
 var LD=null;
+function erroLogin(){return ERRO_LOGIN==='cancelado'?'Login cancelado. Tente de novo quando quiser.':ERRO_LOGIN==='link'?'Por segurança, este login não foi aceito, porque não começou neste navegador. Entre de novo pelo botão.':'Não consegui confirmar o seu login com a Steam. Tente de novo.'}
 function telaHome(){
  view('');fecharGate();document.title='Ranko: suba no CS, sozinho ou com a galera';
  var h=el('ld'),r=h.shadowRoot||h.attachShadow({mode:'open'});
  r.innerHTML='';r.appendChild(el('ld-t').content.cloneNode(true));
  [].forEach.call(r.querySelectorAll('[data-entrar],[data-plano]'),function(a){a.href=loginHref()});
  var er=r.querySelector('.erro');
- if(ERRO_LOGIN){er.hidden=false;er.textContent=ERRO_LOGIN==='cancelado'?'Login cancelado. Tente de novo quando quiser.':ERRO_LOGIN==='link'?'Por segurança, este login não foi aceito, porque não começou neste navegador. Entre de novo pelo botão.':'Não consegui confirmar o seu login com a Steam. Tente de novo.'}
+ if(ERRO_LOGIN){er.hidden=false;er.textContent=erroLogin()}
  ERRO_LOGIN='';h.className='on';window.scrollTo(0,0);
  LD=new Entrada();[].forEach.call(r.querySelectorAll('[data-r]'),function(e){LD[e.getAttribute('data-r')](e)});LD.componentDidMount();
  if(!h.ligado)h.ligado=1,r.addEventListener('click',function(e){
@@ -5919,18 +5924,21 @@ function mnCarregar(){
 /* ----- convite ----- */
 function telaConvite(cod,meu){
  setCtx('Convite');
+ var erro=ERRO_LOGIN?erroLogin():'',jaAceitou=ACEITAR===cod;ERRO_LOGIN='';ACEITAR='';
  view('<div class="skeleton"></div>');
  chamar('GET','/convite/'+encodeURIComponent(cod)).then(function(r){
   if(meu!==TOK)return;
   if(!r.ok){view(pagina('<h2>Convite <u>inválido</u></h2>','<p>'+esc(r.j.erro||'Esse convite não existe mais.')+' Peça um link novo para alguém que administra o time.</p>'+(SES?'<a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>':'')));return}
   var c=r.j.cla,d=c.dono,corpo,fim='<p class="ivt-n">Você entra no time na hora e decide depois se liga as suas partidas.</p>';
-  if(!SES)corpo=loginBtn('Entrar com a Steam e aceitar')+fim;
+  if(c.cheio&&!(ME&&ME.cla))corpo='<p>Este time já está cheio ('+c.max+' membros).</p>';
+  else if(!SES)corpo=(erro?'<p class="ivt-er" role="alert">'+esc(erro)+'</p>':'')+loginBtn('Entrar com a Steam e aceitar')+fim;
+  else if(ME&&ME.cla&&ME.cla.slug===c.slug)corpo='<p>Você já está neste time.</p><a class="btn y" href="#/time/'+encodeURIComponent(c.slug)+'">Ir para o time</a>';
   else if(ME&&ME.cla)corpo='<p>Você já está no time <b>'+esc(ME.cla.nome)+'</b>. Cada jogador fica em um time só: saia dele no seu perfil para aceitar este convite.</p><a class="btn g" href="#/jogador/'+SES.sid+'">Ir para o meu perfil</a>';
-  else if(c.cheio)corpo='<p>Este time já está cheio ('+c.max+' membros).</p>';
   else corpo='<button class="btn y" type="button" data-acao="aceitar" data-cod="'+esc(cod)+'">Entrar no time</button>'+fim+'<p class="msg" id="msg-conv"></p>';
   view('<div class="ivt"><section class="ivt-e"><div class="ivt-q">'+(d?av({avatar:d.avatar,apelido:String(d.nome||'?')},'lg'):claImg(c,'lg'))+'<span>Você foi convidado para o time<strong>'+esc(c.nome)+'</strong><span>'+(d?'de '+esc(d.nome)+', com ':'com ')+plN(c.total,'membro','membros')+'</span></span></div>'
    +'<h1>Bora ver quem <b>carrega o time?</b></h1><p>O Ranko lê as partidas de CS2 da galera e mostra o destaque da semana, os mapas da sorte e quem mais alastrou.</p>'+corpo+'</section>'
    +'<section class="ivt-d" aria-label="Antes de entrar"><div><h2>É seguro?</h2><p>O login abre na página da Steam. O Ranko nunca vê a sua senha e não mexe na sua conta.</p></div><div><h2>É pago?</h2><p>Entrar no time é grátis e não pede cartão. Existe plano pago, só para quem quiser mais.</p></div><div><h2>O que o time vê?</h2><p>O seu nome e a sua foto da Steam. Os números das partidas, só se você ligar a leitura.</p></div></section></div>');
+  var ba=jaAceitou&&document.querySelector('.ivt-e [data-acao="aceitar"]');if(ba)ba.click();
  });
 }
 
@@ -6079,7 +6087,7 @@ function irParaConvite(txt){
 document.addEventListener('click',function(e){
  if(e.target.closest&&e.target.closest('#sair')){var bs=e.target.closest('#sair');if(!armar(bs,'Sair mesmo?'))return;sairConta();return}
  var lg=e.target.closest('a.js-login,#entrar');
- if(lg){try{localStorage.setItem('painel_volta',ROTA.t==='home'?'#/':(location.hash||'#/'))}catch(x){}return}
+ if(lg){try{localStorage.setItem('painel_volta',ROTA.t==='home'?'#/':(location.hash||'#/')+(lg.closest('.ivt-e')?'!':''))}catch(x){}return}
  var s=e.target.closest('[data-sec]');
  if(s){
   var id=s.getAttribute('data-sec');
