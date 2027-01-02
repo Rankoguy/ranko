@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-4/QYYVB0g4Sk3gPa0CpWcxGqowXzdORb0SKHh1JiF74='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MBG6cRmhmtwVTxeP+xLpoSxWFZHLHb6PquVUkT66IUU=' 'sha256-S+YzpOabE0mu9Fg0E/wx/GGErpWF3hy8BI5uLrTLq3w=' 'sha256-waQ0EWyUKED8k+1RieJoo3fFJbVxc6v/qxTlRz+/Mqo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.steamstatic.com https://*.akamaihd.net; connect-src https://painel-login.rankoguy.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <script>/* endereço antigo: leva para o novo, na mesma tela */if(location.hostname==="rankoguy.github.io"){var hv=location.hash;location.replace("https://ranko.app.br/"+location.search+(hv.indexOf("#/")===0?hv:""))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -5891,9 +5891,9 @@ function mnProxima(m,ld){
   return '';
  };
  var T=(m.treino||[]).map(function(x,i){return [x,(m.treino_lado||[])[i]||'*']}),col=function(l){
-  var a=frase(l),d=l==='CT'?m.dica:'',tr=T.filter(function(x){return x[1]===l});
-  if(!a&&!d&&!tr.length)a='Nada pesou mais do que o resto. Repita o que funcionou.';
-  return '<div class="'+l.toLowerCase()+'"><h3>De '+l+'</h3>'+(a?'<p>'+a+'</p>':'')+(d?'<p>'+esc(d)+'</p>':'')+(tr.length?'<ul>'+tr.map(function(x){return '<li>'+esc(x[0])+'</li>'}).join('')+'</ul>':'')+'</div>'};
+  var a=frase(l),d=l==='CT'?m.dica:'',rt=l==='CT'?m.retake:'',tr=T.filter(function(x){return x[1]===l});
+  if(!a&&!d&&!rt&&!tr.length)a='Nada pesou mais do que o resto. Repita o que funcionou.';
+  return '<div class="'+l.toLowerCase()+'"><h3>De '+l+'</h3>'+(a?'<p>'+a+'</p>':'')+(d?'<p>'+esc(d)+'</p>':'')+(rt?'<p><b>No retake do B:</b> '+esc(rt)+'</p>':'')+(tr.length?'<ul>'+tr.map(function(x){return '<li>'+esc(x[0])+'</li>'}).join('')+'</ul>':'')+'</div>'};
  var am=T.filter(function(x){return x[1]==='*'}),G=m.geral||{};
  if(G.pr!=null&&G.prm!=null&&G.pr<G.prm*.9)am.unshift(['A sua precisão ficou em '+Math.round(G.pr*100)+'%, abaixo da sua média de '+Math.round(G.prm*100)+'%. Aqueça a mira antes.','*']);
  return '<section class="mn-c mn-x2"><h2>Para a próxima '+esc(nomeMapa('de_'+m.mapa))+'</h2><div class="mn-cols">'+ld.map(col).join('')+'</div>'+(am.length?'<p class="mn-am"><b>Nos dois lados:</b> '+am.map(function(x){return esc(x[0])}).join(' ')+'</p>':'')+'</section>';
